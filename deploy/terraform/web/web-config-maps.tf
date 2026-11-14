@@ -15,7 +15,7 @@ resource "kubernetes_config_map_v1" "web_config_map" {
     LOG_LEVEL = "INFO"
     ENV       = var.env
     APP_NAME  = var.app_name
-    API_URL   = "${var.app_name}-api-svc.${var.env}.svc.local"
+    API_URL   = var.api_config.host
     DEBUG     = "False"
   }
 }

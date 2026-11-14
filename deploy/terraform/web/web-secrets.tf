@@ -13,15 +13,14 @@ resource "kubernetes_manifest" "web_secrets" {
         "tier"   = "frontend"
       }
     }
-    "spec " = {
+    "spec" = {
       "refreshInterval" = "0h00m30s"
       "secretStoreRef" = {
         "kind" = "ClusterSecretStore"
-        "name" = var.vault.name
+        "name" = var.secret_store
       }
       "target" = {
         "name"           = "${var.app_name}-web-auth"
-        "namespace"      = "${var.env}"
         "creationPolicy" = "Owner"
       }
       "data" = [

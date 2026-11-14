@@ -33,7 +33,7 @@ resource "kubernetes_manifest" "web_deployment" {
           }
         }
         "spec" = {
-          "container" = [
+          "containers" = [
             {
               "name"  = "${var.app_name}-web-container"
               "image" = var.image_url
@@ -96,10 +96,6 @@ resource "kubernetes_manifest" "web_deployment" {
           ]
         }
       }
-    }
-    "timeouts" = {
-      "create" = "20m"
-      "update" = "20m"
     }
   }
 }

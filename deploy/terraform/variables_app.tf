@@ -42,6 +42,11 @@ variable "app_dns_name" {
   description = "Name for app public DNS"
 }
 
+variable "secret_store_name" {
+  type        = string
+  description = "Name for app secret store"
+}
+
 
 
 

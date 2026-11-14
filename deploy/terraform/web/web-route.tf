@@ -1,7 +1,9 @@
 
 resource "kubernetes_manifest" "web_sub_route" {
+  count = var.env == "prod" ? 1 : 0
+
   manifest = {
-    "webVersion" = "gateway.networking.k8s.io/v1"
+    "apiVersion" = "gateway.networking.k8s.io/v1"
     "kind"       = "HTTPRoute"
     "metadata" = {
       "name"      = "${var.app_name}-web-sub-http-route"
@@ -42,16 +44,14 @@ resource "kubernetes_manifest" "web_sub_route" {
         }
       ]
     }
-    "timeouts" = {
-      "create" = "20m"
-      "update" = "20m"
-    }
   }
 }
 
 resource "kubernetes_manifest" "web_path_route" {
+  count = var.env == "prod" ? 1 : 0
+
   manifest = {
-    "webVersion" = "gateway.networking.k8s.io/v1"
+    "apiVersion" = "gateway.networking.k8s.io/v1"
     "kind"       = "HTTPRoute"
     "metadata" = {
       "name"      = "${var.app_name}-web-path-http-route"
@@ -92,16 +92,14 @@ resource "kubernetes_manifest" "web_path_route" {
         }
       ]
     }
-    "timeouts" = {
-      "create" = "20m"
-      "update" = "20m"
-    }
   }
 }
 
 resource "kubernetes_manifest" "web_root_route" {
+  count = var.env == "prod" ? 1 : 0
+
   manifest = {
-    "webVersion" = "gateway.networking.k8s.io/v1"
+    "apiVersion" = "gateway.networking.k8s.io/v1"
     "kind"       = "HTTPRoute"
     "metadata" = {
       "name"      = "${var.app_name}-web-root-http-route"
@@ -141,10 +139,6 @@ resource "kubernetes_manifest" "web_root_route" {
           ]
         }
       ]
-    }
-    "timeouts" = {
-      "create" = "20m"
-      "update" = "20m"
     }
   }
 }

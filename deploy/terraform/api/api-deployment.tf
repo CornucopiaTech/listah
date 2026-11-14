@@ -33,7 +33,7 @@ resource "kubernetes_manifest" "api_deployment" {
           }
         }
         "spec" = {
-          "container" = [
+          "containers" = [
             {
               "name"  = "${var.app_name}-api-container"
               "image" = var.image_url
@@ -74,7 +74,7 @@ resource "kubernetes_manifest" "api_deployment" {
                   "name" = "DATABASE_USER"
                   "valueFrom" = {
                     "secretKeyRef" = {
-                      "name" = "${var.app_name}-pgdb-rw-role"
+                      "name" = var.db_secrets
                       "key"  = "username"
                     }
                   }
@@ -83,7 +83,7 @@ resource "kubernetes_manifest" "api_deployment" {
                   "name" = "DATABASE_PASSWORD"
                   "valueFrom" = {
                     "secretKeyRef" = {
-                      "name" = "${var.app_name}-pgdb-rw-role"
+                      "name" = var.db_secrets
                       "key"  = "password"
                     }
                   }
@@ -92,7 +92,7 @@ resource "kubernetes_manifest" "api_deployment" {
                   "name" = "AUTH_KEY"
                   "valueFrom" = {
                     "secretKeyRef" = {
-                      "name" = "${var.app_name}-api-auth"
+                      "name" = kubernetes_manifest.api_secrets.manifest.spec.target.name
                       "key"  = "api_auth_key"
                     }
                   }
@@ -101,7 +101,7 @@ resource "kubernetes_manifest" "api_deployment" {
                   "name" = "AUTH_DOMAIN"
                   "valueFrom" = {
                     "secretKeyRef" = {
-                      "name" = "${var.app_name}-api-auth"
+                      "name" = kubernetes_manifest.api_secrets.manifest.spec.target.name
                       "key"  = "api_auth_domain"
                     }
                   }
@@ -119,10 +119,6 @@ resource "kubernetes_manifest" "api_deployment" {
           ]
         }
       }
-    }
-    "timeouts" = {
-      "create" = "20m"
-      "update" = "20m"
     }
   }
 }

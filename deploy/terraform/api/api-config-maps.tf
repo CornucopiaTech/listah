@@ -19,7 +19,7 @@ resource "kubernetes_config_map_v1" "api_config_map" {
     APP_NAME                    = var.app_name
     ALLOWED_ORIGINS             = "1,2"
     DATABASE_DB                 = "app"
-    DATABASE_HOST               = "${var.app_name}-pgdb-cluster-rw.${var.env}.svc.cluster.local"
+    DATABASE_HOST               = var.db_host
     DATABASE_PORT               = "5432"
     DATABASE_USE_TLS            = "false"
     OTEL_EXPORTER_OTLP_ENDPOINT = "DEBUG"

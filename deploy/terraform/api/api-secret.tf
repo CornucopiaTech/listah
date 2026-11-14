@@ -13,15 +13,14 @@ resource "kubernetes_manifest" "api_secrets" {
         "tier"   = "backend"
       }
     }
-    "spec " = {
+    "spec" = {
       "refreshInterval" = "0h30m00s"
       "secretStoreRef" = {
         "kind" = "ClusterSecretStore"
-        "name" = var.vault.name
+        "name" = var.secret_store
       }
       "target" = {
         "name"           = "${var.app_name}-api-auth"
-        "namespace"      = "${var.env}"
         "creationPolicy" = "Owner"
       }
       "data" = [

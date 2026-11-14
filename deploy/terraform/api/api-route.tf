@@ -1,5 +1,7 @@
 
 resource "kubernetes_manifest" "api_sub_route" {
+  count = var.env == "prod" ? 1 : 0
+
   manifest = {
     "apiVersion" = "gateway.networking.k8s.io/v1"
     "kind"       = "HTTPRoute"
@@ -42,14 +44,13 @@ resource "kubernetes_manifest" "api_sub_route" {
         }
       ]
     }
-    "timeouts" = {
-      "create" = "20m"
-      "update" = "20m"
-    }
+
   }
 }
 
 resource "kubernetes_manifest" "api_path_route" {
+  count = var.env == "prod" ? 1 : 0
+
   manifest = {
     "apiVersion" = "gateway.networking.k8s.io/v1"
     "kind"       = "HTTPRoute"
@@ -83,6 +84,17 @@ resource "kubernetes_manifest" "api_path_route" {
               }
             }
           ]
+          filters = [
+            {
+              type = "URLRewrite"
+              urlRewrite = {
+                path = {
+                  type               = "ReplacePrefixMatch"
+                  replacePrefixMatch = "/"
+                }
+              }
+            }
+          ]
           "backendRefs" = [
             {
               "name" = "${var.app_name}-api-svc"
@@ -91,10 +103,6 @@ resource "kubernetes_manifest" "api_path_route" {
           ]
         }
       ]
-    }
-    "timeouts" = {
-      "create" = "20m"
-      "update" = "20m"
     }
   }
 }

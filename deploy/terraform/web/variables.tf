@@ -48,12 +48,23 @@ variable "vault" {
   description = "vault for app"
 }
 
+variable "secret_store" {
+  type        = string
+  description = "App secret_store"
+}
 variable "app_secrets" {
   type = object({
-    auth_domain = string
-    auth_key    = string
+    # auth_domain = string
+    auth_key = string
   })
   description = "App secrets"
+}
+
+variable "api_config" {
+  type = object({
+    host = string
+  })
+  description = "App API config"
 }
 
 variable "tags" {

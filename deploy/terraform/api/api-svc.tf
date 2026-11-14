@@ -1,7 +1,7 @@
 
 resource "kubernetes_manifest" "api_svc" {
   manifest = {
-    "apiVersion" = "apps/v1"
+    "apiVersion" = "v1"
     "kind"       = "Service"
     "metadata" = {
       "name"      = "${var.app_name}-api-svc"
@@ -14,8 +14,7 @@ resource "kubernetes_manifest" "api_svc" {
       }
     }
     "spec" = {
-      "type"     = "ClusterIP"
-      "replicas" = 2
+      "type" = "ClusterIP"
       "selector" = {
         "app"    = "${var.app_name}"
         "env"    = "${var.env}"
@@ -34,11 +33,6 @@ resource "kubernetes_manifest" "api_svc" {
           "targetPort" = "https"
         }
       ]
-
-    }
-    "timeouts" = {
-      "create" = "20m"
-      "update" = "20m"
     }
   }
 }

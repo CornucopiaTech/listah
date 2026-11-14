@@ -20,6 +20,11 @@ variable "storage_class" {
   description = "Storage class for app"
 }
 
+variable "secret_store" {
+  type        = string
+  description = "secret_store for app"
+}
+
 
 variable "image_url" {
   type        = string

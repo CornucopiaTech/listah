@@ -30,7 +30,7 @@ echo "Logging into ${CONTAINER_REGISTRY_NAME}"
 az acr login --name ${CONTAINER_REGISTRY_NAME}
 
 echo "Building image ${APP1_DB_IMAGE_FULL_NAME}"
-docker build -t "${APP1_DB_IMAGE_FULL_NAME}" .
+docker build --platform linux/arm64 -t "${APP1_DB_IMAGE_FULL_NAME}" .
 
 echo "Pushing image ${APP1_DB_IMAGE_FULL_NAME}"
 docker push "${APP1_DB_IMAGE_FULL_NAME}"
