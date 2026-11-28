@@ -1,54 +1,49 @@
 
 locals {
-  default_tags = {
+  tags = {
     root_name   = "${var.root_name}"
     app_name    = "${var.app_name}"
     controller  = "terraform-via-github-actions"
     location    = var.location
-    env         = null
+    env         = var.env
     res_purpose = null
   }
-  deploy_envs = ["dev", "prod"]
-
+  image_url = {
+    web  = var.web_image_url
+    api  = var.api_image_url
+    pgdb = var.pgdb_image_url
+  }
   web_secrets = {
-    dev = {
-      auth_key = var.web_dev_auth_key
-    }
-    prod = {
-      auth_key = var.web_prod_auth_key
-    }
+    auth_key = var.web_auth_key
   }
   api_secrets = {
-    dev = {
-      auth_domain = var.api_dev_auth_domain
-      auth_key    = var.api_dev_auth_key
-    }
-    prod = {
-      auth_domain = var.api_prod_auth_domain
-      auth_key    = var.api_prod_auth_key
-    }
+    auth_domain = var.api_auth_domain
+    auth_key    = var.api_auth_key
   }
-  db_usernames_map = {
-    superuser  = "postgres"
-    appuser    = "app"
-    ro_role    = "ro-role"
-    rw_role    = "rw-role"
-    admin_role = "admin-role"
+  k8_gateway = {
+    name = var.gateway_name
+    ip   = var.gateway_ip
   }
-  domain_prefix = {
-    dev  = "dev."
-    prod = ""
-  }
-  web_image_url = {
-    dev  = var.web_dev_image_url
-    prod = var.web_prod_image_url
-  }
-  api_image_url = {
-    dev  = var.api_dev_image_url
-    prod = var.api_prod_image_url
-  }
-  pgdb_image_url = {
-    dev  = var.pgdb_dev_image_url
-    prod = var.pgdb_prod_image_url
+  db_secrets        = var.pgdb_secret_name
+  k8_db_secrets     = var.pgdb_k8_secret_name
+  domain_prefix     = local.tags.env == "dev" ? "dev." : ""
+  replicas          = local.tags.env == "dev" ? 1 : 2
+  rg                = data.azurerm_resource_group.app_rg
+  vault             = data.azurerm_key_vault.app_vault
+  registry          = data.azurerm_container_registry.app_container_registry
+  k8_cluster        = data.azurerm_kubernetes_cluster.k8_cluster
+  k8_cluster_issuer = var.k8_cluster_issuer
+  k8_id             = data.azurerm_user_assigned_identity.k8_id
+  k8_secret_store   = var.secret_store_name
+  dns_zone          = data.azurerm_dns_zone.public_dns_zone
+  pgdb_server       = data.azurerm_postgresql_flexible_server.app_pgdb_server
+  app_routes = [
+    "${local.domain_prefix}${local.tags.app_name}",
+    "api.${local.domain_prefix}${local.tags.app_name}",
+    "web.${local.domain_prefix}${local.tags.app_name}",
+  ]
+  ports = {
+    http = "80"
+    tls  = "443"
   }
 }

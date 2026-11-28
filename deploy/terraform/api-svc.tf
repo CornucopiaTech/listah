@@ -1,25 +1,25 @@
 
-resource "kubernetes_manifest" "web_svc" {
+resource "kubernetes_manifest" "api_svc" {
   manifest = {
     "apiVersion" = "v1"
     "kind"       = "Service"
     "metadata" = {
-      "name"      = "${var.app_name}-web-svc"
-      "namespace" = var.env
+      "name"      = "${local.tags.app_name}-api-svc"
+      "namespace" = local.tags.env
       "labels" = {
-        "app"    = "${var.app_name}"
-        "env"    = "${var.env}"
-        "target" = "web"
-        "tier"   = "frontend"
+        "app"    = "${local.tags.app_name}"
+        "env"    = "${local.tags.env}"
+        "target" = "api"
+        "tier"   = "backend"
       }
     }
     "spec" = {
       "type" = "ClusterIP"
       "selector" = {
-        "app"    = "${var.app_name}"
-        "env"    = "${var.env}"
-        "target" = "web"
-        "tier"   = "frontend"
+        "app"    = "${local.tags.app_name}"
+        "env"    = "${local.tags.env}"
+        "target" = "api"
+        "tier"   = "backend"
       }
       "ports" = [
         {

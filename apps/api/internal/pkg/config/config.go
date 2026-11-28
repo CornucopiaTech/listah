@@ -12,6 +12,8 @@ import (
 type appNetworkConfig struct {
 	Address        string
 	AllowedOrigins string
+	TlsKey         string
+	TlsCert        string
 }
 
 type pgsqlDBConfig struct {
@@ -113,9 +115,17 @@ func loadApi() *appNetworkConfig {
 	var ao string
 	mustMapEnv(&ao, "ALLOWED_ORIGINS")
 
+	var kp string
+	mustMapEnv(&kp, "TLS_KEY")
+
+	var cp string
+	mustMapEnv(&cp, "TLS_CERT")
+
 	return &appNetworkConfig{
 		Address:        net.JoinHostPort("0.0.0.0", ap),
 		AllowedOrigins: ao,
+		TlsKey:         kp,
+		TlsCert:        cp,
 	}
 }
 

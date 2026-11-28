@@ -4,21 +4,21 @@ resource "kubernetes_manifest" "web_deployment" {
     "apiVersion" = "apps/v1"
     "kind"       = "Deployment"
     "metadata" = {
-      "name"      = "${var.app_name}-web-deployment"
-      "namespace" = var.env
+      "name"      = "${local.tags.app_name}-web-deployment"
+      "namespace" = local.tags.env
       "labels" = {
-        "app"    = "${var.app_name}"
-        "env"    = "${var.env}"
+        "app"    = "${local.tags.app_name}"
+        "env"    = "${local.tags.env}"
         "target" = "web"
         "tier"   = "frontend"
       }
     }
     "spec" = {
-      "replicas" = var.env == "dev" ? 1 : 2
+      "replicas" = local.replicas
       "selector" = {
         "matchLabels" = {
-          "app"    = "${var.app_name}"
-          "env"    = "${var.env}"
+          "app"    = "${local.tags.app_name}"
+          "env"    = "${local.tags.env}"
           "target" = "web"
           "tier"   = "frontend"
         }
@@ -26,8 +26,8 @@ resource "kubernetes_manifest" "web_deployment" {
       "template" = {
         "metadata" = {
           "labels" = {
-            "app"    = "${var.app_name}"
-            "env"    = "${var.env}"
+            "app"    = "${local.tags.app_name}"
+            "env"    = "${local.tags.env}"
             "target" = "web"
             "tier"   = "frontend"
           }
@@ -35,16 +35,16 @@ resource "kubernetes_manifest" "web_deployment" {
         "spec" = {
           "containers" = [
             {
-              "name"  = "${var.app_name}-web-container"
-              "image" = var.image_url
+              "name"  = "${local.tags.app_name}-web-container"
+              "image" = local.image_url.web
               "ports" = [
                 {
                   "name"          = "http"
-                  "containerPort" = 80
+                  "containerPort" = local.ports.http
                 },
                 {
                   "name"          = "https"
-                  "containerPort" = 443
+                  "containerPort" = local.ports.tls
                 }
               ]
               "volumeMounts" = [
@@ -57,7 +57,7 @@ resource "kubernetes_manifest" "web_deployment" {
               "envFrom" = [
                 {
                   "configMapRef" = {
-                    "name" = "${var.app_name}-web-configmap"
+                    "name" = "${local.tags.app_name}-web-configmap"
                   }
                 }
               ]
@@ -67,18 +67,11 @@ resource "kubernetes_manifest" "web_deployment" {
                   "value" = "False"
                 },
                 {
-                  "name"  = "TLS_CERT"
-                  "value" = "/etc/tls/tls.crt"
-                },
-                {
-                  "name"  = "TLS_KEY"
-                  "value" = "/etc/tls/tls.key"
-                },
-                {
                   "name" = "AUTH_KEY"
                   "valueFrom" = {
                     "secretKeyRef" = {
-                      "name" = "${var.app_name}-web-auth"
+                      # "name" = "${local.tags.app_name}-web-auth"
+                      "name" = kubernetes_manifest.web_secrets.manifest.metadata.name
                       "key"  = "web_auth_key"
                     }
                   }
@@ -90,7 +83,7 @@ resource "kubernetes_manifest" "web_deployment" {
             {
               "name" = "tls"
               "secret" = {
-                "secretName" = var.tls_secret
+                "secretName" = kubernetes_manifest.app_cert.manifest.spec.secretName
               }
             }
           ]

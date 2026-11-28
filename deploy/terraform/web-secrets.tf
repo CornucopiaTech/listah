@@ -4,11 +4,11 @@ resource "kubernetes_manifest" "web_secrets" {
     "apiVersion" = "external-secrets.io/v1"
     "kind"       = "ExternalSecret"
     "metadata" = {
-      "name"      = "${var.app_name}-web-auth"
-      "namespace" = "${var.env}"
+      "name"      = "${local.tags.app_name}-web-auth"
+      "namespace" = "${local.tags.env}"
       "labels" = {
-        "app"    = "${var.app_name}"
-        "env"    = "${var.env}"
+        "app"    = "${local.tags.app_name}"
+        "env"    = "${local.tags.env}"
         "target" = "web"
         "tier"   = "frontend"
       }
@@ -17,10 +17,10 @@ resource "kubernetes_manifest" "web_secrets" {
       "refreshInterval" = "0h00m30s"
       "secretStoreRef" = {
         "kind" = "ClusterSecretStore"
-        "name" = var.secret_store
+        "name" = local.k8_secret_store
       }
       "target" = {
-        "name"           = "${var.app_name}-web-auth"
+        "name"           = "${local.tags.app_name}-web-auth"
         "creationPolicy" = "Owner"
       }
       "data" = [

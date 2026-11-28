@@ -24,7 +24,7 @@ import {
 
 
 export async function postFilter(f: IFilter[]) {
-  const url = `${window.runtimeConfig.apiUrl}/${ApiEndpoints.updateFilter}`;
+  const url = `/api/${ApiEndpoints.updateFilter}`;
   try {
     const token = await getToken();
     if (!token) {
@@ -62,7 +62,7 @@ export async function postFilter(f: IFilter[]) {
 }
 
 export async function getFilter(opts: IReadRequest): Promise<IFilterReadResponse> {
-  const url = `${window.runtimeConfig.apiUrl}/${ApiEndpoints.readFilter}`;
+  const url = `/api/${ApiEndpoints.readFilter}`;
   try {
     const token = await getToken();
     if (!token) {

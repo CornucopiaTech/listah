@@ -1,14 +1,14 @@
 
-resource "kubernetes_manifest" "pgdb_schema_mutation" {
+resource "kubernetes_manifest" "pgdb_flex_schema_mutation" {
   manifest = {
     apiVersion = "batch/v1"
     kind       = "Job"
     metadata = {
-      name      = "${var.app_name}-pgdb-db-schema-mutation"
-      namespace = var.env
+      name      = "${local.tags.app_name}-pgdb-flex-db-schema-mutation"
+      namespace = local.tags.env
       labels = {
-        app    = "${var.app_name}"
-        env    = "${var.env}"
+        app    = "${local.tags.app_name}"
+        env    = "${local.tags.env}"
         target = "pgdb"
         tier   = "data"
       }
@@ -23,14 +23,15 @@ resource "kubernetes_manifest" "pgdb_schema_mutation" {
         spec = {
           containers = [
             {
-              name  = "${var.app_name}-pgdb-db-schema-mutation"
-              image = var.image_url
+              name  = "${local.tags.app_name}-pgdb-db-schema-mutation"
+              image = local.image_url.pgdb
               env = [
                 {
                   name = "LIQUIBASE_COMMAND_USERNAME"
                   valueFrom = {
                     secretKeyRef = {
-                      name = "${kubernetes_manifest.pgdb_admin_role_secrets.manifest.spec.target.name}"
+                      # name = kubernetes_manifest.pgdb_secrets.manifest.metadata.name
+                      name = local.k8_db_secrets
                       key  = "username"
                     }
                   }
@@ -39,7 +40,8 @@ resource "kubernetes_manifest" "pgdb_schema_mutation" {
                   name = "LIQUIBASE_COMMAND_PASSWORD"
                   valueFrom = {
                     secretKeyRef = {
-                      name = "${kubernetes_manifest.pgdb_admin_role_secrets.manifest.spec.target.name}"
+                      # name = kubernetes_manifest.pgdb_secrets.manifest.metadata.name
+                      name = local.k8_db_secrets
                       key  = "password"
                     }
                   }
@@ -50,7 +52,7 @@ resource "kubernetes_manifest" "pgdb_schema_mutation" {
                 },
                 {
                   name  = "DATABASE_NAME"
-                  value = "app"
+                  value = azurerm_postgresql_flexible_server_database.app_pgdb.name
                 },
                 {
                   name  = "DATABASE_PORT"
@@ -58,8 +60,7 @@ resource "kubernetes_manifest" "pgdb_schema_mutation" {
                 },
                 {
                   name  = "DATABASE_HOST"
-                  value = "${kubernetes_manifest.pgdb_cluster.manifest.metadata.name}-rw.${var.env}.svc.cluster.local"
-                  # value = "${var.app_name}-pgdb-cluster-rw.${var.env}.svc.cluster.local"
+                  value = local.pgdb_server.fqdn
                 },
                 {
                   name  = "LIQUIBASE_COMMAND_URL"
@@ -73,11 +74,5 @@ resource "kubernetes_manifest" "pgdb_schema_mutation" {
       }
       backoffLimit = "4"
     }
-
   }
-  # wait_for_completion = "true"
-  depends_on = [
-    kubernetes_manifest.pgdb_cluster,
-    kubernetes_manifest.pgdb_admin_role_secrets
-  ]
 }

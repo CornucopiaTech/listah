@@ -29,7 +29,7 @@ COPY nginx.conf /etc/nginx/conf.d/default.conf
 # # If you have native C++ bindings, add --build-from-source flag
 # RUN npm ci --omit=dev
 
-EXPOSE 80
+EXPOSE 443
 
 # Copy entrypoint
 COPY --chown=10001:10001 --chmod=0755 entrypoint.sh /entrypoint.sh

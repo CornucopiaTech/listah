@@ -4,23 +4,23 @@ resource "kubernetes_manifest" "api_secrets" {
     "apiVersion" = "external-secrets.io/v1"
     "kind"       = "ExternalSecret"
     "metadata" = {
-      "name"      = "${var.app_name}-api-auth"
-      "namespace" = "${var.env}"
+      "name"      = "${local.tags.app_name}-api-auth"
+      "namespace" = "${local.tags.env}"
       "labels" = {
-        "app"    = "${var.app_name}"
-        "env"    = "${var.env}"
+        "app"    = "${local.tags.app_name}"
+        "env"    = "${local.tags.env}"
         "target" = "api"
         "tier"   = "backend"
       }
     }
     "spec" = {
-      "refreshInterval" = "0h30m00s"
+      "refreshInterval" = "1h00m00s"
       "secretStoreRef" = {
         "kind" = "ClusterSecretStore"
-        "name" = var.secret_store
+        "name" = local.k8_secret_store
       }
       "target" = {
-        "name"           = "${var.app_name}-api-auth"
+        "name"           = "${local.tags.app_name}-api-auth"
         "creationPolicy" = "Owner"
       }
       "data" = [

@@ -24,7 +24,7 @@ import {
 
 
 export async function postItem(item: IItem[]) {
-  const url = `${window.runtimeConfig.apiUrl}/${ApiEndpoints.updateItem}`;
+  const url = `/api/${ApiEndpoints.updateItem}`;
   try {
     const token = await getToken();
     if (!token) {
@@ -64,7 +64,7 @@ export async function postItem(item: IItem[]) {
 
 
 export async function getItem(opts: IReadRequest): Promise<IItemReadResponse> {
-  const url = `${window.runtimeConfig.apiUrl}/${ApiEndpoints.readItem}`;
+  const url = `/api/${ApiEndpoints.readItem}`;
   try {
     const token = await getToken();
     if (!token) {

@@ -28,7 +28,7 @@ import {
 
 
 export async function postTag(t: ITag[]) {
-  const url = `${window.runtimeConfig.apiUrl}/${ApiEndpoints.updateTag}`;
+  const url = `/api/${ApiEndpoints.updateTag}`;
   try {
     const token = await getToken();
     if (!token) {
@@ -67,7 +67,7 @@ export async function postTag(t: ITag[]) {
 }
 
 export async function getTag(opts: IReadRequest): Promise<ITagReadResponse> {
-  const url = `${window.runtimeConfig.apiUrl}/${ApiEndpoints.readTag}`;
+  const url = `/api/${ApiEndpoints.readTag}`;
   try {
     const token = await getToken();
     if (!token) {
@@ -107,7 +107,7 @@ export async function getTag(opts: IReadRequest): Promise<ITagReadResponse> {
 
 
 export async function getTagProperty(opts: IReadRequest): Promise<ITagPropertyReadResponse> {
-  const url = `${window.runtimeConfig.apiUrl}/${ApiEndpoints.readTagProperty}`;
+  const url = `/api/${ApiEndpoints.readTagProperty}`;
   try {
     const token = await getToken();
     if (!token) {

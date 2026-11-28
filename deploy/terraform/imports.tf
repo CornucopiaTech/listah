@@ -19,7 +19,7 @@ data "azurerm_kubernetes_cluster" "k8_cluster" {
   resource_group_name = var.root_rg
 }
 
-data "azurerm_user_assigned_identity" "k8_control_plane_identity" {
+data "azurerm_user_assigned_identity" "k8_id" {
   name                = var.k8_control_plane_identity_name
   resource_group_name = var.root_rg
 }
@@ -30,16 +30,12 @@ data "azurerm_dns_zone" "public_dns_zone" {
   resource_group_name = var.root_rg
 }
 
+data "azurerm_postgresql_flexible_server" "app_pgdb_server" {
+  name                = var.pgdb_server_name
+  resource_group_name = var.root_rg
+}
 
-
-
-# data "azurerm_virtual_network" "app_network" {
-#   name                = var.vnet_name
-#   resource_group_name = var.vnet_rg
-# }
-
-# data "azurerm_subnet" "app_subnet" {
-#   name                 = var.subnet_name
-#   virtual_network_name = data.azurerm_virtual_network.app_network.name
-#   resource_group_name  = data.azurerm_virtual_network.app_network.resource_group_name
+# data "azurerm_key_vault_secret" "app_pgdb_secret" {
+#   name                = var.pgdb_secret_name
+#   resource_group_name = var.root_rg
 # }

@@ -18,6 +18,11 @@ variable "app_name" {
   default     = "listah"
 }
 
+variable "env" {
+  type        = string
+  description = "deployment environment"
+}
+
 variable "resource_group_name" {
   type        = string
   description = "Resource group name"

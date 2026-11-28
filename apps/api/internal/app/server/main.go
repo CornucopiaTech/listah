@@ -44,13 +44,13 @@ func Run() (err error) {
 	srv := &http.Server{
 		Addr:         i.Config.Api.Address,
 		BaseContext:  func(_ net.Listener) context.Context { return ctx },
-		ReadTimeout:  time.Second,
+		ReadTimeout:  10 * time.Second,
 		WriteTimeout: 10 * time.Second,
 		Handler:      handler,
 	}
 	srvErr := make(chan error, 1)
 	go func() {
-		srvErr <- srv.ListenAndServe()
+		srvErr <- srv.ListenAndServeTLS(i.Config.Api.TlsCert, i.Config.Api.TlsKey)
 	}()
 
 	// Wait for interruption.
