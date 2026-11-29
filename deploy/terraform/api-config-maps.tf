@@ -1,7 +1,7 @@
 
 resource "kubernetes_config_map_v1" "api_config_map" {
   metadata {
-    name      = "${local.tags.app_name}-api-configmap"
+    name      = "${local.tags.app_name}-api"
     namespace = local.tags.env
     labels = {
       app    = local.tags.app_name

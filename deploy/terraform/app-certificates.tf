@@ -12,14 +12,7 @@ resource "kubernetes_manifest" "app_cert" {
       privateKey = {
         rotationPolicy = "Always"
       }
-      dnsNames = [
-        "${local.domain_prefix}${local.tags.app_name}.${local.dns_zone.name}",
-        "api.${local.domain_prefix}${local.tags.app_name}.${local.dns_zone.name}",
-        "web.${local.domain_prefix}${local.tags.app_name}.${local.dns_zone.name}",
-        "www.${local.domain_prefix}${local.tags.app_name}.${local.dns_zone.name}",
-        "www.api.${local.domain_prefix}${local.tags.app_name}.${local.dns_zone.name}",
-        "www.web.${local.domain_prefix}${local.tags.app_name}.${local.dns_zone.name}",
-      ]
+      dnsNames = local.sni
       usages = [
         "digital signature",
         "key encipherment",

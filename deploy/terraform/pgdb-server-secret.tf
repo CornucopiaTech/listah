@@ -1,12 +1,12 @@
 # resource "kubernetes_manifest" "pgdb_secrets" {
 #   manifest = {
-#     "apiVersion" = "external-secrets.io/v1"
-#     "kind"       = "ExternalSecret"
-#     "metadata" = {
+#     apiVersion = "external-secrets.io/v1"
+#     kind      = "ExternalSecret"
+#     metadata = {
 #       "name"    = "${var.root_name}-pgdb-flex-server-secret"
 #       namespace = local.tags.env
 #     }
-#     "spec" = {
+#     spec = {
 #       "refreshInterval" = "1h00m00s"
 #       "secretStoreRef" = {
 #         "kind" = "ClusterSecretStore"

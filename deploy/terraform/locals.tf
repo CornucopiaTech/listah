@@ -27,6 +27,7 @@ locals {
   db_secrets        = var.pgdb_secret_name
   k8_db_secrets     = var.pgdb_k8_secret_name
   domain_prefix     = local.tags.env == "dev" ? "dev." : ""
+  alt_domain_prefix = local.tags.env == "dev" ? ".dev" : ""
   replicas          = local.tags.env == "dev" ? 1 : 2
   rg                = data.azurerm_resource_group.app_rg
   vault             = data.azurerm_key_vault.app_vault
@@ -37,11 +38,33 @@ locals {
   k8_secret_store   = var.secret_store_name
   dns_zone          = data.azurerm_dns_zone.public_dns_zone
   pgdb_server       = data.azurerm_postgresql_flexible_server.app_pgdb_server
-  app_routes = [
-    "${local.domain_prefix}${local.tags.app_name}",
-    "api.${local.domain_prefix}${local.tags.app_name}",
-    "web.${local.domain_prefix}${local.tags.app_name}",
+  # app_routes = [
+  #   "${local.domain_prefix}${local.tags.app_name}",
+  #   "api.${local.domain_prefix}${local.tags.app_name}",
+  #   "web.${local.domain_prefix}${local.tags.app_name}",
+  # ]
+  app_routes_map = {
+    index_alt = "${local.domain_prefix}${local.tags.app_name}",
+    api_alt   = "api.${local.domain_prefix}${local.tags.app_name}",
+    web_alt   = "web.${local.domain_prefix}${local.tags.app_name}",
+    # Alt routes
+    index = "${local.tags.app_name}${local.alt_domain_prefix}",
+    api   = "api.${local.tags.app_name}${local.alt_domain_prefix}",
+    web   = "web.${local.tags.app_name}${local.alt_domain_prefix}",
+  }
+  base_routes = sort([
+    for k in setproduct(["", "www."], values(local.app_routes_map)) :
+    "${k[0]}${k[1]}"
+  ])
+  sni = [
+    for k in local.base_routes :
+    "${k}.${local.dns_zone.name}"
   ]
+  dns = local.base_routes[*]
+  app_routes = {
+    for k, v in local.app_routes_map :
+    k => "${v}.${local.dns_zone.name}"
+  }
   ports = {
     http = "80"
     tls  = "443"
