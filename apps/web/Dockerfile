@@ -22,14 +22,14 @@ COPY --from=build /app/dist /usr/share/nginx/html
 # Copy config template
 COPY ./public/config.template.json /usr/share/nginx/html/config.template.json
 
-# Copy Nginx config
-COPY nginx.conf /etc/nginx/conf.d/default.conf
+# # Copy Nginx config
+# COPY nginx.conf /etc/nginx/conf.d/default.conf
 
-# # Install ONLY production dependencies.
-# # If you have native C++ bindings, add --build-from-source flag
-# RUN npm ci --omit=dev
+# Copy Nginx config Template
+COPY nginx.conf.template /etc/nginx/templates/default.conf.template
 
 EXPOSE 443
+EXPOSE 80
 
 # Copy entrypoint
 COPY --chown=10001:10001 --chmod=0755 entrypoint.sh /entrypoint.sh

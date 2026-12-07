@@ -52,9 +52,9 @@ export function BreadcrumbProvider({ children, route, }: { children: ReactNode, 
       search: (prev: IUrlSearch) => {
         return {
           p: prev.p,
-          c: DefaultUrlSearch.c,
-          e: DefaultUrlSearch.e,
-          s: DefaultUrlSearch.s,
+          c: encodeState(DefaultUrlSearch.c),
+          e: encodeState(DefaultUrlSearch.e),
+          s: encodeState(DefaultUrlSearch.s),
         }
       },
     });

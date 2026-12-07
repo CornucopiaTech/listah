@@ -100,7 +100,7 @@ resource "kubernetes_deployment_v1" "api_deployment" {
         volume {
           name = "tls"
           secret {
-            secret_name = kubernetes_manifest.app_cert.manifest.spec.secretName
+            secret_name = kubernetes_manifest.api_cert.manifest.spec.secretName
           }
         }
       }

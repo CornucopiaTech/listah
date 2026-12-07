@@ -24,8 +24,8 @@ import { routeTree } from './routeTree.gen'
 // import reportWebVitals from './reportWebVitals.ts'
 import NotFound from '@/components/pages/NotFound';
 import theme from '@/system/theme';
-import { GlobalShell } from '@/components/layout';
-
+import { GlobalPageShell } from '@/components';
+import { NavProvider } from "@/components/layout/shell";
 
 
 declare global {
@@ -132,8 +132,7 @@ function App() {
         context={{
           queryClient,
           user,
-        }}
-      />
+        }} />
     </StrictModeWrapper>
   )
 }
@@ -152,7 +151,9 @@ loadConfig().then(
         <ClerkProvider publishableKey={aKey} appearance={{
           theme: 'simple',
         }}>
-          <GlobalShell> <App /> </GlobalShell>
+          <GlobalPageShell>
+            <App />
+          </GlobalPageShell>
         </ClerkProvider>
 
       )

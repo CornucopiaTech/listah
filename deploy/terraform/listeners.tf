@@ -22,7 +22,14 @@ resource "kubernetes_manifest" "listeners" {
           port     = local.ports.tls
           protocol = "TLS"
           tls = {
-            mode = "Passthrough"
+            mode = "Terminate"
+            certificateRefs = [
+              {
+                kind  = "Secret"
+                group = ""
+                name  = kubernetes_manifest.api_cert.manifest.spec.secretName
+              }
+            ]
           }
           allowedRoutes = {
             namespaces = {
@@ -35,26 +42,6 @@ resource "kubernetes_manifest" "listeners" {
             }
           }
         },
-        # # API TLS 2
-        # {
-        #   name     = "${local.tags.app_name}-api-${local.tags.env}-tls"
-        #   hostname = "api.${local.tags.app_name}.${local.domain_prefix}${local.dns_zone.name}"
-        #   port     = local.ports.tls
-        #   protocol = "TLS"
-        #   tls = {
-        #     mode = "Passthrough"
-        #   }
-        #   allowedRoutes = {
-        #     namespaces = {
-        #       from = "Selector"
-        #       selector = {
-        #         matchLabels = {
-        #           shared-gateway-access = "true"
-        #         }
-        #       }
-        #     }
-        #   }
-        # },
         # API HTTP 1
         {
           name     = "${local.tags.app_name}-api-${local.tags.env}-http"
@@ -72,23 +59,6 @@ resource "kubernetes_manifest" "listeners" {
             }
           }
         },
-        # # API HTTP 2
-        # {
-        #   name     = "${local.tags.app_name}-api-${local.tags.env}-http"
-        #   hostname = "api.${local.tags.app_name}.${local.domain_prefix}${local.dns_zone.name}"
-        #   port     = local.ports.http
-        #   protocol = "HTTP"
-        #   allowedRoutes = {
-        #     namespaces = {
-        #       from = "Selector"
-        #       selector = {
-        #         matchLabels = {
-        #           shared-gateway-access = "true"
-        #         }
-        #       }
-        #     }
-        #   }
-        # },
         # ================== WEB
         # Web TLS 1
         {
@@ -97,7 +67,14 @@ resource "kubernetes_manifest" "listeners" {
           port     = local.ports.tls
           protocol = "TLS"
           tls = {
-            mode = "Passthrough"
+            mode = "Terminate"
+            certificateRefs = [
+              {
+                kind  = "Secret"
+                group = ""
+                name  = kubernetes_manifest.web_cert.manifest.spec.secretName
+              }
+            ]
           }
           allowedRoutes = {
             namespaces = {
@@ -110,26 +87,6 @@ resource "kubernetes_manifest" "listeners" {
             }
           }
         },
-        # # Web TLS 2
-        # {
-        #   name     = "${local.tags.app_name}-web-${local.tags.env}-tls"
-        #   hostname = "web.${local.tags.app_name}.${local.domain_prefix}${local.dns_zone.name}"
-        #   port     = local.ports.tls
-        #   protocol = "TLS"
-        #   tls = {
-        #     mode = "Passthrough"
-        #   }
-        #   allowedRoutes = {
-        #     namespaces = {
-        #       from = "Selector"
-        #       selector = {
-        #         matchLabels = {
-        #           shared-gateway-access = "true"
-        #         }
-        #       }
-        #     }
-        #   }
-        # },
         # Web HTTP 1
         {
           name     = "${local.tags.app_name}-web-${local.tags.env}-http"
@@ -147,23 +104,6 @@ resource "kubernetes_manifest" "listeners" {
             }
           }
         },
-        # # Web HTTP 2
-        # {
-        #   name     = "${local.tags.app_name}-web-${local.tags.env}-http"
-        #   hostname = "web.${local.tags.app_name}.${local.domain_prefix}${local.dns_zone.name}"
-        #   port     = local.ports.http
-        #   protocol = "HTTP"
-        #   allowedRoutes = {
-        #     namespaces = {
-        #       from = "Selector"
-        #       selector = {
-        #         matchLabels = {
-        #           shared-gateway-access = "true"
-        #         }
-        #       }
-        #     }
-        #   }
-        # },
       ]
     }
   }

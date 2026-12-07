@@ -5,9 +5,13 @@ import {
 
 
 
+// import {
+//   Tags
+// } from "@/components/pages/Tags";
+
 import {
   Tags
-} from "@/components/pages/Tags";
+} from "@/pages/Tags";
 import {
   getUrlSearch,
 } from '@/helpers/encoders';

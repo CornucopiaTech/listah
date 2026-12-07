@@ -65,12 +65,21 @@ resource "kubernetes_deployment_v1" "web_deployment" {
               }
             }
           }
+          env {
+            name  = "WEB_PROXY_LOCATION"
+            value = "/api/"
+          }
+          env {
+            name = "WEB_PROXY_PASS_URL"
+            # value = "https://${local.app_routes.api}/"
+            value = "http://${kubernetes_service_v1.api_svc.metadata[0].name}.${kubernetes_service_v1.api_svc.metadata[0].namespace}.svc.cluster.local:${local.ports.http}/"
+          }
         }
 
         volume {
           name = "tls"
           secret {
-            secret_name = kubernetes_manifest.app_cert.manifest.spec.secretName
+            secret_name = kubernetes_manifest.web_cert.manifest.spec.secretName
           }
         }
       }

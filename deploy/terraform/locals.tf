@@ -56,8 +56,30 @@ locals {
     for k in setproduct(["", "www."], values(local.app_routes_map)) :
     "${k[0]}${k[1]}"
   ])
+  web_base_routes = sort([
+    for k in setproduct(
+      ["", "www."],
+      [local.app_routes_map.web, local.app_routes_map.web_alt]
+    ) :
+    "${k[0]}${k[1]}"
+  ])
+  api_base_routes = sort([
+    for k in setproduct(
+      ["", "www."],
+      [local.app_routes_map.api, local.app_routes_map.api_alt]
+    ) :
+    "${k[0]}${k[1]}"
+  ])
   sni = [
     for k in local.base_routes :
+    "${k}.${local.dns_zone.name}"
+  ]
+  web_sni = [
+    for k in local.web_base_routes :
+    "${k}.${local.dns_zone.name}"
+  ]
+  api_sni = [
+    for k in local.api_base_routes :
     "${k}.${local.dns_zone.name}"
   ]
   dns = local.base_routes[*]

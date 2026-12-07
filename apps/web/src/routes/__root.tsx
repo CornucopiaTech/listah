@@ -14,15 +14,14 @@ import LinearProgress from '@mui/material/LinearProgress';
 
 
 import { Landing } from '@/components/pages/Landing';
-import { AppShell } from '@/components/layout';
-
+import { NavProvider } from "@/components/layout/shell";
 
 
 const RootComponent = () => {
   const { isSignedIn, isLoaded, } = useUser();
-  if (!isLoaded) return <AppShell> <LinearProgress /></AppShell>
-  if (!isSignedIn) return <AppShell><Landing /></AppShell>
-  return <AppShell><Outlet /></AppShell>;
+  if (!isLoaded) return <LinearProgress />
+  if (!isSignedIn) return <Landing />
+  return <NavProvider> <Outlet /></NavProvider>;
 }
 
 export const Route = createRootRoute({
@@ -41,5 +40,5 @@ export const Route = createRootRoute({
     ],
   }),
   component: RootComponent,
-  pendingComponent: () => <AppShell> <LinearProgress /></AppShell>,
+  pendingComponent: () => <LinearProgress />,
 })

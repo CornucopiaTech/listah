@@ -1,10 +1,10 @@
 
-resource "kubernetes_manifest" "web_tls_route" {
+resource "kubernetes_manifest" "web_encrypt_route" {
   manifest = {
     apiVersion = "gateway.networking.k8s.io/v1"
     kind       = "TLSRoute"
     metadata = {
-      name      = "${local.tags.app_name}-web-tls"
+      name      = "${local.tags.app_name}-web-encrypt"
       namespace = local.tags.env
       labels = {
         app = "${local.tags.app_name}"
@@ -13,11 +13,6 @@ resource "kubernetes_manifest" "web_tls_route" {
     }
     spec = {
       parentRefs = [
-        # {
-        #   name        = local.k8_gateway.name
-        #   namespace   = local.tags.root_name
-        #   sectionName = "tls"
-        # },
         {
           name        = kubernetes_manifest.listeners.manifest.metadata.name
           namespace   = kubernetes_manifest.listeners.manifest.metadata.namespace
@@ -32,7 +27,7 @@ resource "kubernetes_manifest" "web_tls_route" {
           backendRefs = [
             {
               "name" = "${local.tags.app_name}-web"
-              "port" = local.ports.tls
+              "port" = local.ports.http
             }
           ]
         }
@@ -41,12 +36,12 @@ resource "kubernetes_manifest" "web_tls_route" {
   }
 }
 
-resource "kubernetes_manifest" "web_http_route" {
+resource "kubernetes_manifest" "web_unencrypt_route" {
   manifest = {
     apiVersion = "gateway.networking.k8s.io/v1"
     kind       = "HTTPRoute"
     metadata = {
-      name      = "${local.tags.app_name}-web-http"
+      name      = "${local.tags.app_name}-web-unencrypt"
       namespace = local.tags.env
       labels = {
         app = "${local.tags.app_name}"
@@ -55,11 +50,6 @@ resource "kubernetes_manifest" "web_http_route" {
     }
     spec = {
       parentRefs = [
-        # {
-        #   name        = local.k8_gateway.name
-        #   namespace   = local.tags.root_name
-        #   sectionName = "http"
-        # }
         {
           name        = kubernetes_manifest.listeners.manifest.metadata.name
           namespace   = kubernetes_manifest.listeners.manifest.metadata.namespace

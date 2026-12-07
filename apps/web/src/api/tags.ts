@@ -88,6 +88,7 @@ export async function getTag(opts: IReadRequest): Promise<ITagReadResponse> {
       let payload: BackendErrorPayload | undefined;
       try {
         payload = await res.json();
+        // console.info({ payload })
       } catch {
         // Response wasn't JSON (e.g., gateway crash)
       }
@@ -96,9 +97,11 @@ export async function getTag(opts: IReadRequest): Promise<ITagReadResponse> {
       throw new AppError(payload?.message || GenericError, res.status, rId, payload);
     }
     const data = await res.json();
+    // console.info({ data })
     return data;
 
   } catch (e) {
+    // console.info({ e });
     if (e instanceof AppError) throw e;
     // Catch browser level network dropouts ("Failed to fetch" / "NetworkError")
     throw new AppError(GenericError, 0, undefined, { code: GenericCode, message: (e as Error).message });

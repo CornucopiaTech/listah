@@ -41,8 +41,16 @@ func Run() (err error) {
 	handler := handle(i)
 
 	// Start HTTP server.
-	srv := &http.Server{
-		Addr:         i.Config.Api.Address,
+	esrv := &http.Server{
+		Addr:         i.Config.Api.EncryptedAddress,
+		BaseContext:  func(_ net.Listener) context.Context { return ctx },
+		ReadTimeout:  10 * time.Second,
+		WriteTimeout: 10 * time.Second,
+		Handler:      handler,
+	}
+	// Start HTTP server.
+	usrv := &http.Server{
+		Addr:         i.Config.Api.UnencryptedAddress,
 		BaseContext:  func(_ net.Listener) context.Context { return ctx },
 		ReadTimeout:  10 * time.Second,
 		WriteTimeout: 10 * time.Second,
@@ -50,7 +58,10 @@ func Run() (err error) {
 	}
 	srvErr := make(chan error, 1)
 	go func() {
-		srvErr <- srv.ListenAndServeTLS(i.Config.Api.TlsCert, i.Config.Api.TlsKey)
+		srvErr <- usrv.ListenAndServe()
+	}()
+	go func() {
+		srvErr <- esrv.ListenAndServeTLS(i.Config.Api.TlsCert, i.Config.Api.TlsKey)
 	}()
 
 	// Wait for interruption.
@@ -65,6 +76,13 @@ func Run() (err error) {
 	}
 
 	// When Shutdown is called, ListenAndServe immediately returns ErrServerClosed.
-	err = srv.Shutdown(context.Background())
+	uerr := usrv.Shutdown(context.Background())
+	eerr := esrv.Shutdown(context.Background())
+	if uerr != nil {
+		err = uerr
+	}
+	if eerr != nil {
+		err = eerr
+	}
 	return
 }
