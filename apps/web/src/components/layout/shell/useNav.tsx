@@ -2,7 +2,6 @@
 import {
   useMemo,
   createContext,
-  useCallback,
   useContext,
 } from "react";
 import type {
@@ -45,15 +44,7 @@ export function NavProvider({ children }: { children: ReactNode }) {
         pathname.includes("/filters") ? "/filters" :
           ""
   );
-  // const getRouteName = useCallback(() => {
-  //   if (pathname.includes("/tags")) return "Tags"
-  //   else if (pathname.includes("/items")) return "Items"
-  //   else if (pathname.includes("/filters")) return "Filters"
-  //   else return ""
-  // }, []);
 
-  // const routeName = getRouteName();
-  // const checkActive = useCallback((val: string) => pathname.includes(val), []);
   const queryParams = new URLSearchParams(DefaultUrlSearch).toString();
   const bottomIconSx = { color: theme.palette.primary.dark };
   const desktopDrawerWidth = 240;
@@ -62,7 +53,6 @@ export function NavProvider({ children }: { children: ReactNode }) {
   const setDrawer = useAppStore((state) => state.setDrawer);
   const openDrawer = () => setDrawer(true);
   const closeDrawer = () => setDrawer(false);
-
 
 
   const navItems: Array<INavItem> = [
@@ -83,9 +73,6 @@ export function NavProvider({ children }: { children: ReactNode }) {
     },
   ];
 
-
-
-
   const contextValue = useMemo(() => ({
     routeName,
     navItems,
@@ -95,7 +82,6 @@ export function NavProvider({ children }: { children: ReactNode }) {
     openDrawer,
     closeDrawer,
   } as unknown as INavContext), []);
-
 
   return (
     <NavContext.Provider value={contextValue} >

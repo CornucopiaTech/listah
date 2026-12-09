@@ -1,11 +1,16 @@
 import * as z from "zod";
 
 import {
-} from "./pagination";
+} from "@/app-types/pagination";
 import {
   ZTag,
-} from "@/app-types/tag";
-
+} from "@/features/tags/tag";
+import {
+  ZReadQuery,
+  ZPagination,
+  DefaultReadQuery,
+  DefaultPagination,
+} from "@/app-types";
 
 
 
@@ -64,4 +69,18 @@ export const DefaultItem = {
   softDelete: false,
   suspension: null,
   updatedAt: "",
+}
+
+
+
+export const ZItemReadResponse = z.object({
+  items: z.array(ZItem).catch([]),
+  query: ZReadQuery.catch(DefaultReadQuery),
+  pagination: ZPagination.catch(DefaultPagination),
+});
+export type IItemReadResponse = z.infer<typeof ZItemReadResponse>;
+export const DefaultItemReadResponse: IItemReadResponse = {
+  items: [],
+  query: DefaultReadQuery,
+  pagination: DefaultPagination,
 }

@@ -13,7 +13,7 @@ import LinearProgress from '@mui/material/LinearProgress';
 
 
 
-import { Landing } from '@/components/pages/Landing';
+import { Landing } from '@/pages/Landing';
 import { NavProvider } from "@/components/layout/shell";
 
 

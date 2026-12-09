@@ -14,7 +14,6 @@ import {
 
 // Internal imports
 import type {
-  ICreateContext,
   IUrlSearch,
 } from "@/app-types";
 import {
@@ -24,11 +23,18 @@ import {
   encodeState,
 } from '@/helpers/encoders';
 import {
-  DefaultItem,
-  DefaultFilter,
-  DefaultTag,
+
 } from '@/app-types';
 
+import {
+  DefaultItem,
+  DefaultTag,
+  DefaultFilter,
+} from '@/features';
+import {
+  type ICreateNewContext,
+  useCreateNew,
+} from "@/features/create-new";
 
 
 export function CreateProvider({ children }: { children: ReactNode }) {
@@ -75,7 +81,7 @@ export function CreateProvider({ children }: { children: ReactNode }) {
     addNewItemClick,
     addNewFilterClick,
     addNewTagClick,
-  } as unknown as ICreateContext), []);
+  } as unknown as ICreateNewContext), []);
 
 
   return <CreateContext.Provider value={contextValue}> {children} </CreateContext.Provider>

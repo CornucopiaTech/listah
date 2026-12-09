@@ -25,7 +25,7 @@ const theme = responsiveFontSizes(createTheme(
     typography,
     shape: {
       // "borderRadius": 1
-      borderRadius: 10,
+      borderRadius: 3,
     },
     // @ts-ignore
     components,

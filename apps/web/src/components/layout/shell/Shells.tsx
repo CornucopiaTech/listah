@@ -148,7 +148,19 @@ export function PageShell({ children }: { children: ReactNode }) {
           ))}
         </List>
       </Drawer>
-      {children}
+
+      {/* Main Content Area */}
+      <Box
+        component="main"
+        sx={{
+          flexGrow: 1,
+          p: { xs: 2, sm: 3, lg: 4 },
+          pt: { xs: 9, sm: 10, lg: 4 },
+          pb: { xs: 11, md: 4 },
+          maxWidth: '100%',
+        }} >
+        {children}
+      </Box>
 
       {/* Mobile Bottom Navigation (xs - sm) */}
       <Paper
@@ -162,20 +174,25 @@ export function PageShell({ children }: { children: ReactNode }) {
           zIndex: (theme) => theme.zIndex.appBar,
           borderTop: 1,
           borderColor: 'divider',
+          // marginTop: "3rem",
         }} >
-        <BottomNavigation
-          value={routeName}
-          // onChange={(_, newValue: NavRoute) => onRouteChange(newValue)}
-          showLabels >
+        <BottomNavigation value={routeName} showLabels >
           {navItems.map((item) => (
+            // <MuiLink component={RouterLink} key={item.name} href={item.url}>
+            //   <Typography variant="body1" sx={{ fontWeight: item.isActive ? "600" : undefined }}> {item.name} </Typography>
+            // </MuiLink>
             <BottomNavigationAction
               key={item.name}
               label={
-                <Typography variant="body1" sx={{ fontWeight: item.isActive ? "600" : undefined }}> {item.name} </Typography>
+                // <Typography variant="body1" sx={{ fontWeight: item.isActive ? "600" : undefined }}> {item.name} </Typography>
+                <MuiLink component={RouterLink} key={item.name} href={item.url}>
+                  <Typography variant="body1" sx={{ fontWeight: item.isActive ? "600" : undefined }}> {item.name} </Typography>
+                </MuiLink>
               }
               value={item.name}
               icon={item.icon}
             />
+
           ))}
         </BottomNavigation>
       </Paper>

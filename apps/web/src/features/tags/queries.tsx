@@ -1,5 +1,7 @@
 import {
   queryOptions,
+  useQueryClient,
+  useMutation,
   useQuery,
   keepPreviousData,
 } from '@tanstack/react-query';
@@ -9,19 +11,26 @@ import type {
 
 
 // Internal
+import {
+
+} from "@/app-types";
 import type {
   IReadRequest,
-  ITagReadResponse,
-  ITagPropertyReadResponse,
 } from '@/app-types';
 import {
   getTag,
   getTagProperty,
+  postTag,
 } from '@/api';
 import {
   QueryStaleTime,
 } from '@/helpers/defaults';
-
+import {
+  ZTags,
+  type ITags,
+  type ITagReadResponse,
+  type ITagPropertyReadResponse,
+} from "./tag";
 
 
 export function tagGroupOptions(opts: IReadRequest) {
@@ -52,4 +61,25 @@ export function tagPropertyGroupOptions(opts: IReadRequest) {
 
 export function useViewTagsPropertyQuery(opts: IReadRequest): UseQueryResult<ITagPropertyReadResponse> {
   return useQuery(tagPropertyGroupOptions(opts))
+}
+
+export function useUpdateTagsQuery() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (mutateTag: ITags) => {
+      const mi = ZTags.parse(mutateTag);
+      return postTag(mi);
+    },
+    onSuccess: async () => {
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ["tag"], refetchType: 'all', }),
+        queryClient.invalidateQueries({ queryKey: ["item"], refetchType: 'all', }),
+      ])
+    },
+    onError: (error) => {
+      if (window.runtimeConfig && window.runtimeConfig.debug && window.runtimeConfig.debug == "true") {
+        console.log(error);
+      }
+    },
+  });
 }

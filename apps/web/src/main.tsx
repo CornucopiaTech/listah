@@ -20,12 +20,11 @@ import Alert from '@mui/material/Alert';
 
 // Internal imports
 // Import the generated route tree
-import { routeTree } from './routeTree.gen'
+import { routeTree } from './routeTree.gen';
 // import reportWebVitals from './reportWebVitals.ts'
-import NotFound from '@/components/pages/NotFound';
+import NotFound from '@/pages/NotFound';
 import theme from '@/system/theme';
 import { GlobalPageShell } from '@/components';
-import { NavProvider } from "@/components/layout/shell";
 
 
 declare global {

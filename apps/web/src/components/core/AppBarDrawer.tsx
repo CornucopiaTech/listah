@@ -10,7 +10,7 @@ import type { AppBarProps as MuiAppBarProps } from '@mui/material/AppBar';
 
 import {
   AppDrawerWidth,
-} from '@/helpers/defaults';
+} from '@/components/layout';
 
 
 

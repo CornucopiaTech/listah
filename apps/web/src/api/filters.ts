@@ -3,13 +3,13 @@
 
 import type {
   IFilter,
-  IReadRequest,
   IFilterReadResponse,
-  BackendErrorPayload,
-} from '@/app-types';
+} from '@/features';
 import {
   AppError,
   ApiEndpoints,
+  type BackendErrorPayload,
+  type IReadRequest,
 } from "@/app-types";
 import {
   getToken,

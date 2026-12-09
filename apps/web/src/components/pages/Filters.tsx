@@ -67,7 +67,6 @@
 //   BreadcrumbProvider,
 // } from "@/hooks/context";
 // import {
-//   AppContainer,
 //   AppSectionPaper,
 //   FormDialog,
 //   getFormTextFieldProps,
@@ -77,6 +76,7 @@
 //   ItemSearchList,
 //   ItemUpdate,
 //   AppBreadcrumb,
+//   PageShell,
 // } from '@/components';
 
 
@@ -84,7 +84,7 @@
 //   const theme = useTheme();
 //   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
 //   return (
-//     <AppContainer mw="xl">
+//     <PageShell>
 
 //       {/* Update Filter Modal. Rendered on Update Filter Click */}
 //       <UpdateFiltersProvider> <UpdateFilter /> </UpdateFiltersProvider>
@@ -107,7 +107,7 @@
 //           </ViewFiltersProvider>
 //         </CreateProvider>
 //       </AppSectionPaper>
-//     </AppContainer >
+//     </PageShell >
 //   );
 // }
 

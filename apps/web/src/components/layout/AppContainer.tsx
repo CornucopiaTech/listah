@@ -1,79 +1,79 @@
 
 
 
-import {
-  Fragment,
-} from 'react';
-import CssBaseline from '@mui/material/CssBaseline';
-import Box from '@mui/material/Box';
-import Container from '@mui/material/Container';
-import type {
-  ReactNode,
-} from 'react';
-import { useTheme } from '@mui/material/styles';
+// import {
+//   Fragment,
+// } from 'react';
+// import CssBaseline from '@mui/material/CssBaseline';
+// import Box from '@mui/material/Box';
+// import Container from '@mui/material/Container';
+// import type {
+//   ReactNode,
+// } from 'react';
+// import { useTheme } from '@mui/material/styles';
 
 
 
 
-// Internal
-import type { AppTheme } from '@/system/theme';
-import { AppNavDrawer } from "@/components/layout/AppNavDrawer";
-import {
-  AppPageContentHeight,
-} from '@/helpers/defaults';
+// // Internal
+// import type { AppTheme } from '@/system/theme';
+// import { AppNavDrawer } from "@/components/layout/AppNavDrawer";
+// import {
+//   AppPageContentHeight,
+// } from '@/components/layout';
 
 
 
-export function GlobalShell({ children }: { children: ReactNode }) {
-  return (
-    <Fragment>
-      <CssBaseline />
-      <Box
-        sx={{
-          display: "flex",
-          width: "100vw", maxWidth: "100vw", height: `100vh`,
-          overflowX: "hidden",
-        }}>
-        {children}
-      </Box>
-    </Fragment>
-  );
-}
+// export function GlobalShell({ children }: { children: ReactNode }) {
+//   return (
+//     <Fragment>
+//       <CssBaseline />
+//       <Box
+//         sx={{
+//           display: "flex",
+//           width: "100vw", maxWidth: "100vw", height: `100vh`,
+//           overflowX: "hidden",
+//         }}>
+//         {children}
+//       </Box>
+//     </Fragment>
+//   );
+// }
 
-export function AppShell({ children }: { children: ReactNode }) {
-  const theme: AppTheme = useTheme();
-  const appbarAllowance = `calc(${theme.spacing(7)} + 1px)`;
-  return (
-    <Fragment>
-      <AppNavDrawer />
-      <Box
-        component="main"
-        sx={{
-          flexGrow: 1,
-          ml: `${appbarAllowance}px`, // key part: reserves drawer space
-          display: "flex",
-          justifyContent: "center", // horizontal centering
-          alignItems: 'center',     // Horizontally centers the content inside the container
-          minHeight: AppPageContentHeight,
-        }}>
-        {children}
-      </Box>
-    </Fragment>
-  );
-}
+// export function AppShell({ children }: { children: ReactNode }) {
+//   const theme: AppTheme = useTheme();
+//   const appbarAllowance = `calc(${theme.spacing(7)} + 1px)`;
+//   return (
+//     <Fragment>
+//       <AppNavDrawer />
+//       <Box
+//         component="main"
+//         sx={{
+//           flexGrow: 1,
+//           ml: `${appbarAllowance}px`, // key part: reserves drawer space
+//           display: "flex",
+//           justifyContent: "center", // horizontal centering
+//           alignItems: 'center',     // Horizontally centers the content inside the container
+//           minHeight: AppPageContentHeight,
+//         }}>
+//         {children}
+//       </Box>
+//     </Fragment>
+//   );
+// }
 
 
-export function AppContainer({ children, mw }: { children: ReactNode, mw: "xs" | "sm" | "md" | "lg" | "xl" }) {
-  return (
-    <Container maxWidth={mw} sx={{
-      display: 'flex',
-      flexDirection: 'column',
-      justifyContent: 'center', // Vertically centers the content inside the container
-      alignItems: 'center',     // Horizontally centers the content inside the container
-      maxHeight: AppPageContentHeight,       // Forces the container to take up the full screen height
-      height: AppPageContentHeight,       // Forces the container to take up the full screen height
-    }}>
-      <Box sx={{ width: "100%", marginTop: "2rem" }}> {children} </Box>
-    </Container>
-  );
-}
+// export function AppContainer({ children, mw }: { children: ReactNode, mw: "xs" | "sm" | "md" | "lg" | "xl" }) {
+//   return (
+//     <Container maxWidth={mw} sx={{
+//       display: 'flex',
+//       flexDirection: 'column',
+//       justifyContent: 'center', // Vertically centers the content inside the container
+//       alignItems: 'center',     // Horizontally centers the content inside the container
+//       maxHeight: AppPageContentHeight,       // Forces the container to take up the full screen height
+//       height: AppPageContentHeight,       // Forces the container to take up the full screen height
+//     }}>
+//       <Box sx={{ width: "100%", marginTop: "2rem" }}> {children} </Box>
+//     </Container>
+//   );
+// }

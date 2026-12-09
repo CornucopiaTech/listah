@@ -2,17 +2,21 @@
 
 
 import type {
-  ITag,
   IReadRequest,
-  ITagReadResponse,
-  ITagPropertyReadResponse,
   BackendErrorPayload
 } from '@/app-types';
+import type {
+  ITag,
+  ITagReadResponse,
+  ITagPropertyReadResponse,
+} from "@/features";
 import {
-  ZTagPropertyReadResponse,
   AppError,
   ApiEndpoints
 } from "@/app-types";
+import {
+  ZTagPropertyReadResponse,
+} from "@/features";
 import {
   getToken,
   GenericCode,

@@ -7,13 +7,13 @@ import type {
 
 import {
   type ITag,
-} from "./tag";
+} from "@/features/tags/tag";
 import {
   type IFilter,
-} from "./filter";
+} from "@/features/filters/filter";
 import {
   type IItem,
-} from "./item";
+} from "@/features/items/item";
 import type { TableComponents } from 'react-virtuoso';
 
 

@@ -92,7 +92,6 @@
 //   getFormTextFieldProps,
 //   ItemFormTagBox,
 //   AppSectionPaper,
-//   AppContainer,
 //   ListLayout,
 //   ListBox,
 //   OuterBox,
@@ -105,6 +104,7 @@
 //   AlertDialog,
 //   AppListPagination,
 //   AppBreadcrumb,
+//   PageShell,
 // } from "@/components";
 // import {
 //   validateItemTag,
@@ -120,7 +120,7 @@
 //   const theme = useTheme();
 //   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
 //   return (
-//     <AppContainer mw="xl">
+//     <PageShell>
 //       <UpdateItemsProvider> <ItemUpdate /> </UpdateItemsProvider>
 //       <SearchItemsProvider route="/items"><ItemSearchList /></SearchItemsProvider>
 
@@ -132,7 +132,7 @@
 //           </ViewItemShell>
 //         </ViewItemsProvider>
 //       </CreateProvider>
-//     </AppContainer >
+//     </PageShell>
 //   );
 // }
 

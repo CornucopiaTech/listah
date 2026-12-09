@@ -1,11 +1,13 @@
 import type {
-  ITag,
-  IItem,
-  IFilter,
   IReadRequest,
   IPagination,
   IReadQuery,
 } from "@/app-types"
+import type {
+  ITag,
+  IItem,
+  IFilter,
+} from "@/features"
 
 type DbTag = {
   id?: string,

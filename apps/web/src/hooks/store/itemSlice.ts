@@ -3,16 +3,18 @@ import type { StateCreator } from 'zustand';
 
 
 import type {
-  IItem,
   IItemState,
   IItemSlice,
   IStore,
+} from "@/app-types";
+import type {
+  IItem,
   ITag,
   IFilter,
-} from "@/app-types";
+} from "@/features";
 import {
   DefaultItem,
-} from "@/app-types";
+} from "@/features";
 
 
 

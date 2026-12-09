@@ -22,10 +22,6 @@ import {
   PaginationMenu,
 } from '@/app-types';
 import {
-  ListBoxSize,
-  ViewListBoxSize,
-} from '@/helpers/defaults';
-import {
   CentredBox,
   AppCentredPagination,
 } from '@/components';
@@ -38,6 +34,48 @@ import type {
 
 
 
+
+export const AppDrawerWidth = 240;
+export const AppBarHeight = 48;
+export const AppNavBottomMobile = 48;
+export const AppPagingMobile = 280;
+export const AppPagingTablet = 250;
+export const AppPaging = 240;
+export const AppPageAllowance = AppBarHeight + AppPaging;
+export const AppPageAllowanceMobile = AppBarHeight + AppPagingMobile + AppNavBottomMobile;
+export const AppPageAllowanceTablet = AppBarHeight + AppPagingTablet + AppNavBottomMobile;
+export const AppPageContentHeight = `calc(100dvh - ${AppPageAllowance}px)`;
+export const AppPageContentHeightMobile = `calc(100dvh - ${AppPageAllowanceMobile}px)`;
+export const AppPageContentHeightTablet = `calc(100dvh - ${AppPageAllowanceTablet}px)`;
+
+
+
+export const ViewListBoxSize: {
+  // height: string,
+  height: { xs: string, lg: string };
+  width: string;
+  overflowY: string;
+} = {
+  // height: `calc(${AppPageContentHeight} - 250px)`,
+  height: { xs: AppPageContentHeightMobile, lg: AppPageContentHeight },
+  width: '100%', overflowY: 'auto',    // Enables scrolling when content overflows
+}
+
+
+export const ListBoxSize: {
+  // height: string,
+  height: { xs: string, sm: string, md: string };
+  width: string;
+  overflowY: string;
+} = {
+  // height: `calc(${AppPageContentHeight} - 200px)`,
+  height: {
+    xs: AppPageContentHeightMobile,
+    sm: AppPageContentHeightTablet,
+    md: AppPageContentHeight,
+  },
+  width: '100%', overflowY: 'auto',    // Enables scrolling when content overflows
+}
 
 export function OuterBox({ children }: { children: ReactNode }): ReactNode {
   const sx = {

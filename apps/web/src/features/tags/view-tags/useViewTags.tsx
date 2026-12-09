@@ -26,10 +26,9 @@ import {
   useAppStore,
 } from '@/hooks/store/boundStore';
 import type {
-  ITagReadResponse,
+
   IReadRequest,
   IUrlSearch,
-  ITag,
 } from "@/app-types";
 import {
   DefaultReadQuery,
@@ -38,11 +37,16 @@ import {
 } from '@/app-types';
 import {
   useViewTagsQuery
-} from './queries';
+} from '../queries';
 import {
   encodeState,
   decodeState
 } from '@/helpers/encoders';
+import {
+  type ITag,
+  type ITagReadResponse,
+} from "../tag";
+
 
 
 
@@ -66,8 +70,13 @@ export type IViewTagsContext = {
 
 const ViewTagsContext = createContext<IViewTagsContext | undefined>(undefined);
 
-
-
+export function useViewTags() {
+  const context = useContext(ViewTagsContext);
+  if (!context) {
+    throw new Error('useViewTags must be used within a ViewTagsProvider');
+  }
+  return context;
+}
 
 export function ViewTagsProvider({ children }: { children: ReactNode }) {
   const { user } = useUser();
@@ -199,12 +208,4 @@ export function ViewTagsProvider({ children }: { children: ReactNode }) {
   } as unknown as IViewTagsContext), [opts]);
 
   return <ViewTagsContext.Provider value={contextValue}> {children} </ViewTagsContext.Provider>
-}
-
-export function useViewTags() {
-  const context = useContext(ViewTagsContext);
-  if (!context) {
-    throw new Error('useViewTags must be used within a ViewTagsProvider');
-  }
-  return context;
 }

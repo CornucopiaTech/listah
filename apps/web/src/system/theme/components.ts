@@ -63,7 +63,7 @@ export const components = {
       root: ({ theme }: { theme: Theme }) => ({
         fontSize: '0.875rem',
         textTransform: 'none', // Prevents default ALL CAPS text
-        borderRadius: '3px',   // Global custom rounding
+        borderRadius: '5px',   // Global custom rounding
         fontWeight: 600,        // Make button text slightly punchier
         padding: '6px 16px',    // Uniform padding
         boxShadow: 'none',      // Flat design style

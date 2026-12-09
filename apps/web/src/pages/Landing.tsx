@@ -6,12 +6,14 @@ import Button from '@mui/material/Button';
 import Paper from '@mui/material/Paper';
 
 
-import { AppContainer } from '@/components/layout/AppContainer';
+import {
+  GlobalPageShell
+} from '@/components';
 
 export function Landing() {
   return (
     <Fragment>
-      <AppContainer mw="md">
+      <GlobalPageShell>
         <Paper variant="hero">
           <Typography variant="h1">Simplify your life.</Typography>
           <Typography variant="h5"> Manage different kinds of lists all in one place.</Typography>
@@ -22,7 +24,7 @@ export function Landing() {
             </Button>
           </SignInButton>
         </Paper>
-      </AppContainer>
+      </GlobalPageShell>
     </Fragment>
   )
 }
