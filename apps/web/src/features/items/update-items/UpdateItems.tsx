@@ -48,7 +48,7 @@ import {
 } from "@/components";
 import {
   validateItemTag,
-} from "@/domain/rules/fieldLength";
+} from "./updates";
 
 import {
   type IUpdateItemsContext,

@@ -36,7 +36,7 @@ import {
 import {
   prepTagUpdate,
   tagFormValidator,
-} from "@/domain/rules";
+} from "./updates";
 import {
   encodeState,
   decodeState

@@ -18,7 +18,6 @@ import {
 import type {
   IChildReadRequest,
   IUrlSearch,
-  IRouteStrings,
 } from '@/app-types';
 import {
   encodeState,
@@ -27,8 +26,12 @@ import {
 import {
   DefaultUrlSearch,
 } from '@/helpers/encoders';
-
-
+import {
+  useNav
+} from "./useNav";
+import type {
+  INavContext,
+} from "./nav-types";
 
 
 
@@ -42,19 +45,29 @@ export type IBreadcrumbContext = {
 }
 
 
-export const BreadcrumbContext = createContext<IBreadcrumbContext | undefined>(undefined);
+const BreadcrumbContext = createContext<IBreadcrumbContext | undefined>(undefined);
 
 
+export function useBreadcrumb() {
+  const context = useContext(BreadcrumbContext);
 
-export function BreadcrumbProvider({ children, route, }: { children: ReactNode, route: IRouteStrings }) {
+  if (!context) {
+    throw new Error('useBreadcrumb must be used within a BreadcrumbProvider');
+  }
+  return context;
+}
+
+export function BreadcrumbProvider({ children }: { children: ReactNode }) {
   const navigate = useNavigate();
+  const {
+    routeName: route,
+  } = useNav() as unknown as INavContext;
+
   // @ts-ignore
   const routeApi = getRouteApi(route);
   const csearch = decodeState(routeApi.useSearch({
     select: (search: any) => search.c as unknown as string
   })) as unknown as IChildReadRequest;
-
-
 
   const routeTail = csearch?.name ?? "";
   const parent = csearch?.parent ?? "";
@@ -90,14 +103,4 @@ export function BreadcrumbProvider({ children, route, }: { children: ReactNode, 
 
 
   return <BreadcrumbContext.Provider value={contextValue}> {children} </BreadcrumbContext.Provider>
-}
-
-
-export function useBreadcrumb() {
-  const context = useContext(BreadcrumbContext);
-
-  if (!context) {
-    throw new Error('useBreadcrumb must be used within a BreadcrumbProvider');
-  }
-  return context;
 }

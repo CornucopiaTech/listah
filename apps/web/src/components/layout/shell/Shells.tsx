@@ -32,15 +32,11 @@ import {
 import type {
   INavContext,
 } from "./nav-types";
-import type {
-  IRouteStrings,
-} from '@/app-types';
-import {
-  BreadcrumbProvider,
-} from "./useBreadcrumb";
 import {
   NavBreadcrumb,
 } from "./NavBreadcrumb";
+
+
 
 export function GlobalPageShell({ children }: { children: ReactNode }) {
   return (
@@ -58,10 +54,6 @@ export function PageShell({ children }: { children: ReactNode }) {
     desktopDrawerWidth,
     tabletRailWidth,
   } = useNav() as unknown as INavContext;
-
-  const breadCrumb = <BreadcrumbProvider route={routeName as IRouteStrings}>
-    <NavBreadcrumb />
-  </BreadcrumbProvider>
 
   return (
     <Box sx={{ display: 'flex', minHeight: '100vh', bgcolor: 'background.default' }}>
@@ -83,7 +75,7 @@ export function PageShell({ children }: { children: ReactNode }) {
           },
         }} >
         <Toolbar sx={{ justifyContent: 'space-between' }}>
-          {breadCrumb}
+          <NavBreadcrumb />
         </Toolbar>
       </AppBar>
 
@@ -124,7 +116,7 @@ export function PageShell({ children }: { children: ReactNode }) {
 
         <List sx={{ px: 1.5, pt: 1 }}>
           {navItems.map((item) => (
-            <MuiLink component={RouterLink} key={item.name} href={item.url}>
+            <MuiLink component={RouterLink} key={item.name} href={item.url} underline="none">
               <ListItemButton
                 key={item.name}
                 selected={item.isActive}
@@ -174,25 +166,19 @@ export function PageShell({ children }: { children: ReactNode }) {
           zIndex: (theme) => theme.zIndex.appBar,
           borderTop: 1,
           borderColor: 'divider',
-          // marginTop: "3rem",
         }} >
         <BottomNavigation value={routeName} showLabels >
           {navItems.map((item) => (
-            // <MuiLink component={RouterLink} key={item.name} href={item.url}>
-            //   <Typography variant="body1" sx={{ fontWeight: item.isActive ? "600" : undefined }}> {item.name} </Typography>
-            // </MuiLink>
             <BottomNavigationAction
               key={item.name}
               label={
-                // <Typography variant="body1" sx={{ fontWeight: item.isActive ? "600" : undefined }}> {item.name} </Typography>
-                <MuiLink component={RouterLink} key={item.name} href={item.url}>
+                <MuiLink component={RouterLink} key={item.name} href={item.url} underline="none">
                   <Typography variant="body1" sx={{ fontWeight: item.isActive ? "600" : undefined }}> {item.name} </Typography>
                 </MuiLink>
               }
               value={item.name}
-              icon={item.icon}
+            // icon={item.icon}
             />
-
           ))}
         </BottomNavigation>
       </Paper>

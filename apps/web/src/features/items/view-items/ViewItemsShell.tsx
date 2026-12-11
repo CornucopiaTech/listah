@@ -98,7 +98,6 @@ export function ViewItemsShell({ children }: { children: ReactNode }) {
         <Stack
           spacing={{ xs: 2, md: 1 }}
           direction={{ xs: "column", sm: "row" }}
-          // direction={{ xs: "column", md: "row" }}
           justifyContent={{ xs: undefined, sm: "space-between" }}>
           <Button variant="contained" onClick={deleteButtonAction}
             sx={{
@@ -124,10 +123,7 @@ export function ViewItemsShell({ children }: { children: ReactNode }) {
               onChange={pageSortChange}
               sx={{
                 height: "fit-content", // overall component height
-                '& .MuiSelect-select': {
-                  // paddingY: "1.0rem", // vertical padding
-                  // paddingX: "1.0rem", // hort padding
-                },
+                '& .MuiSelect-select': {},
               }} >
               {pagination.sortOptions.map((i, _) =>
                 <MenuItem value={i.value}>
@@ -161,7 +157,7 @@ export function ViewItemsShell({ children }: { children: ReactNode }) {
                   sx: {
                     maxWidth: 'none',
                     whiteSpace: 'nowrap',
-                    backgroundColor: "primary.dark",
+                    backgroundColor: "primary.main",
                     color: "primary.contrastText",
                   },
                 },

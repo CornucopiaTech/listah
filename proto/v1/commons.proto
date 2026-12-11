@@ -68,6 +68,7 @@ message Filter {
   string user_id = 2;
   string name = 3;
   repeated string tags = 4;
+  repeated Tag tag_objs = 8;
   int32 count = 5;
   bool soft_delete = 7;
   string updated_by = 500;

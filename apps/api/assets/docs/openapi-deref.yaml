@@ -20,7 +20,7 @@ paths:
           description: Define the version of the Connect protocol
           schema:
             type: number
-            examples: &ref_2
+            examples: &ref_3
               - 1
             title: Connect-Protocol-Version
             description: Define the version of the Connect protocol
@@ -31,7 +31,7 @@ paths:
           description: Define the timeout, in ms
           schema:
             type: number
-            examples: &ref_3
+            examples: &ref_4
               - 1000
             title: Connect-Timeout-Ms
             description: Define the timeout, in ms
@@ -43,50 +43,46 @@ paths:
             application/json:
               schema:
                 type: object
-                properties: &ref_4
+                properties: &ref_5
                   query:
-                    allOf:
-                      - type: object
-                        properties: &ref_0
-                          userId:
-                            type: string
-                            title: user_id
-                          id:
-                            type: string
-                            title: id
-                          tags:
-                            type: array
-                            items:
-                              type: string
-                            title: tags
-                          text:
-                            type: string
-                            title: text
-                        title: ReadQuery
-                        additionalProperties: false
                     title: query
+                    type: object
+                    properties: &ref_1
+                      userId:
+                        type: string
+                        title: user_id
+                      id:
+                        type: string
+                        title: id
+                      tags:
+                        type: array
+                        items:
+                          type: string
+                        title: tags
+                      text:
+                        type: string
+                        title: text
+                    additionalProperties: false
                   pagination:
-                    allOf:
-                      - type: object
-                        properties: &ref_1
-                          size:
-                            type: string
-                            title: size
-                            format: int64
-                          page:
-                            type: string
-                            title: page
-                            format: int64
-                          sort:
-                            type: string
-                            title: sort
-                          volume:
-                            type: string
-                            title: volume
-                            format: int64
-                        title: Pagination
-                        additionalProperties: false
                     title: pagination
+                    type: object
+                    properties: &ref_2
+                      size:
+                        type: string
+                        title: size
+                        format: int64
+                      page:
+                        type: string
+                        title: page
+                        format: int64
+                      sort:
+                        type: string
+                        title: sort
+                      volume:
+                        type: string
+                        title: volume
+                        format: int64
+                    additionalProperties: false
                 title: ItemServiceReadFilterRequest
                 additionalProperties: false
                 description: Filter Messages
@@ -95,10 +91,10 @@ paths:
           description: Define which encoding or 'Message-Codec' to use
           required: true
           schema:
-            examples: &ref_7
+            examples: &ref_8
               - json
             title: encoding
-            enum: &ref_8
+            enum: &ref_9
               - proto
               - json
             description: Define which encoding or 'Message-Codec' to use
@@ -108,7 +104,7 @@ paths:
           description: Specifies if the message query param is base64 encoded, which may be required for binary data
           schema:
             type: boolean
-            examples: &ref_9
+            examples: &ref_10
               - false
             title: base64
             description: Specifies if the message query param is base64 encoded, which may be required for binary data
@@ -117,10 +113,10 @@ paths:
           in: query
           description: Which compression algorithm to use for this request
           schema:
-            examples: &ref_10
+            examples: &ref_11
               - gzip
             title: compression
-            enum: &ref_11
+            enum: &ref_12
               - identity
               - gzip
               - br
@@ -131,10 +127,10 @@ paths:
           description: Define the version of the Connect protocol
           required: true
           schema:
-            examples: &ref_12
+            examples: &ref_13
               - v1
             title: connect
-            enum: &ref_13
+            enum: &ref_14
               - v1
             description: Define the version of the Connect protocol
           example: v1
@@ -145,7 +141,7 @@ paths:
             application/json:
               schema:
                 type: object
-                properties: &ref_5
+                properties: &ref_6
                   filters:
                     type: array
                     items:
@@ -165,6 +161,46 @@ paths:
                           items:
                             type: string
                           title: tags
+                        tagObjs:
+                          type: array
+                          items:
+                            type: object
+                            properties: &ref_15
+                              id:
+                                type: string
+                                title: id
+                              userId:
+                                type: string
+                                title: user_id
+                              name:
+                                type: string
+                                title: name
+                              props:
+                                type: array
+                                items:
+                                  type: string
+                                title: props
+                              count:
+                                type: integer
+                                title: count
+                                format: int32
+                              softDelete:
+                                type: boolean
+                                title: soft_delete
+                              updatedBy:
+                                type: string
+                                title: updated_by
+                              updatedAt:
+                                title: updated_at
+                                type: string
+                                examples: &ref_0
+                                  - '2023-01-15T01:30:15.01Z'
+                                  - '2024-12-25T12:00:00Z'
+                                format: date-time
+                                description: A point in time in RFC 3339 format, with up to nanosecond precision. Output uses UTC (`Z`); input may use an offset from UTC.
+                            title: Tag
+                            additionalProperties: false
+                          title: tag_objs
                         count:
                           type: integer
                           title: count
@@ -176,31 +212,24 @@ paths:
                           type: string
                           title: updated_by
                         updatedAt:
-                          allOf:
-                            - type: string
-                              examples: &ref_14
-                                - '2023-01-15T01:30:15.01Z'
-                                - '2024-12-25T12:00:00Z'
-                              format: date-time
-                              description: A point in time in RFC 3339 format, with up to nanosecond precision. Output uses UTC (`Z`); input may use an offset from UTC.
                           title: updated_at
+                          type: string
+                          examples: *ref_0
+                          format: date-time
+                          description: A point in time in RFC 3339 format, with up to nanosecond precision. Output uses UTC (`Z`); input may use an offset from UTC.
                       title: Filter
                       additionalProperties: false
                     title: filters
                   query:
-                    allOf:
-                      - type: object
-                        properties: *ref_0
-                        title: ReadQuery
-                        additionalProperties: false
                     title: query
+                    type: object
+                    properties: *ref_1
+                    additionalProperties: false
                   pagination:
-                    allOf:
-                      - type: object
-                        properties: *ref_1
-                        title: Pagination
-                        additionalProperties: false
                     title: pagination
+                    type: object
+                    properties: *ref_2
+                    additionalProperties: false
                 title: ItemServiceReadFilterResponse
                 additionalProperties: false
         default:
@@ -209,7 +238,7 @@ paths:
             application/json:
               schema:
                 type: object
-                properties: &ref_6
+                properties: &ref_7
                   code:
                     type: string
                     examples:
@@ -270,7 +299,7 @@ paths:
           description: Define the version of the Connect protocol
           schema:
             type: number
-            examples: *ref_2
+            examples: *ref_3
             title: Connect-Protocol-Version
             description: Define the version of the Connect protocol
             const: 1
@@ -280,7 +309,7 @@ paths:
           description: Define the timeout, in ms
           schema:
             type: number
-            examples: *ref_3
+            examples: *ref_4
             title: Connect-Timeout-Ms
             description: Define the timeout, in ms
           example: 1000
@@ -289,7 +318,7 @@ paths:
           application/json:
             schema:
               type: object
-              properties: *ref_4
+              properties: *ref_5
               title: ItemServiceReadFilterRequest
               additionalProperties: false
               description: Filter Messages
@@ -301,7 +330,7 @@ paths:
             application/json:
               schema:
                 type: object
-                properties: *ref_5
+                properties: *ref_6
                 title: ItemServiceReadFilterResponse
                 additionalProperties: false
         default:
@@ -310,7 +339,7 @@ paths:
             application/json:
               schema:
                 type: object
-                properties: *ref_6
+                properties: *ref_7
                 title: Connect Error
                 additionalProperties: true
                 description: 'Error type returned by Connect: https://connectrpc.com/docs/go/errors/#http-representation'
@@ -327,7 +356,7 @@ paths:
           description: Define the version of the Connect protocol
           schema:
             type: number
-            examples: *ref_2
+            examples: *ref_3
             title: Connect-Protocol-Version
             description: Define the version of the Connect protocol
             const: 1
@@ -337,7 +366,7 @@ paths:
           description: Define the timeout, in ms
           schema:
             type: number
-            examples: *ref_3
+            examples: *ref_4
             title: Connect-Timeout-Ms
             description: Define the timeout, in ms
           example: 1000
@@ -348,21 +377,17 @@ paths:
             application/json:
               schema:
                 type: object
-                properties: &ref_15
+                properties: &ref_16
                   query:
-                    allOf:
-                      - type: object
-                        properties: *ref_0
-                        title: ReadQuery
-                        additionalProperties: false
                     title: query
+                    type: object
+                    properties: *ref_1
+                    additionalProperties: false
                   pagination:
-                    allOf:
-                      - type: object
-                        properties: *ref_1
-                        title: Pagination
-                        additionalProperties: false
                     title: pagination
+                    type: object
+                    properties: *ref_2
+                    additionalProperties: false
                 title: ItemServiceReadItemRequest
                 additionalProperties: false
                 description: Item Messages
@@ -371,9 +396,9 @@ paths:
           description: Define which encoding or 'Message-Codec' to use
           required: true
           schema:
-            examples: *ref_7
+            examples: *ref_8
             title: encoding
-            enum: *ref_8
+            enum: *ref_9
             description: Define which encoding or 'Message-Codec' to use
           example: json
         - name: base64
@@ -381,7 +406,7 @@ paths:
           description: Specifies if the message query param is base64 encoded, which may be required for binary data
           schema:
             type: boolean
-            examples: *ref_9
+            examples: *ref_10
             title: base64
             description: Specifies if the message query param is base64 encoded, which may be required for binary data
           example: false
@@ -389,9 +414,9 @@ paths:
           in: query
           description: Which compression algorithm to use for this request
           schema:
-            examples: *ref_10
+            examples: *ref_11
             title: compression
-            enum: *ref_11
+            enum: *ref_12
             description: Which compression algorithm to use for this request
           example: gzip
         - name: connect
@@ -399,9 +424,9 @@ paths:
           description: Define the version of the Connect protocol
           required: true
           schema:
-            examples: *ref_12
+            examples: *ref_13
             title: connect
-            enum: *ref_13
+            enum: *ref_14
             description: Define the version of the Connect protocol
           example: v1
       responses:
@@ -411,7 +436,7 @@ paths:
             application/json:
               schema:
                 type: object
-                properties: &ref_16
+                properties: &ref_17
                   items:
                     type: array
                     items:
@@ -447,38 +472,7 @@ paths:
                           type: array
                           items:
                             type: object
-                            properties: &ref_17
-                              id:
-                                type: string
-                                title: id
-                              userId:
-                                type: string
-                                title: user_id
-                              name:
-                                type: string
-                                title: name
-                              props:
-                                type: array
-                                items:
-                                  type: string
-                                title: props
-                              count:
-                                type: integer
-                                title: count
-                                format: int32
-                              softDelete:
-                                type: boolean
-                                title: soft_delete
-                              updatedBy:
-                                type: string
-                                title: updated_by
-                              updatedAt:
-                                allOf:
-                                  - type: string
-                                    examples: *ref_14
-                                    format: date-time
-                                    description: A point in time in RFC 3339 format, with up to nanosecond precision. Output uses UTC (`Z`); input may use an offset from UTC.
-                                title: updated_at
+                            properties: *ref_15
                             title: Tag
                             additionalProperties: false
                           title: tag_objs
@@ -504,29 +498,24 @@ paths:
                           type: string
                           title: updated_by
                         updatedAt:
-                          allOf:
-                            - type: string
-                              examples: *ref_14
-                              format: date-time
-                              description: A point in time in RFC 3339 format, with up to nanosecond precision. Output uses UTC (`Z`); input may use an offset from UTC.
                           title: updated_at
+                          type: string
+                          examples: *ref_0
+                          format: date-time
+                          description: A point in time in RFC 3339 format, with up to nanosecond precision. Output uses UTC (`Z`); input may use an offset from UTC.
                       title: Item
                       additionalProperties: false
                     title: items
                   query:
-                    allOf:
-                      - type: object
-                        properties: *ref_0
-                        title: ReadQuery
-                        additionalProperties: false
                     title: query
+                    type: object
+                    properties: *ref_1
+                    additionalProperties: false
                   pagination:
-                    allOf:
-                      - type: object
-                        properties: *ref_1
-                        title: Pagination
-                        additionalProperties: false
                     title: pagination
+                    type: object
+                    properties: *ref_2
+                    additionalProperties: false
                 title: ItemServiceReadItemResponse
                 additionalProperties: false
         default:
@@ -535,7 +524,7 @@ paths:
             application/json:
               schema:
                 type: object
-                properties: *ref_6
+                properties: *ref_7
                 title: Connect Error
                 additionalProperties: true
                 description: 'Error type returned by Connect: https://connectrpc.com/docs/go/errors/#http-representation'
@@ -551,7 +540,7 @@ paths:
           description: Define the version of the Connect protocol
           schema:
             type: number
-            examples: *ref_2
+            examples: *ref_3
             title: Connect-Protocol-Version
             description: Define the version of the Connect protocol
             const: 1
@@ -561,7 +550,7 @@ paths:
           description: Define the timeout, in ms
           schema:
             type: number
-            examples: *ref_3
+            examples: *ref_4
             title: Connect-Timeout-Ms
             description: Define the timeout, in ms
           example: 1000
@@ -570,7 +559,7 @@ paths:
           application/json:
             schema:
               type: object
-              properties: *ref_15
+              properties: *ref_16
               title: ItemServiceReadItemRequest
               additionalProperties: false
               description: Item Messages
@@ -582,7 +571,7 @@ paths:
             application/json:
               schema:
                 type: object
-                properties: *ref_16
+                properties: *ref_17
                 title: ItemServiceReadItemResponse
                 additionalProperties: false
         default:
@@ -591,7 +580,7 @@ paths:
             application/json:
               schema:
                 type: object
-                properties: *ref_6
+                properties: *ref_7
                 title: Connect Error
                 additionalProperties: true
                 description: 'Error type returned by Connect: https://connectrpc.com/docs/go/errors/#http-representation'
@@ -608,7 +597,7 @@ paths:
           description: Define the version of the Connect protocol
           schema:
             type: number
-            examples: *ref_2
+            examples: *ref_3
             title: Connect-Protocol-Version
             description: Define the version of the Connect protocol
             const: 1
@@ -618,7 +607,7 @@ paths:
           description: Define the timeout, in ms
           schema:
             type: number
-            examples: *ref_3
+            examples: *ref_4
             title: Connect-Timeout-Ms
             description: Define the timeout, in ms
           example: 1000
@@ -631,19 +620,15 @@ paths:
                 type: object
                 properties: &ref_18
                   query:
-                    allOf:
-                      - type: object
-                        properties: *ref_0
-                        title: ReadQuery
-                        additionalProperties: false
                     title: query
+                    type: object
+                    properties: *ref_1
+                    additionalProperties: false
                   pagination:
-                    allOf:
-                      - type: object
-                        properties: *ref_1
-                        title: Pagination
-                        additionalProperties: false
                     title: pagination
+                    type: object
+                    properties: *ref_2
+                    additionalProperties: false
                 title: ItemServiceReadTagRequest
                 additionalProperties: false
                 description: Tag Messages
@@ -652,9 +637,9 @@ paths:
           description: Define which encoding or 'Message-Codec' to use
           required: true
           schema:
-            examples: *ref_7
+            examples: *ref_8
             title: encoding
-            enum: *ref_8
+            enum: *ref_9
             description: Define which encoding or 'Message-Codec' to use
           example: json
         - name: base64
@@ -662,7 +647,7 @@ paths:
           description: Specifies if the message query param is base64 encoded, which may be required for binary data
           schema:
             type: boolean
-            examples: *ref_9
+            examples: *ref_10
             title: base64
             description: Specifies if the message query param is base64 encoded, which may be required for binary data
           example: false
@@ -670,9 +655,9 @@ paths:
           in: query
           description: Which compression algorithm to use for this request
           schema:
-            examples: *ref_10
+            examples: *ref_11
             title: compression
-            enum: *ref_11
+            enum: *ref_12
             description: Which compression algorithm to use for this request
           example: gzip
         - name: connect
@@ -680,9 +665,9 @@ paths:
           description: Define the version of the Connect protocol
           required: true
           schema:
-            examples: *ref_12
+            examples: *ref_13
             title: connect
-            enum: *ref_13
+            enum: *ref_14
             description: Define the version of the Connect protocol
           example: v1
       responses:
@@ -697,7 +682,7 @@ paths:
                     type: array
                     items:
                       type: object
-                      properties: *ref_17
+                      properties: *ref_15
                       title: Tag
                       additionalProperties: false
                     title: tags
@@ -705,31 +690,25 @@ paths:
                     type: object
                     title: tagid_prop_map
                     additionalProperties:
-                      allOf:
-                        - type: object
-                          properties: &ref_20
-                            value:
-                              type: array
-                              items:
-                                type: string
-                              title: value
-                          title: StringList
-                          additionalProperties: false
                       title: value
+                      type: object
+                      properties: &ref_20
+                        value:
+                          type: array
+                          items:
+                            type: string
+                          title: value
+                      additionalProperties: false
                   query:
-                    allOf:
-                      - type: object
-                        properties: *ref_0
-                        title: ReadQuery
-                        additionalProperties: false
                     title: query
+                    type: object
+                    properties: *ref_1
+                    additionalProperties: false
                   pagination:
-                    allOf:
-                      - type: object
-                        properties: *ref_1
-                        title: Pagination
-                        additionalProperties: false
                     title: pagination
+                    type: object
+                    properties: *ref_2
+                    additionalProperties: false
                 title: ItemServiceReadTagResponse
                 additionalProperties: false
         default:
@@ -738,7 +717,7 @@ paths:
             application/json:
               schema:
                 type: object
-                properties: *ref_6
+                properties: *ref_7
                 title: Connect Error
                 additionalProperties: true
                 description: 'Error type returned by Connect: https://connectrpc.com/docs/go/errors/#http-representation'
@@ -754,7 +733,7 @@ paths:
           description: Define the version of the Connect protocol
           schema:
             type: number
-            examples: *ref_2
+            examples: *ref_3
             title: Connect-Protocol-Version
             description: Define the version of the Connect protocol
             const: 1
@@ -764,7 +743,7 @@ paths:
           description: Define the timeout, in ms
           schema:
             type: number
-            examples: *ref_3
+            examples: *ref_4
             title: Connect-Timeout-Ms
             description: Define the timeout, in ms
           example: 1000
@@ -794,7 +773,7 @@ paths:
             application/json:
               schema:
                 type: object
-                properties: *ref_6
+                properties: *ref_7
                 title: Connect Error
                 additionalProperties: true
                 description: 'Error type returned by Connect: https://connectrpc.com/docs/go/errors/#http-representation'
@@ -811,7 +790,7 @@ paths:
           description: Define the version of the Connect protocol
           schema:
             type: number
-            examples: *ref_2
+            examples: *ref_3
             title: Connect-Protocol-Version
             description: Define the version of the Connect protocol
             const: 1
@@ -821,7 +800,7 @@ paths:
           description: Define the timeout, in ms
           schema:
             type: number
-            examples: *ref_3
+            examples: *ref_4
             title: Connect-Timeout-Ms
             description: Define the timeout, in ms
           example: 1000
@@ -834,19 +813,15 @@ paths:
                 type: object
                 properties: &ref_21
                   query:
-                    allOf:
-                      - type: object
-                        properties: *ref_0
-                        title: ReadQuery
-                        additionalProperties: false
                     title: query
+                    type: object
+                    properties: *ref_1
+                    additionalProperties: false
                   pagination:
-                    allOf:
-                      - type: object
-                        properties: *ref_1
-                        title: Pagination
-                        additionalProperties: false
                     title: pagination
+                    type: object
+                    properties: *ref_2
+                    additionalProperties: false
                 title: ItemServiceReadTagPropertyRequest
                 additionalProperties: false
                 description: Tag Property Messages
@@ -855,9 +830,9 @@ paths:
           description: Define which encoding or 'Message-Codec' to use
           required: true
           schema:
-            examples: *ref_7
+            examples: *ref_8
             title: encoding
-            enum: *ref_8
+            enum: *ref_9
             description: Define which encoding or 'Message-Codec' to use
           example: json
         - name: base64
@@ -865,7 +840,7 @@ paths:
           description: Specifies if the message query param is base64 encoded, which may be required for binary data
           schema:
             type: boolean
-            examples: *ref_9
+            examples: *ref_10
             title: base64
             description: Specifies if the message query param is base64 encoded, which may be required for binary data
           example: false
@@ -873,9 +848,9 @@ paths:
           in: query
           description: Which compression algorithm to use for this request
           schema:
-            examples: *ref_10
+            examples: *ref_11
             title: compression
-            enum: *ref_11
+            enum: *ref_12
             description: Which compression algorithm to use for this request
           example: gzip
         - name: connect
@@ -883,9 +858,9 @@ paths:
           description: Define the version of the Connect protocol
           required: true
           schema:
-            examples: *ref_12
+            examples: *ref_13
             title: connect
-            enum: *ref_13
+            enum: *ref_14
             description: Define the version of the Connect protocol
           example: v1
       responses:
@@ -900,26 +875,20 @@ paths:
                     type: object
                     title: props
                     additionalProperties:
-                      allOf:
-                        - type: object
-                          properties: *ref_20
-                          title: StringList
-                          additionalProperties: false
                       title: value
+                      type: object
+                      properties: *ref_20
+                      additionalProperties: false
                   query:
-                    allOf:
-                      - type: object
-                        properties: *ref_0
-                        title: ReadQuery
-                        additionalProperties: false
                     title: query
+                    type: object
+                    properties: *ref_1
+                    additionalProperties: false
                   pagination:
-                    allOf:
-                      - type: object
-                        properties: *ref_1
-                        title: Pagination
-                        additionalProperties: false
                     title: pagination
+                    type: object
+                    properties: *ref_2
+                    additionalProperties: false
                 title: ItemServiceReadTagPropertyResponse
                 additionalProperties: false
         default:
@@ -928,7 +897,7 @@ paths:
             application/json:
               schema:
                 type: object
-                properties: *ref_6
+                properties: *ref_7
                 title: Connect Error
                 additionalProperties: true
                 description: 'Error type returned by Connect: https://connectrpc.com/docs/go/errors/#http-representation'
@@ -944,7 +913,7 @@ paths:
           description: Define the version of the Connect protocol
           schema:
             type: number
-            examples: *ref_2
+            examples: *ref_3
             title: Connect-Protocol-Version
             description: Define the version of the Connect protocol
             const: 1
@@ -954,7 +923,7 @@ paths:
           description: Define the timeout, in ms
           schema:
             type: number
-            examples: *ref_3
+            examples: *ref_4
             title: Connect-Timeout-Ms
             description: Define the timeout, in ms
           example: 1000
@@ -984,7 +953,7 @@ paths:
             application/json:
               schema:
                 type: object
-                properties: *ref_6
+                properties: *ref_7
                 title: Connect Error
                 additionalProperties: true
                 description: 'Error type returned by Connect: https://connectrpc.com/docs/go/errors/#http-representation'
@@ -1001,7 +970,7 @@ paths:
           description: Define the version of the Connect protocol
           schema:
             type: number
-            examples: *ref_2
+            examples: *ref_3
             title: Connect-Protocol-Version
             description: Define the version of the Connect protocol
             const: 1
@@ -1011,7 +980,7 @@ paths:
           description: Define the timeout, in ms
           schema:
             type: number
-            examples: *ref_3
+            examples: *ref_4
             title: Connect-Timeout-Ms
             description: Define the timeout, in ms
           example: 1000
@@ -1053,7 +1022,7 @@ paths:
             application/json:
               schema:
                 type: object
-                properties: *ref_6
+                properties: *ref_7
                 title: Connect Error
                 additionalProperties: true
                 description: 'Error type returned by Connect: https://connectrpc.com/docs/go/errors/#http-representation'
@@ -1070,7 +1039,7 @@ paths:
           description: Define the version of the Connect protocol
           schema:
             type: number
-            examples: *ref_2
+            examples: *ref_3
             title: Connect-Protocol-Version
             description: Define the version of the Connect protocol
             const: 1
@@ -1080,7 +1049,7 @@ paths:
           description: Define the timeout, in ms
           schema:
             type: number
-            examples: *ref_3
+            examples: *ref_4
             title: Connect-Timeout-Ms
             description: Define the timeout, in ms
           example: 1000
@@ -1122,7 +1091,7 @@ paths:
             application/json:
               schema:
                 type: object
-                properties: *ref_6
+                properties: *ref_7
                 title: Connect Error
                 additionalProperties: true
                 description: 'Error type returned by Connect: https://connectrpc.com/docs/go/errors/#http-representation'
@@ -1139,7 +1108,7 @@ paths:
           description: Define the version of the Connect protocol
           schema:
             type: number
-            examples: *ref_2
+            examples: *ref_3
             title: Connect-Protocol-Version
             description: Define the version of the Connect protocol
             const: 1
@@ -1149,7 +1118,7 @@ paths:
           description: Define the timeout, in ms
           schema:
             type: number
-            examples: *ref_3
+            examples: *ref_4
             title: Connect-Timeout-Ms
             description: Define the timeout, in ms
           example: 1000
@@ -1163,7 +1132,7 @@ paths:
                   type: array
                   items:
                     type: object
-                    properties: *ref_17
+                    properties: *ref_15
                     title: Tag
                     additionalProperties: false
                   title: tags
@@ -1191,7 +1160,7 @@ paths:
             application/json:
               schema:
                 type: object
-                properties: *ref_6
+                properties: *ref_7
                 title: Connect Error
                 additionalProperties: true
                 description: 'Error type returned by Connect: https://connectrpc.com/docs/go/errors/#http-representation'
@@ -1199,33 +1168,33 @@ components:
   schemas:
     base64:
       type: boolean
-      examples: *ref_9
+      examples: *ref_10
       title: base64
       description: Specifies if the message query param is base64 encoded, which may be required for binary data
     compression:
-      examples: *ref_10
+      examples: *ref_11
       title: compression
-      enum: *ref_11
+      enum: *ref_12
       description: Which compression algorithm to use for this request
     connect:
-      examples: *ref_12
+      examples: *ref_13
       title: connect
-      enum: *ref_13
+      enum: *ref_14
       description: Define the version of the Connect protocol
     connect-protocol-version:
       type: number
-      examples: *ref_2
+      examples: *ref_3
       title: Connect-Protocol-Version
       description: Define the version of the Connect protocol
       const: 1
     connect-timeout-header:
       type: number
-      examples: *ref_3
+      examples: *ref_4
       title: Connect-Timeout-Ms
       description: Define the timeout, in ms
     connect.error:
       type: object
-      properties: *ref_6
+      properties: *ref_7
       title: Connect Error
       additionalProperties: true
       description: 'Error type returned by Connect: https://connectrpc.com/docs/go/errors/#http-representation'
@@ -1235,31 +1204,29 @@ components:
       additionalProperties: true
       description: Contains an arbitrary serialized message along with a @type that describes the type of the serialized message, with an additional debug field for ConnectRPC error details.
     encoding:
-      examples: *ref_7
+      examples: *ref_8
       title: encoding
-      enum: *ref_8
+      enum: *ref_9
       description: Define which encoding or 'Message-Codec' to use
     google.protobuf.Timestamp:
       type: string
-      examples: *ref_14
+      examples: *ref_0
       format: date-time
       description: A point in time in RFC 3339 format, with up to nanosecond precision. Output uses UTC (`Z`); input may use an offset from UTC.
     listah.v1.BadRequestDetails:
       type: object
       properties:
         code:
-          allOf:
-            - type: string
-              title: ErrorCode
-              enum: &ref_26
-                - ERROR_CODE_UNSPECIFIED
-                - VALIDATION_FAILED
-                - ALREADY_EXISTS
-                - NOT_FOUND
-                - UNAUTHORISED
-                - INTERNAL_DATABASE_ERROR
-              description: Machine-readable error codes for the frontend to switch on
           title: code
+          type: string
+          enum: &ref_26
+            - ERROR_CODE_UNSPECIFIED
+            - VALIDATION_FAILED
+            - ALREADY_EXISTS
+            - NOT_FOUND
+            - UNAUTHORISED
+            - INTERNAL_DATABASE_ERROR
+          description: Machine-readable error codes for the frontend to switch on
         fieldViolations:
           type: array
           items:
@@ -1303,12 +1270,10 @@ components:
           type: object
           title: value
           additionalProperties:
-            allOf:
-              - type: object
-                properties: *ref_17
-                title: Tag
-                additionalProperties: false
             title: value
+            type: object
+            properties: *ref_15
+            additionalProperties: false
       title: InnerPropTagMap
       additionalProperties: false
     listah.v1.Item:
@@ -1318,24 +1283,24 @@ components:
       additionalProperties: false
     listah.v1.ItemServiceReadFilterRequest:
       type: object
-      properties: *ref_4
+      properties: *ref_5
       title: ItemServiceReadFilterRequest
       additionalProperties: false
       description: Filter Messages
     listah.v1.ItemServiceReadFilterResponse:
       type: object
-      properties: *ref_5
+      properties: *ref_6
       title: ItemServiceReadFilterResponse
       additionalProperties: false
     listah.v1.ItemServiceReadItemRequest:
       type: object
-      properties: *ref_15
+      properties: *ref_16
       title: ItemServiceReadItemRequest
       additionalProperties: false
       description: Item Messages
     listah.v1.ItemServiceReadItemResponse:
       type: object
-      properties: *ref_16
+      properties: *ref_17
       title: ItemServiceReadItemResponse
       additionalProperties: false
     listah.v1.ItemServiceReadTagPropertyRequest:
@@ -1397,31 +1362,27 @@ components:
       additionalProperties: false
     listah.v1.Pagination:
       type: object
-      properties: *ref_1
+      properties: *ref_2
       title: Pagination
       additionalProperties: false
     listah.v1.ReadQuery:
       type: object
-      properties: *ref_0
+      properties: *ref_1
       title: ReadQuery
       additionalProperties: false
     listah.v1.ReadRequest:
       type: object
       properties:
         query:
-          allOf:
-            - type: object
-              properties: *ref_0
-              title: ReadQuery
-              additionalProperties: false
           title: query
+          type: object
+          properties: *ref_1
+          additionalProperties: false
         pagination:
-          allOf:
-            - type: object
-              properties: *ref_1
-              title: Pagination
-              additionalProperties: false
           title: pagination
+          type: object
+          properties: *ref_2
+          additionalProperties: false
       title: ReadRequest
       additionalProperties: false
     listah.v1.StringList:
@@ -1433,12 +1394,10 @@ components:
       type: object
       properties:
         code:
-          allOf:
-            - type: string
-              title: ErrorCode
-              enum: *ref_26
-              description: Machine-readable error codes for the frontend to switch on
           title: code
+          type: string
+          enum: *ref_26
+          description: Machine-readable error codes for the frontend to switch on
         trackingId:
           type: string
           title: tracking_id
@@ -1448,7 +1407,7 @@ components:
       description: For generic or system-wide errors
     listah.v1.Tag:
       type: object
-      properties: *ref_17
+      properties: *ref_15
       title: Tag
       additionalProperties: false
     listah.v1.TagPropertyMap:
@@ -1458,11 +1417,9 @@ components:
           type: object
           title: value
           additionalProperties:
-            allOf:
-              - type: object
-                properties: *ref_20
-                title: StringList
-                additionalProperties: false
             title: value
+            type: object
+            properties: *ref_20
+            additionalProperties: false
       title: TagPropertyMap
       additionalProperties: false

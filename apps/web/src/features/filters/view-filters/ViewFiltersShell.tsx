@@ -74,15 +74,23 @@ export function ViewFiltersShell({ children }: { children: ReactNode }) {
   const canBulkDelete = allFiltersChecked || filtersChecked.size > 0;
   const deleteButtonAction = canBulkDelete ? bulkDelete : () => undefined;
   const deleteButtonColor = canBulkDelete ? "primary.dark" : "text.disabled";
+  const speedIconSx = {
+    // backgroundColor: 'inherit',
+    // // color: 'primary.main',
+    // color: 'secondary.main',
+    // '&:hover': {
+    //   backgroundColor: 'inherit',
+    // },
+  };
   const speedDialActions = [
     {
       name: "add new tag",
-      icon: <TagIcon />,
+      icon: <TagIcon sx={speedIconSx} />,
       onClick: addNewFilterClick
     },
     {
       name: "add new item",
-      icon: <PostAddIcon />,
+      icon: <PostAddIcon sx={speedIconSx} />,
       onClick: addNewItemClick,
     },
   ]
@@ -106,7 +114,6 @@ export function ViewFiltersShell({ children }: { children: ReactNode }) {
         <Stack
           spacing={{ xs: 2, md: 1 }}
           direction={{ xs: "column", sm: "row" }}
-          // direction={{ xs: "column", md: "row" }}
           justifyContent={{ xs: undefined, sm: "space-between" }}>
           <Button variant="contained" onClick={deleteButtonAction}
             sx={{
@@ -133,8 +140,6 @@ export function ViewFiltersShell({ children }: { children: ReactNode }) {
               sx={{
                 height: "fit-content", // overall component height
                 '& .MuiSelect-select': {
-                  // paddingY: "1.0rem", // vertical padding
-                  // paddingX: "1.0rem", // hort padding
                 },
               }} >
               {pagination.sortOptions.map((i, _) =>
@@ -165,12 +170,23 @@ export function ViewFiltersShell({ children }: { children: ReactNode }) {
                   open: true,
                   title: action.name,
                 },
+                // fab: {
+                //   sx: {
+                //     bgcolor: 'secondary.main',
+                //     '&:hover': {
+                //       bgcolor: 'secondary.dark',
+                //     },
+                //   },
+                // },
                 staticTooltipLabel: {
                   sx: {
                     maxWidth: 'none',
                     whiteSpace: 'nowrap',
-                    backgroundColor: "primary.dark",
+                    backgroundColor: "primary.main",
                     color: "primary.contrastText",
+                    // '&:hover': {
+                    //   bgcolor: 'secondary.dark',
+                    // },
                   },
                 },
               }}

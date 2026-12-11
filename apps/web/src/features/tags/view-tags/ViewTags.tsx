@@ -28,7 +28,6 @@ import type { TableComponents } from 'react-virtuoso';
 import Checkbox from '@mui/material/Checkbox';
 import Chip from '@mui/material/Chip';
 import Card from '@mui/material/Card';
-import CardActionArea from '@mui/material/CardActionArea';
 import CardContent from '@mui/material/CardContent';
 import {
   TableVirtuoso,
@@ -128,7 +127,7 @@ const RowContentDesktop = memo(function RowContentDesktop(
           {
             item.props.slice(0, maxPropsDisplay).map(
               (pr) =>
-                <Chip size="small" variant="filled"
+                <Chip key={pr} size="small" variant="filled"
                   label={
                     <Typography variant="caption" color="primary.contrastText">
                       {pr}
@@ -180,7 +179,7 @@ const RowContentDesktop = memo(function RowContentDesktop(
         align='left'
         sx={{ fontSize, }}>
         <Stack direction={"row"}>
-          <Button
+          <Button key="edit"
             variant="text" color="inherit"
             onClick={() => handleEdit(index)}
             sx={actionButtonSx}
@@ -188,7 +187,7 @@ const RowContentDesktop = memo(function RowContentDesktop(
             <Typography variant="body1">Edit</Typography>
           </Button>
 
-          <Button
+          <Button key="view"
             variant="text" color="inherit"
             onClick={() => handleViewUsage(index)}
             sx={actionButtonSx}
@@ -225,74 +224,72 @@ const RowContentMobile = memo(function RowContentMobile(
 
   return (
     <Card key={item.id} sx={{ borderColor: 'divider', margin: "1rem" }}>
-      <CardActionArea >
-        <CardContent sx={{ p: 2 }}>
-          <Stack direction="row" spacing={1} >
-            <Typography variant="subtitle1" fontWeight={600}>
-              <Checkbox disableRipple
-                checked={checked || allChecked}
-                onChange={() => handleCheck(item.id)}
-                slotProps={{ input: { 'aria-label': 'controlled' } }}
-              />
-              {item.name}
-            </Typography>
-          </Stack>
-          <Grid container spacing={1}>
-            {
-              item.props.slice(0, maxPropsDisplay).map(
-                (pr) =>
-                  <Chip size="small" variant="filled"
-                    label={
-                      <Typography variant="caption" color="primary.contrastText">
-                        {pr}
-                      </Typography>
-                    }
-                    sx={{
-                      backgroundColor: "primary.main",
-                      color: "primary.contrastText"
-                    }}
-                  />
-              )
-            }
-            {
-              item.props.length > maxPropsDisplay &&
-              <Chip size="small" variant="filled"
-                label={
-                  <Typography variant="caption" color="primary.contrastText">
-                    ...
-                  </Typography>
-                }
-                sx={{
-                  backgroundColor: "primary.main",
-                  color: "primary.contrastText"
-                }}
-              />
-            }
-            <Button variant="text" color="inherit" >
-              <Typography variant="body2" color="textPrimary">Last updated: &nbsp; </Typography>
-              <Typography variant="body2" color="secondary.main" fontWeight={"bold"}> {item.updatedAt} </Typography>
-            </Button>
-            <Button variant="text" color="inherit" >
-              <Typography variant="body2" color="textPrimary">Items: &nbsp; </Typography>
-              <Typography variant="body2" color="secondary.main" fontWeight={"bold"}> {itemcount} </Typography>
-            </Button>
-            <Button
-              variant="text" color="inherit"
-              onClick={() => handleEdit(index)}
-              sx={actionButtonSx}
-              startIcon={<EditIcon sx={{ fontSize: iconFontSize }} />}>
-              <Typography variant="body2" color="textPrimary">Edit</Typography>
-            </Button>
-            <Button
-              variant="text" color="inherit"
-              onClick={() => handleViewUsage(index)}
-              sx={actionButtonSx}
-              startIcon={<VisibilityIcon sx={{ fontSize: iconFontSize }} />}>
-              <Typography variant="body2" color="textPrimary">View items</Typography>
-            </Button>
-          </Grid>
-        </CardContent>
-      </CardActionArea>
+      <CardContent sx={{ p: 2 }}>
+        <Stack key="name" direction="row" spacing={1} >
+          <Typography variant="subtitle1" fontWeight={600}>
+            <Checkbox disableRipple
+              checked={checked || allChecked}
+              onChange={() => handleCheck(item.id)}
+              slotProps={{ input: { 'aria-label': 'controlled' } }}
+            />
+            {item.name}
+          </Typography>
+        </Stack>
+        <Grid key="others" container spacing={1}>
+          {
+            item.props.slice(0, maxPropsDisplay).map(
+              (pr) =>
+                <Chip key={pr} size="small" variant="filled"
+                  label={
+                    <Typography variant="caption" color="primary.contrastText">
+                      {pr}
+                    </Typography>
+                  }
+                  sx={{
+                    backgroundColor: "primary.main",
+                    color: "primary.contrastText"
+                  }}
+                />
+            )
+          }
+          {
+            item.props.length > maxPropsDisplay &&
+            <Chip key={"elipses"} size="small" variant="filled"
+              label={
+                <Typography variant="caption" color="primary.contrastText">
+                  ...
+                </Typography>
+              }
+              sx={{
+                backgroundColor: "primary.main",
+                color: "primary.contrastText"
+              }}
+            />
+          }
+          <Button key="updated" variant="text" color="inherit" >
+            <Typography component="span" variant="body2" color="textPrimary">Last updated: &nbsp; </Typography>
+            <Typography component="span" variant="body2" color="primary.dark" fontWeight={"bold"}> {item.updatedAt} </Typography>
+          </Button>
+          <Button key="count" variant="text" color="inherit" >
+            <Typography component="span" variant="body2" color="textPrimary">Items: &nbsp; </Typography>
+            <Typography component="span" variant="body2" color="primary.dark" fontWeight={"bold"}> {itemcount} </Typography>
+          </Button>
+          <Button key="edit"
+            variant="text" color="inherit"
+            onClick={() => handleEdit(index)}
+            sx={actionButtonSx}
+            startIcon={<EditIcon sx={{ fontSize: iconFontSize }} />}>
+            <Typography component="span" variant="body2" color="textPrimary">Edit</Typography>
+          </Button>
+          <Button key="view"
+            variant="text" color="inherit"
+            onClick={() => handleViewUsage(index)}
+            sx={actionButtonSx}
+            startIcon={<VisibilityIcon sx={{ fontSize: iconFontSize }} />}>
+            <Typography component="span" variant="body2" color="textPrimary">View items</Typography>
+          </Button>
+        </Grid>
+      </CardContent>
     </Card>
   );
 });

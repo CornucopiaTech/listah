@@ -24,7 +24,8 @@ plugins:
 
   # - local: protoc-gen-connect-openapi
   - local:
-      ["go", "run", "github.com/sudorandom/protoc-gen-connect-openapi@latest"]
+      # ["go", "run", "github.com/sudorandom/protoc-gen-connect-openapi@latest"]
+      ["go", "run", "connectrpc.com/protoc-gen-connect-openapi@latest"]
     # out: assets/docs
     out: apps/api/assets/docs
     strategy: all

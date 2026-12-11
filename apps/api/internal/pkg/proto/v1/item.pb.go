@@ -10,7 +10,6 @@ import (
 	_ "github.com/google/gnostic/openapiv3"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
-	_ "google.golang.org/protobuf/types/known/timestamppb"
 	reflect "reflect"
 	sync "sync"
 	unsafe "unsafe"
@@ -751,7 +750,7 @@ var File_v1_item_proto protoreflect.FileDescriptor
 
 const file_v1_item_proto_rawDesc = "" +
 	"\n" +
-	"\rv1/item.proto\x12\tlistah.v1\x1a\x10v1/commons.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a$gnostic/openapi/v3/annotations.proto\"\x81\x01\n" +
+	"\rv1/item.proto\x12\tlistah.v1\x1a\x10v1/commons.proto\x1a$gnostic/openapi/v3/annotations.proto\"\x81\x01\n" +
 	"\x1aItemServiceReadItemRequest\x12+\n" +
 	"\x05query\x18\xf4\x03 \x01(\v2\x14.listah.v1.ReadQueryR\x05query\x126\n" +
 	"\n" +

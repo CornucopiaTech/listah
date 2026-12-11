@@ -646,9 +646,8 @@ components:
       type: object
       properties:
         code:
-          allOf:
-            - $ref: '#/components/schemas/listah.v1.ErrorCode'
           title: code
+          $ref: '#/components/schemas/listah.v1.ErrorCode'
         fieldViolations:
           type: array
           items:
@@ -699,6 +698,11 @@ components:
           items:
             type: string
           title: tags
+        tagObjs:
+          type: array
+          items:
+            $ref: '#/components/schemas/listah.v1.Tag'
+          title: tag_objs
         count:
           type: integer
           title: count
@@ -710,9 +714,8 @@ components:
           type: string
           title: updated_by
         updatedAt:
-          allOf:
-            - $ref: '#/components/schemas/google.protobuf.Timestamp'
           title: updated_at
+          $ref: '#/components/schemas/google.protobuf.Timestamp'
       title: Filter
       additionalProperties: false
     listah.v1.InnerPropTagMap:
@@ -722,9 +725,8 @@ components:
           type: object
           title: value
           additionalProperties:
-            allOf:
-              - $ref: '#/components/schemas/listah.v1.Tag'
             title: value
+            $ref: '#/components/schemas/listah.v1.Tag'
       title: InnerPropTagMap
       additionalProperties: false
     listah.v1.Item:
@@ -774,22 +776,19 @@ components:
           type: string
           title: updated_by
         updatedAt:
-          allOf:
-            - $ref: '#/components/schemas/google.protobuf.Timestamp'
           title: updated_at
+          $ref: '#/components/schemas/google.protobuf.Timestamp'
       title: Item
       additionalProperties: false
     listah.v1.ItemServiceReadFilterRequest:
       type: object
       properties:
         query:
-          allOf:
-            - $ref: '#/components/schemas/listah.v1.ReadQuery'
           title: query
+          $ref: '#/components/schemas/listah.v1.ReadQuery'
         pagination:
-          allOf:
-            - $ref: '#/components/schemas/listah.v1.Pagination'
           title: pagination
+          $ref: '#/components/schemas/listah.v1.Pagination'
       title: ItemServiceReadFilterRequest
       additionalProperties: false
       description: Filter Messages
@@ -802,26 +801,22 @@ components:
             $ref: '#/components/schemas/listah.v1.Filter'
           title: filters
         query:
-          allOf:
-            - $ref: '#/components/schemas/listah.v1.ReadQuery'
           title: query
+          $ref: '#/components/schemas/listah.v1.ReadQuery'
         pagination:
-          allOf:
-            - $ref: '#/components/schemas/listah.v1.Pagination'
           title: pagination
+          $ref: '#/components/schemas/listah.v1.Pagination'
       title: ItemServiceReadFilterResponse
       additionalProperties: false
     listah.v1.ItemServiceReadItemRequest:
       type: object
       properties:
         query:
-          allOf:
-            - $ref: '#/components/schemas/listah.v1.ReadQuery'
           title: query
+          $ref: '#/components/schemas/listah.v1.ReadQuery'
         pagination:
-          allOf:
-            - $ref: '#/components/schemas/listah.v1.Pagination'
           title: pagination
+          $ref: '#/components/schemas/listah.v1.Pagination'
       title: ItemServiceReadItemRequest
       additionalProperties: false
       description: Item Messages
@@ -834,26 +829,22 @@ components:
             $ref: '#/components/schemas/listah.v1.Item'
           title: items
         query:
-          allOf:
-            - $ref: '#/components/schemas/listah.v1.ReadQuery'
           title: query
+          $ref: '#/components/schemas/listah.v1.ReadQuery'
         pagination:
-          allOf:
-            - $ref: '#/components/schemas/listah.v1.Pagination'
           title: pagination
+          $ref: '#/components/schemas/listah.v1.Pagination'
       title: ItemServiceReadItemResponse
       additionalProperties: false
     listah.v1.ItemServiceReadTagPropertyRequest:
       type: object
       properties:
         query:
-          allOf:
-            - $ref: '#/components/schemas/listah.v1.ReadQuery'
           title: query
+          $ref: '#/components/schemas/listah.v1.ReadQuery'
         pagination:
-          allOf:
-            - $ref: '#/components/schemas/listah.v1.Pagination'
           title: pagination
+          $ref: '#/components/schemas/listah.v1.Pagination'
       title: ItemServiceReadTagPropertyRequest
       additionalProperties: false
       description: Tag Property Messages
@@ -864,30 +855,25 @@ components:
           type: object
           title: props
           additionalProperties:
-            allOf:
-              - $ref: '#/components/schemas/listah.v1.StringList'
             title: value
+            $ref: '#/components/schemas/listah.v1.StringList'
         query:
-          allOf:
-            - $ref: '#/components/schemas/listah.v1.ReadQuery'
           title: query
+          $ref: '#/components/schemas/listah.v1.ReadQuery'
         pagination:
-          allOf:
-            - $ref: '#/components/schemas/listah.v1.Pagination'
           title: pagination
+          $ref: '#/components/schemas/listah.v1.Pagination'
       title: ItemServiceReadTagPropertyResponse
       additionalProperties: false
     listah.v1.ItemServiceReadTagRequest:
       type: object
       properties:
         query:
-          allOf:
-            - $ref: '#/components/schemas/listah.v1.ReadQuery'
           title: query
+          $ref: '#/components/schemas/listah.v1.ReadQuery'
         pagination:
-          allOf:
-            - $ref: '#/components/schemas/listah.v1.Pagination'
           title: pagination
+          $ref: '#/components/schemas/listah.v1.Pagination'
       title: ItemServiceReadTagRequest
       additionalProperties: false
       description: Tag Messages
@@ -903,17 +889,14 @@ components:
           type: object
           title: tagid_prop_map
           additionalProperties:
-            allOf:
-              - $ref: '#/components/schemas/listah.v1.StringList'
             title: value
+            $ref: '#/components/schemas/listah.v1.StringList'
         query:
-          allOf:
-            - $ref: '#/components/schemas/listah.v1.ReadQuery'
           title: query
+          $ref: '#/components/schemas/listah.v1.ReadQuery'
         pagination:
-          allOf:
-            - $ref: '#/components/schemas/listah.v1.Pagination'
           title: pagination
+          $ref: '#/components/schemas/listah.v1.Pagination'
       title: ItemServiceReadTagResponse
       additionalProperties: false
     listah.v1.ItemServiceUpsertFilterRequest:
@@ -1030,13 +1013,11 @@ components:
       type: object
       properties:
         query:
-          allOf:
-            - $ref: '#/components/schemas/listah.v1.ReadQuery'
           title: query
+          $ref: '#/components/schemas/listah.v1.ReadQuery'
         pagination:
-          allOf:
-            - $ref: '#/components/schemas/listah.v1.Pagination'
           title: pagination
+          $ref: '#/components/schemas/listah.v1.Pagination'
       title: ReadRequest
       additionalProperties: false
     listah.v1.StringList:
@@ -1053,9 +1034,8 @@ components:
       type: object
       properties:
         code:
-          allOf:
-            - $ref: '#/components/schemas/listah.v1.ErrorCode'
           title: code
+          $ref: '#/components/schemas/listah.v1.ErrorCode'
         trackingId:
           type: string
           title: tracking_id
@@ -1091,9 +1071,8 @@ components:
           type: string
           title: updated_by
         updatedAt:
-          allOf:
-            - $ref: '#/components/schemas/google.protobuf.Timestamp'
           title: updated_at
+          $ref: '#/components/schemas/google.protobuf.Timestamp'
       title: Tag
       additionalProperties: false
     listah.v1.TagPropertyMap:
@@ -1103,9 +1082,8 @@ components:
           type: object
           title: value
           additionalProperties:
-            allOf:
-              - $ref: '#/components/schemas/listah.v1.StringList'
             title: value
+            $ref: '#/components/schemas/listah.v1.StringList'
       title: TagPropertyMap
       additionalProperties: false
 security: []

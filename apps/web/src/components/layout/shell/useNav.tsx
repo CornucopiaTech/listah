@@ -81,7 +81,7 @@ export function NavProvider({ children }: { children: ReactNode }) {
     drawer,
     openDrawer,
     closeDrawer,
-  } as unknown as INavContext), []);
+  } as unknown as INavContext), [routeName]);
 
   return (
     <NavContext.Provider value={contextValue} >

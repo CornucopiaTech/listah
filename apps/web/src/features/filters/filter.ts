@@ -8,6 +8,10 @@ import {
   DefaultReadQuery,
   DefaultPagination,
 } from "@/app-types";
+import {
+  ZTag,
+} from "@/features/tags/tag";
+
 
 
 export const ZFilter = z.object({
@@ -15,6 +19,7 @@ export const ZFilter = z.object({
   userId: z.string().catch(''),
   name: z.string().catch(''),
   tags: z.array(z.string()).catch([]),
+  tagObjs: z.nullish(z.array(ZTag)).catch([]),
   count: z.nullish(z.number()).catch(0),
   softDelete: z.nullish(z.boolean().catch(false)),
   tempUpdatedAt: z.nullish(z.date()).catch(new Date()),

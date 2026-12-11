@@ -1,10 +1,12 @@
 package v1
 
 import (
+	"fmt"
+	"time"
+
 	"github.com/google/uuid"
 	"github.com/uptrace/bun"
 	"google.golang.org/protobuf/types/known/timestamppb"
-	"time"
 
 	pb "cornucopia/listah/internal/pkg/proto/v1"
 )
@@ -15,6 +17,7 @@ type Filter struct {
 	UserId        string
 	Name          string
 	Tags          []string `bun:"type:jsonb"`
+	TagObjs       []Tag    `bun:"type:jsonb,scanonly"`
 	Count         int32    `bun:",scanonly"`
 	SoftDelete    bool
 	UpdatedBy     string
@@ -22,11 +25,21 @@ type Filter struct {
 }
 
 func (v *Filter) ToFilterProto() *pb.Filter {
+	to := []*pb.Tag{}
+	for _, iv := range v.TagObjs {
+		to = append(to, &pb.Tag{
+			Id:     iv.Id,
+			UserId: iv.UserId,
+			Name:   iv.Name,
+			Props:  iv.Props,
+		})
+	}
 	return &pb.Filter{
 		Id:         v.Id,
 		UserId:     v.UserId,
 		Name:       v.Name,
 		Tags:       v.Tags,
+		TagObjs:    to,
 		Count:      int32(v.Count),
 		SoftDelete: v.SoftDelete,
 		UpdatedAt:  timestamppb.New(v.UpdatedAt),
@@ -39,6 +52,7 @@ func FilterModelListToFilterProtoList(m []*Filter) []*pb.Filter {
 	for _, v := range m {
 		c = append(c, v.ToFilterProto())
 	}
+	fmt.Printf("\n\n Filters: %+v \n\n\n\n", c[0])
 	return c
 }
 
