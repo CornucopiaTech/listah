@@ -6,26 +6,6 @@ export interface IEnvConfig {
   user: string;
 }
 
-export interface IApiEndpointConfig {
-  readTag: string;
-  readTagProperty: string;
-  readItem: string;
-  readFilter: string;
-  updateTag: string;
-  updateItem: string;
-  updateFilter: string;
-}
-
-export const ApiEndpoints: IApiEndpointConfig = {
-  readItem: "listah.v1.ItemService/ReadItem",
-  readTag: "listah.v1.ItemService/ReadTag",
-  readTagProperty: "listah.v1.ItemService/ReadTagProperty",
-  readFilter: "listah.v1.ItemService/ReadFilter",
-  updateTag: "listah.v1.ItemService/UpsertTag",
-  updateItem: "listah.v1.ItemService/UpsertItem",
-  updateFilter: "listah.v1.ItemService/UpsertFilter",
-}
-
 
 export type AuditUpdaterEnum = "AUDIT_UPDATER_ENUM_UNSPECIFIED" | "AUDIT_UPDATER_ENUM_FRONTEND" | "AUDIT_UPDATER_ENUM_SYSOPS";
 

@@ -9,7 +9,8 @@ import {
   DefaultPagination,
 } from "@/app-types";
 import {
-  ZTag,
+  ZSlimTag,
+  type ISlimTag
 } from "@/features/tags/tag";
 
 
@@ -18,8 +19,8 @@ export const ZFilter = z.object({
   id: z.string().catch(''),
   userId: z.string().catch(''),
   name: z.string().catch(''),
-  tags: z.array(z.string()).catch([]),
-  tagObjs: z.nullish(z.array(ZTag)).catch([]),
+  // tags: z.array(z.string()).catch([]),
+  tags: z.array(ZSlimTag).catch([]),
   count: z.nullish(z.number()).catch(0),
   softDelete: z.nullish(z.boolean().catch(false)),
   tempUpdatedAt: z.nullish(z.date()).catch(new Date()),
@@ -54,9 +55,7 @@ export const DefaultFilterReadResponse: IFilterReadResponse = {
   pagination: DefaultPagination,
 }
 
-export type IFilterFormCheckedTag = {
-  name: string,
-  id: string,
+export type IFilterFormCheckedTag = ISlimTag & {
   checked: boolean,
 };
 

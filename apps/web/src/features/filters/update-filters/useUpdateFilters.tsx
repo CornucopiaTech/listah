@@ -99,7 +99,7 @@ export function UpdateFiltersProvider({ children }: { children: ReactNode }) {
   }: UseQueryResult<ITagReadResponse> = useViewTagsQuery(tagQuery);
   const tags = data?.tags ?? [];
 
-  const existingTags = formFilter ? new Set([...formFilter.tags]) : new Set([]);
+  const existingTags = formFilter ? new Set(formFilter.tags.map(i => i.id)) : new Set([]);
 
 
   let formData: IFilterForm = {
@@ -111,9 +111,17 @@ export function UpdateFiltersProvider({ children }: { children: ReactNode }) {
 
   tags.forEach((item: ITag) => {
     if (existingTags.has(item.id)) {
-      formData.tags = [...formData.tags, { id: item.id, name: item.name, checked: true }];
+      formData.tags = [
+        ...formData.tags, {
+          id: item.id, name: item.name,
+          userId: item.userId, checked: true
+        }];
     } else {
-      formData.tags = [...formData.tags, { id: item.id, name: item.name, checked: false }];
+      formData.tags = [
+        ...formData.tags, {
+          id: item.id, name: item.name,
+          userId: item.userId, checked: false
+        }];
     }
   });
 

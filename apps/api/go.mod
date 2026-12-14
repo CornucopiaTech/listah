@@ -11,6 +11,7 @@ require (
 	github.com/google/gnostic v0.7.1
 	github.com/google/uuid v1.6.0
 	github.com/lestrrat-go/jwx/v2 v2.1.7
+	github.com/lib/pq v1.12.3
 	github.com/pkg/errors v0.9.1
 	github.com/redis/go-redis/extra/redisotel-native/v9 v9.24.1
 	github.com/redis/go-redis/v9 v9.24.1

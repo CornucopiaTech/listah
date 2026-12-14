@@ -4,29 +4,40 @@ DROP TABLE apps.item_tags;
 
 CREATE TABLE IF NOT EXISTS apps.item_tags(
 	user_id VARCHAR,
-	item_id VARCHAR,
-	tag_id VARCHAR,
-	item_name VARCHAR,
-	tag_name VARCHAR,
-	CONSTRAINT item_tags_unique_record UNIQUE(user_id, tag_id, item_id)
+	item_id VARCHAR REFERENCES apps.items(id),
+	tag_id VARCHAR REFERENCES apps.tags(id),
+	is_active BOOLEAN,
+	CONSTRAINT item_tags_unique_record UNIQUE(user_id, item_id, tag_id)
 );
 
 
  CREATE TABLE IF NOT EXISTS apps.filter_tags(
 	user_id VARCHAR,
-	filter_id VARCHAR,
-	tag_id VARCHAR,
-	filter_name VARCHAR,
-	tag_name VARCHAR,
-	CONSTRAINT filter_tags_unique_record UNIQUE(user_id, tag_id, filter_id)
+	filter_id VARCHAR REFERENCES apps.filters(id),
+	tag_id VARCHAR REFERENCES apps.tags(id),
+	is_active BOOLEAN,
+	CONSTRAINT filter_tags_unique_record UNIQUE(user_id, filter_id, tag_id)
+);
+
+ CREATE TABLE IF NOT EXISTS apps.tag_props(
+	user_id VARCHAR,
+	tag_id VARCHAR REFERENCES apps.tags(id),
+	prop_name VARCHAR,
+	is_active BOOLEAN,
+	CONSTRAINT tag_props_unique_record UNIQUE(user_id, tag_id, prop_name)
 );
 
 
+
+TRUNCATE TABLE apps.tag_props;
 TRUNCATE TABLE apps.item_tags;
 TRUNCATE TABLE apps.filter_tags;
 
-INSERT INTO apps.item_tags(user_id, tag_id, tag_name, item_id, item_name)
-SELECT t.user_id, t.id, t.name, i.id, i.name
+
+
+
+INSERT INTO apps.item_tags(user_id, tag_id, item_id, is_active)
+SELECT t.user_id, t.id, i.id, 'TRUE' is_active
 FROM apps.tags t
 INNER JOIN apps.items i ON EXISTS (
 	SELECT 1
@@ -34,9 +45,7 @@ INNER JOIN apps.items i ON EXISTS (
 	WHERE it_tags::JSONB->>'id' = t.id AND t.user_id = i.user_id
 )
 ON CONFLICT (user_id, tag_id, item_id)
-DO UPDATE SET
-	tag_name = EXCLUDED.tag_name,
-	item_name = EXCLUDED.item_name
+DO NOTHING
 ;
 
 

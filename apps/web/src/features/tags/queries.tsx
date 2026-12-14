@@ -21,10 +21,8 @@ import {
   getTag,
   getTagProperty,
   postTag,
-} from '@/api';
-import {
   QueryStaleTime,
-} from '@/helpers/defaults';
+} from '@/api';
 import {
   ZTags,
   type ITags,

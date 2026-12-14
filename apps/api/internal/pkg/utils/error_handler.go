@@ -1,11 +1,12 @@
 package utils
 
 import (
-	"connectrpc.com/connect"
 	"context"
+	"time"
+
+	"connectrpc.com/connect"
 	"github.com/google/uuid"
 	"go.opentelemetry.io/otel/trace"
-	"time"
 
 	"cornucopia/listah/internal/app/bootstrap"
 	model "cornucopia/listah/internal/pkg/model/v1"

@@ -1,0 +1,66 @@
+databaseChangeLog:
+  - changeSet:
+      id: "1.0.1"
+      author: "Kelechi Berquist"
+      labels: "root-migration"
+      context: "0.0.0"
+      comment: "Initial migration"
+      preconditions:
+        - onFail: MARK_RAN # Options: HALT, CONTINUE, MARK_RAN, WARN
+          not:
+            - uniqueConstraintExists:
+                constraintName: unique_tags_userid_id_name
+                schemaName: apps
+                tableName: tags
+            - uniqueConstraintExists:
+                constraintName: unique_tags_userid_name
+                schemaName: apps
+                tableName: tags
+      changes:
+        - createTable:
+            schemaName: apps
+            tableName: tags
+            ifNotExists: true
+            columns:
+              - column:
+                  name: id
+                  type: varchar
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: user_id
+                  type: varchar
+                  constraints:
+                    nullable: false
+              - column:
+                  name: name
+                  type: varchar
+                  constraints:
+                    nullable: false
+              - column:
+                  name: is_active
+                  type: boolean
+                  defaultValueBoolean: true
+              - column:
+                  name: updated_by
+                  type: varchar
+                  defaultValue: api
+              - column:
+                  name: updated_at
+                  type: timestamp
+                  defaultValueComputed: CURRENT_TIMESTAMP
+
+        - addUniqueConstraint:
+            columnNames: user_id, id, name
+            constraintName: unique_tags_userid_id_name
+            schemaName: apps
+            tableName: tags
+            validate: true
+
+        - addUniqueConstraint:
+            columnNames: user_id, name
+            constraintName: unique_tags_userid_name
+            schemaName: apps
+            tableName: tags
+            validate: true

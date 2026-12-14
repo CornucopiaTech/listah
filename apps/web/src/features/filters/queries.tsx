@@ -15,11 +15,10 @@ import type {
 } from '@/app-types';
 import {
   getFilter,
+  getFilterSummary,
   postFilter,
-} from '@/api/filters';
-import {
   QueryStaleTime,
-} from '@/helpers/defaults';
+} from '@/api';
 import {
   ZFilters,
   type IFilterReadResponse,
@@ -36,8 +35,23 @@ export function filterGroupOptions(opts: IReadRequest) {
     enabled: !!opts?.query?.userId,
   })
 }
+
 export function useViewFilterQuery(opts: IReadRequest): UseQueryResult<IFilterReadResponse> {
   return useQuery(filterGroupOptions(opts))
+}
+
+
+export function filterSummaryGroupOptions(opts: IReadRequest) {
+  return queryOptions({
+    queryKey: ["filterSummary", opts],
+    queryFn: () => getFilterSummary(opts),
+    staleTime: QueryStaleTime,
+    enabled: !!opts?.query?.userId,
+  })
+}
+
+export function useViewFilterSummaryQuery(opts: IReadRequest): UseQueryResult<IFilterReadResponse> {
+  return useQuery(filterSummaryGroupOptions(opts));
 }
 
 

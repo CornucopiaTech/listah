@@ -159,6 +159,8 @@ export function ViewItems(): ReactNode {
   const itemsChecked = useAppStore((state) => state.itemsChecked);
   const allItemsChecked = useAppStore((state) => state.allItemsChecked);
 
+  console.info({ item: items.slice(0, 2) })
+
 
   const context = useMemo(
     () => ({

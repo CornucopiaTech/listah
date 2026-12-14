@@ -53,7 +53,7 @@ message Item {
   string user_id = 2;
   string name = 3;
   string note = 4;
-  repeated string tags = 5;
+  repeated Tag tags = 5;
   map<string,string> props = 6;
   bool soft_delete = 7;
   repeated Tag tag_objs = 8;
@@ -67,8 +67,9 @@ message Filter {
   string id = 1;
   string user_id = 2;
   string name = 3;
-  repeated string tags = 4;
-  repeated Tag tag_objs = 8;
+  repeated Tag tags = 4;
+  // repeated string tags = 4;
+  // repeated Tag tag_objs = 8;
   int32 count = 5;
   bool soft_delete = 7;
   string updated_by = 500;

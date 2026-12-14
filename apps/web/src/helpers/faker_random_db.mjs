@@ -170,7 +170,106 @@ async function bulkUpsertFilters(data) {
   return rows;
 }
 
-export function fakeTags(arraySize) {
+async function bulkUpsertSummariesPrev() {
+  // 1. Split the array of objects into separate arrays per column
+  const query = `
+    WITH filters_summs AS(
+      SELECT
+        sf.id, sf.user_id, sf.name, 'filters' object_type
+        ,SUM(CASE WHEN it.id IS NULL THEN 0 ELSE 1 END) count
+      FROM apps.filters sf
+        LEFT JOIN LATERAL JSONB_ARRAY_ELEMENTS_TEXT(sf.tags::JSONB)
+          AS elem(tag_id) ON TRUE
+        LEFT JOIN apps.items it
+          LEFT JOIN LATERAL JSONB_ARRAY_ELEMENTS_TEXT(it.tags::JSONB)
+            AS elem_it(item_tag_id) ON TRUE
+          ON elem.tag_id::JSONB->>'id' = elem_it.item_tag_id::JSONB->>'id'
+          AND it.user_id = sf.user_id
+      WHERE 1 = 1
+        AND (sf.soft_delete = false OR sf.soft_delete IS NULL)
+        AND (it.soft_delete = false OR it.soft_delete IS NULL)
+      GROUP BY 1, 2, 3, 4
+    )
+    ,tags_summs AS(
+      SELECT t."id", t."user_id", t."name", 'tags' object_type
+        ,SUM(CASE WHEN it.id IS NULL THEN 0 ELSE 1 END) count
+      FROM apps.tags t LEFT JOIN (
+        SELECT *
+        FROM apps.items
+          LEFT JOIN LATERAL JSONB_ARRAY_ELEMENTS_TEXT(tags::JSONB) AS elem(tag_id)
+            ON TRUE
+        ) it
+        ON t.user_id = it.user_id AND t.id = it.tag_id::JSONB->>'id'
+      WHERE 1 = 1
+        AND (t.soft_delete = false OR t.soft_delete IS NULL)
+        AND (it.soft_delete = false OR it.soft_delete IS NULL)
+      GROUP BY 1, 2, 3, 4
+    )
+    INSERT INTO apps.summaries(id, user_id, "name", object_type, count)
+    SELECT * FROM filters_summs
+    UNION ALL
+    SELECT * FROM tags_summs
+    ON CONFLICT (id, user_id, object_type)
+    DO UPDATE SET
+      "name" = EXCLUDED."name",
+      count = EXCLUDED.count
+    RETURNING *;
+  `;
+
+  const { rows } = await client.query(query);
+  return rows;
+}
+
+async function bulkUpsertSummaries() {
+  // 1. Split the array of objects into separate arrays per column
+  const query = `
+    WITH filters_summs AS(
+      SELECT
+        f.id, f.user_id, f.name, 'filters' object_type
+        ,SUM(CASE WHEN i.id IS NULL THEN 0 ELSE 1 END) count
+      FROM apps.filters f
+        LEFT JOIN apps.items i ON EXISTS (
+          SELECT 1
+          FROM JSONB_ARRAY_ELEMENTS_TEXT(f.tags::JSONB) AS ft
+          JOIN JSONB_ARRAY_ELEMENTS_TEXT(i.tags::JSONB) AS tt
+            ON ft::JSONB->>'id' = tt::JSONB->>'id'
+            AND i.user_id = f.user_id
+        )
+      WHERE (f.soft_delete = false OR f.soft_delete IS NULL)
+        AND (i.soft_delete = false OR i.soft_delete IS NULL)
+      GROUP BY 1, 2, 3, 4
+    )
+    ,tags_summs AS(
+      SELECT t."id", t."user_id", t."name", 'tags' object_type
+        ,SUM(CASE WHEN i.id IS NULL THEN 0 ELSE 1 END) count
+      FROM apps.tags t
+        LEFT JOIN apps.items i ON EXISTS (
+          SELECT 1
+          FROM JSONB_ARRAY_ELEMENTS_TEXT(i.tags::JSONB) AS tt
+          WHERE t.user_id = i.user_id
+            AND t.id = tt::JSONB->>'id'
+        )
+      WHERE 1 = 1
+        AND (t.soft_delete = false OR t.soft_delete IS NULL)
+        AND (i.soft_delete = false OR i.soft_delete IS NULL)
+      GROUP BY 1, 2, 3, 4
+    )
+    INSERT INTO apps.summaries(id, user_id, "name", object_type, count)
+    SELECT * FROM filters_summs
+    UNION ALL
+    SELECT * FROM tags_summs
+    ON CONFLICT (id, user_id, object_type)
+    DO UPDATE SET
+      "name" = EXCLUDED."name",
+      count = EXCLUDED.count
+    RETURNING *;
+  `;
+
+  const { rows } = await client.query(query);
+  return rows;
+}
+
+function fakeTags(arraySize) {
   let maxProps = 10 * arraySize;
   const maxTagProps = 10;
   const possiblePropIndex = [...Array(maxTagProps).keys()].filter(i => i > 0);
@@ -322,26 +421,27 @@ async function loadItems(maxLoaded, maxGen, tags, user) {
 async function load_db() {
   await run();
 
-  await loadTags(1, 2000);
+  // await loadTags(1, 2000);
 
-  let allTags = await selectTags();
-  allTags = allTags.map(
-    (t) => ({ ...t, userId: t.user_id })
-  );
+  // let allTags = await selectTags();
+  // allTags = allTags.map(
+  //   (t) => ({ ...t, userId: t.user_id })
+  // );
 
-  const allUserIds = [...(new Set(allTags.map((t) => t.userId)))]
-  await allUserIds.forEach(async (uId) => {
-    try {
-      const tags = allTags.filter((t) => t.userId == uId);
-      // console.info({ uId, tags });
-      await loadItems(10, 1000, tags, uId);
-      await loadFilters(10, 1000, tags, uId);
-    } catch (error) {
-      console.info('Load Filters and Items - ', error.message)
-    }
-  });
+  // const allUserIds = [...(new Set(allTags.map((t) => t.userId)))]
+  // await allUserIds.forEach(async (uId) => {
+  //   try {
+  //     const tags = allTags.filter((t) => t.userId == uId);
+  //     // console.info({ uId, tags });
+  //     await loadItems(10, 1000, tags, uId);
+  //     await loadFilters(10, 1000, tags, uId);
+  //   } catch (error) {
+  //     console.info('Load Filters and Items - ', error.message)
+  //   }
+  // });
 
-  await run();
+  await bulkUpsertSummaries();
+  // await run();
 }
 
 

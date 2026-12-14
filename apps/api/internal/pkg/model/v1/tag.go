@@ -2,11 +2,11 @@ package v1
 
 import (
 	pb "cornucopia/listah/internal/pkg/proto/v1"
-	"fmt"
+	"time"
+
 	"github.com/google/uuid"
 	"github.com/uptrace/bun"
 	"google.golang.org/protobuf/types/known/timestamppb"
-	"time"
 )
 
 type Tag struct {
@@ -37,10 +37,7 @@ func (v *Tag) ToTagProto() *pb.Tag {
 
 func TagModelListToTagProtoList(m []*Tag) []*pb.Tag {
 	c := []*pb.Tag{}
-	for i, v := range m {
-		if i == 5 {
-			fmt.Printf("\n\n\n%+v\n\n\n", v)
-		}
+	for _, v := range m {
 		c = append(c, v.ToTagProto())
 	}
 	return c

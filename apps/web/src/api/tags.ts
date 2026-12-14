@@ -12,7 +12,6 @@ import type {
 } from "@/features";
 import {
   AppError,
-  ApiEndpoints
 } from "@/app-types";
 import {
   ZTagPropertyReadResponse,
@@ -25,6 +24,7 @@ import {
 import {
   adaptTags,
   adaptReadRequest,
+  ApiEndpoints,
 } from "@/api/adapter";
 
 

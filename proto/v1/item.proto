@@ -41,6 +41,17 @@ message ItemServiceReadTagResponse {
   ReadQuery query = 500;
   Pagination pagination = 501;
 }
+message ItemServiceReadTagSummaryRequest {
+  ReadQuery query = 500;
+  Pagination pagination = 501;
+}
+message ItemServiceReadTagSummaryResponse {
+  repeated Tag tags = 1;
+  map<string,StringList> tagid_prop_map = 2;
+
+  ReadQuery query = 500;
+  Pagination pagination = 501;
+}
 message ItemServiceUpsertTagRequest {
   repeated Tag tags = 1;
 }
@@ -67,9 +78,17 @@ message ItemServiceReadTagPropertyResponse {
 message ItemServiceReadFilterRequest {
   ReadQuery query = 500;
   Pagination pagination = 501;
-
 }
 message ItemServiceReadFilterResponse {
+  repeated Filter filters = 1;
+  ReadQuery query = 500;
+  Pagination pagination = 501;
+}
+message ItemServiceReadFilterSummaryRequest {
+  ReadQuery query = 500;
+  Pagination pagination = 501;
+}
+message ItemServiceReadFilterSummaryResponse {
   repeated Filter filters = 1;
   ReadQuery query = 500;
   Pagination pagination = 501;
@@ -101,12 +120,20 @@ service ItemService {
     option idempotency_level = NO_SIDE_EFFECTS;
     option (gnostic.openapi.v3.operation).description = "Read Tag";
   }
+  rpc ReadTagSummary(ItemServiceReadTagSummaryRequest) returns (ItemServiceReadTagSummaryResponse){
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (gnostic.openapi.v3.operation).description = "Read Tag Summary";
+  }
   rpc UpsertTag(ItemServiceUpsertTagRequest) returns (ItemServiceUpsertTagResponse){
     option (gnostic.openapi.v3.operation).description = "Upsert Tag";
   }
   rpc ReadFilter(ItemServiceReadFilterRequest) returns (ItemServiceReadFilterResponse){
     option idempotency_level = NO_SIDE_EFFECTS;
     option (gnostic.openapi.v3.operation).description = "Read Filter";
+  }
+  rpc ReadFilterSummary(ItemServiceReadFilterSummaryRequest) returns (ItemServiceReadFilterSummaryResponse){
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (gnostic.openapi.v3.operation).description = "Read Filter Summary";
   }
   rpc UpsertFilter(ItemServiceUpsertFilterRequest) returns (ItemServiceUpsertFilterResponse){
     option (gnostic.openapi.v3.operation).description = "Upsert Filter";

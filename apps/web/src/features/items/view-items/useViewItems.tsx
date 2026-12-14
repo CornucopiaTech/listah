@@ -125,6 +125,9 @@ export function ViewItemsProvider({ children }: { children: ReactNode }) {
     })
   );
 
+  console.info({ item: items.slice(0, 2) });
+  console.info({ serverItem: serveritems.slice(0, 2) })
+
   const paginationObj = data?.pagination ? data.pagination : opts?.pagination ? opts.pagination : DefaultPagination;
   const pagination = new Pagination(paginationObj);
 

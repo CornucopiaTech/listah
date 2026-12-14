@@ -16,6 +16,7 @@ import {
   ViewFilters,
   ViewFiltersShell,
   ViewFiltersProvider,
+  ViewFiltersSummaryProvider,
   UpdateFilters,
   UpdateFiltersProvider,
   UpdateItems,
@@ -42,11 +43,13 @@ export function Filters(): ReactNode {
 
       {/* Main Page Content */}
       <CreateNewProvider>
-        <ViewFiltersProvider>
-          <ViewFiltersShell>
-            <ViewFilters />
-          </ViewFiltersShell>
-        </ViewFiltersProvider>
+        <ViewFiltersSummaryProvider>
+          <ViewFiltersProvider>
+            <ViewFiltersShell>
+              <ViewFilters />
+            </ViewFiltersShell>
+          </ViewFiltersProvider>
+        </ViewFiltersSummaryProvider>
       </CreateNewProvider>
     </PageShell >
   );

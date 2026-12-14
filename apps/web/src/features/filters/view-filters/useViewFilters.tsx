@@ -75,7 +75,7 @@ const ViewFiltersContext = createContext<IViewFiltersContext | undefined>(undefi
 export function useViewFilters() {
   const context = useContext(ViewFiltersContext);
   if (!context) {
-    throw new Error('useViewTags must be used within a ViewTagsProvider');
+    throw new Error('useViewFilters must be used within a ViewFiltersProvider');
   }
   return context;
 }
@@ -159,8 +159,13 @@ export function ViewFiltersProvider({ children }: { children: ReactNode }) {
     const it = filters[idx];
     storeSetFilterScroll(idx);
     storeSetItemScroll(0);
+    console.info({ tags: it.tags.map(i => i.id) })
     const c = encodeState({
-      query: { ...DefaultReadQuery, userId: opts.query.userId, tags: [...it.tags] },
+      query: {
+        ...DefaultReadQuery,
+        userId: opts.query.userId,
+        tags: it.tags.map(i => i.id),
+      },
       pagination: { ...DefaultPagination, size: pagination.paging.size },
       name: it.name, parent: "/filters", flag: true,
     });

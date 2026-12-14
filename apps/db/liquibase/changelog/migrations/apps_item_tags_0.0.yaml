@@ -1,0 +1,78 @@
+databaseChangeLog:
+  - changeSet:
+      id: "1.0.0"
+      author: "Kelechi Berquist"
+      labels: "root-migration"
+      context: "0.0.0"
+      comment: "Initial migration"
+      preconditions:
+        - onFail: MARK_RAN # Options: HALT, CONTINUE, MARK_RAN, WARN
+          not:
+            - uniqueConstraintExists:
+                constraintName: unique_itemtags_userid_itemid_tagid
+                schemaName: apps
+                tableName: item_tags
+            - foreignKeyConstraintExists:
+                constraintName: fk_itemtags_itemid
+                schemaName: apps
+                tableName: item_tags
+            - foreignKeyConstraintExists:
+                constraintName: fk_itemtags_tagid
+                schemaName: apps
+                tableName: item_tags
+      changes:
+        - createTable:
+            schemaName: apps
+            tableName: item_tags
+            ifNotExists: true
+            columns:
+              - column:
+                  name: item_id
+                  type: varchar
+                  constraints:
+                    nullable: false
+              - column:
+                  name: user_id
+                  type: varchar
+                  constraints:
+                    nullable: false
+              - column:
+                  name: tag_id
+                  type: varchar
+                  constraints:
+                    nullable: false
+              - column:
+                  name: is_active
+                  type: boolean
+                  defaultValueBoolean: true
+
+        - addUniqueConstraint:
+            columnNames: user_id, item_id, tag_id
+            constraintName: unique_itemtags_userid_itemid_tagid
+            schemaName: apps
+            tableName: item_tags
+            validate: true
+
+        - addForeignKeyConstraint:
+            baseTableName: item_tags
+            baseTableSchemaName: apps
+            baseColumnNames: item_id
+            constraintName: fk_itemtags_itemid
+            referencedTableName: items
+            referencedTableSchemaName: apps
+            referencedColumnNames: id
+            onDelete: CASCADE
+            onUpdate: RESTRICT
+            validate:  true
+
+        - addForeignKeyConstraint:
+            baseTableName: item_tags
+            baseTableSchemaName: apps
+            baseColumnNames: tag_id
+            constraintName: fk_itemtags_tagid
+            referencedTableName: tags
+            referencedTableSchemaName: apps
+            referencedColumnNames: id
+            onDelete: CASCADE
+            onUpdate: RESTRICT
+            validate:  true

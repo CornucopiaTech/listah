@@ -1,11 +1,12 @@
 package bootstrap
 
 import (
+	"log"
+
 	"github.com/sirupsen/logrus"
 	"github.com/uptrace/opentelemetry-go-extra/otelzap"
 	"go.opentelemetry.io/otel"
 	"go.opentelemetry.io/otel/trace"
-	"log"
 
 	"cornucopia/listah/internal/pkg/config"
 	"cornucopia/listah/internal/pkg/logging"
@@ -19,6 +20,7 @@ type Infra struct {
 	OtelLogger *otelzap.Logger
 	Config     *config.Config
 	BunRepo    *bunpgsql.Repository
+	// PgqRepo    *pgq.Repository
 	RedisCache *redissrv.Cache
 	Tracer     trace.Tracer
 }
@@ -39,6 +41,7 @@ func InitInfra() *Infra {
 	}
 
 	bunrepo := bunpgsql.Init(cfgs, logger)
+	// pgqrepo := pgq.Init(cfgs, logger)
 
 	lgrus := logging.InitLogrus()
 	// rCache := redissrv.Init(cfgs, logger)
@@ -53,8 +56,9 @@ func InitInfra() *Infra {
 		Logger:     logger,
 		OtelLogger: otelLogger,
 		BunRepo:    bunrepo,
-		Logrus:     lgrus,
-		Tracer:     otel.Tracer(cfgs.AppName),
+		// PgqRepo:    pgqrepo,
+		Logrus: lgrus,
+		Tracer: otel.Tracer(cfgs.AppName),
 		// RedisCache:   rCache,
 	}
 

@@ -19,13 +19,15 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	ItemService_ReadItem_FullMethodName        = "/listah.v1.ItemService/ReadItem"
-	ItemService_UpsertItem_FullMethodName      = "/listah.v1.ItemService/UpsertItem"
-	ItemService_ReadTagProperty_FullMethodName = "/listah.v1.ItemService/ReadTagProperty"
-	ItemService_ReadTag_FullMethodName         = "/listah.v1.ItemService/ReadTag"
-	ItemService_UpsertTag_FullMethodName       = "/listah.v1.ItemService/UpsertTag"
-	ItemService_ReadFilter_FullMethodName      = "/listah.v1.ItemService/ReadFilter"
-	ItemService_UpsertFilter_FullMethodName    = "/listah.v1.ItemService/UpsertFilter"
+	ItemService_ReadItem_FullMethodName          = "/listah.v1.ItemService/ReadItem"
+	ItemService_UpsertItem_FullMethodName        = "/listah.v1.ItemService/UpsertItem"
+	ItemService_ReadTagProperty_FullMethodName   = "/listah.v1.ItemService/ReadTagProperty"
+	ItemService_ReadTag_FullMethodName           = "/listah.v1.ItemService/ReadTag"
+	ItemService_ReadTagSummary_FullMethodName    = "/listah.v1.ItemService/ReadTagSummary"
+	ItemService_UpsertTag_FullMethodName         = "/listah.v1.ItemService/UpsertTag"
+	ItemService_ReadFilter_FullMethodName        = "/listah.v1.ItemService/ReadFilter"
+	ItemService_ReadFilterSummary_FullMethodName = "/listah.v1.ItemService/ReadFilterSummary"
+	ItemService_UpsertFilter_FullMethodName      = "/listah.v1.ItemService/UpsertFilter"
 )
 
 // ItemServiceClient is the client API for ItemService service.
@@ -36,8 +38,10 @@ type ItemServiceClient interface {
 	UpsertItem(ctx context.Context, in *ItemServiceUpsertItemRequest, opts ...grpc.CallOption) (*ItemServiceUpsertItemResponse, error)
 	ReadTagProperty(ctx context.Context, in *ItemServiceReadTagPropertyRequest, opts ...grpc.CallOption) (*ItemServiceReadTagPropertyResponse, error)
 	ReadTag(ctx context.Context, in *ItemServiceReadTagRequest, opts ...grpc.CallOption) (*ItemServiceReadTagResponse, error)
+	ReadTagSummary(ctx context.Context, in *ItemServiceReadTagSummaryRequest, opts ...grpc.CallOption) (*ItemServiceReadTagSummaryResponse, error)
 	UpsertTag(ctx context.Context, in *ItemServiceUpsertTagRequest, opts ...grpc.CallOption) (*ItemServiceUpsertTagResponse, error)
 	ReadFilter(ctx context.Context, in *ItemServiceReadFilterRequest, opts ...grpc.CallOption) (*ItemServiceReadFilterResponse, error)
+	ReadFilterSummary(ctx context.Context, in *ItemServiceReadFilterSummaryRequest, opts ...grpc.CallOption) (*ItemServiceReadFilterSummaryResponse, error)
 	UpsertFilter(ctx context.Context, in *ItemServiceUpsertFilterRequest, opts ...grpc.CallOption) (*ItemServiceUpsertFilterResponse, error)
 }
 
@@ -89,6 +93,16 @@ func (c *itemServiceClient) ReadTag(ctx context.Context, in *ItemServiceReadTagR
 	return out, nil
 }
 
+func (c *itemServiceClient) ReadTagSummary(ctx context.Context, in *ItemServiceReadTagSummaryRequest, opts ...grpc.CallOption) (*ItemServiceReadTagSummaryResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ItemServiceReadTagSummaryResponse)
+	err := c.cc.Invoke(ctx, ItemService_ReadTagSummary_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *itemServiceClient) UpsertTag(ctx context.Context, in *ItemServiceUpsertTagRequest, opts ...grpc.CallOption) (*ItemServiceUpsertTagResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ItemServiceUpsertTagResponse)
@@ -103,6 +117,16 @@ func (c *itemServiceClient) ReadFilter(ctx context.Context, in *ItemServiceReadF
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ItemServiceReadFilterResponse)
 	err := c.cc.Invoke(ctx, ItemService_ReadFilter_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *itemServiceClient) ReadFilterSummary(ctx context.Context, in *ItemServiceReadFilterSummaryRequest, opts ...grpc.CallOption) (*ItemServiceReadFilterSummaryResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ItemServiceReadFilterSummaryResponse)
+	err := c.cc.Invoke(ctx, ItemService_ReadFilterSummary_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -127,8 +151,10 @@ type ItemServiceServer interface {
 	UpsertItem(context.Context, *ItemServiceUpsertItemRequest) (*ItemServiceUpsertItemResponse, error)
 	ReadTagProperty(context.Context, *ItemServiceReadTagPropertyRequest) (*ItemServiceReadTagPropertyResponse, error)
 	ReadTag(context.Context, *ItemServiceReadTagRequest) (*ItemServiceReadTagResponse, error)
+	ReadTagSummary(context.Context, *ItemServiceReadTagSummaryRequest) (*ItemServiceReadTagSummaryResponse, error)
 	UpsertTag(context.Context, *ItemServiceUpsertTagRequest) (*ItemServiceUpsertTagResponse, error)
 	ReadFilter(context.Context, *ItemServiceReadFilterRequest) (*ItemServiceReadFilterResponse, error)
+	ReadFilterSummary(context.Context, *ItemServiceReadFilterSummaryRequest) (*ItemServiceReadFilterSummaryResponse, error)
 	UpsertFilter(context.Context, *ItemServiceUpsertFilterRequest) (*ItemServiceUpsertFilterResponse, error)
 }
 
@@ -151,11 +177,17 @@ func (UnimplementedItemServiceServer) ReadTagProperty(context.Context, *ItemServ
 func (UnimplementedItemServiceServer) ReadTag(context.Context, *ItemServiceReadTagRequest) (*ItemServiceReadTagResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ReadTag not implemented")
 }
+func (UnimplementedItemServiceServer) ReadTagSummary(context.Context, *ItemServiceReadTagSummaryRequest) (*ItemServiceReadTagSummaryResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ReadTagSummary not implemented")
+}
 func (UnimplementedItemServiceServer) UpsertTag(context.Context, *ItemServiceUpsertTagRequest) (*ItemServiceUpsertTagResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method UpsertTag not implemented")
 }
 func (UnimplementedItemServiceServer) ReadFilter(context.Context, *ItemServiceReadFilterRequest) (*ItemServiceReadFilterResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method ReadFilter not implemented")
+}
+func (UnimplementedItemServiceServer) ReadFilterSummary(context.Context, *ItemServiceReadFilterSummaryRequest) (*ItemServiceReadFilterSummaryResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ReadFilterSummary not implemented")
 }
 func (UnimplementedItemServiceServer) UpsertFilter(context.Context, *ItemServiceUpsertFilterRequest) (*ItemServiceUpsertFilterResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method UpsertFilter not implemented")
@@ -252,6 +284,24 @@ func _ItemService_ReadTag_Handler(srv interface{}, ctx context.Context, dec func
 	return interceptor(ctx, in, info, handler)
 }
 
+func _ItemService_ReadTagSummary_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ItemServiceReadTagSummaryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ItemServiceServer).ReadTagSummary(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ItemService_ReadTagSummary_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ItemServiceServer).ReadTagSummary(ctx, req.(*ItemServiceReadTagSummaryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _ItemService_UpsertTag_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(ItemServiceUpsertTagRequest)
 	if err := dec(in); err != nil {
@@ -284,6 +334,24 @@ func _ItemService_ReadFilter_Handler(srv interface{}, ctx context.Context, dec f
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(ItemServiceServer).ReadFilter(ctx, req.(*ItemServiceReadFilterRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _ItemService_ReadFilterSummary_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ItemServiceReadFilterSummaryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ItemServiceServer).ReadFilterSummary(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ItemService_ReadFilterSummary_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ItemServiceServer).ReadFilterSummary(ctx, req.(*ItemServiceReadFilterSummaryRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -330,12 +398,20 @@ var ItemService_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _ItemService_ReadTag_Handler,
 		},
 		{
+			MethodName: "ReadTagSummary",
+			Handler:    _ItemService_ReadTagSummary_Handler,
+		},
+		{
 			MethodName: "UpsertTag",
 			Handler:    _ItemService_UpsertTag_Handler,
 		},
 		{
 			MethodName: "ReadFilter",
 			Handler:    _ItemService_ReadFilter_Handler,
+		},
+		{
+			MethodName: "ReadFilterSummary",
+			Handler:    _ItemService_ReadFilterSummary_Handler,
 		},
 		{
 			MethodName: "UpsertFilter",

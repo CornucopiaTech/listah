@@ -17,10 +17,8 @@ import type {
 import {
   getItem,
   postItem,
+  QueryStaleTime,
 } from '@/api';
-import {
-  QueryStaleTime
-} from '@/helpers/defaults';
 import {
   ZItems,
   type IItem,

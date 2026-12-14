@@ -12,7 +12,9 @@ import type {
   IFilterForm,
 } from '../filter';
 ;
-
+import {
+  type ISlimTag
+} from "@/features/tags/tag";
 
 
 
@@ -23,10 +25,10 @@ export function validateName(fname: string) {
 }
 
 export function prepFilterUpdate({ value, userId }: { value: IFilterForm, userId: string }): IFilter {
-  let checkedCategories: string[] = value.tags.filter(
+  let checkedCategories: ISlimTag[] = value.tags.filter(
     (i: IFilterFormCheckedTag) => i.checked
   ).map(
-    (i: IFilterFormCheckedTag) => i.id
+    (i: IFilterFormCheckedTag) => ({ id: i.id, userId: i.userId, name: i.name })
   );
 
   const prevId = value["id"] as string;

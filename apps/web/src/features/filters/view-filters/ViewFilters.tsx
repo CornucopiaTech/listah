@@ -47,7 +47,10 @@ import {
   useViewFilters,
   type IViewFiltersContext,
 } from "./useViewFilters";
-
+import {
+  useViewFiltersSummary,
+  type IViewFiltersSummaryContext,
+} from "./useViewFiltersSummary";
 import {
   type IFilter,
 } from "../filter";
@@ -55,6 +58,7 @@ import {
 const maxTagDisplay = 3;
 
 
+// ToDo: Add id and name to tags for items and filters.
 // ToDo: Add tag name to the list of filters so it can be displayed here.
 const VirtuosoTableComponents: TableComponents<IFilter> = {
   Scroller: forwardRef<HTMLDivElement>((props, ref) => (
@@ -84,6 +88,15 @@ export function ViewFilters(): ReactNode {
     editFilterClick,
     check,
   } = useViewFilters() as unknown as IViewFiltersContext;
+  const {
+    summary,
+  } = useViewFiltersSummary() as unknown as IViewFiltersSummaryContext;
+
+  const data = filters.map(i => {
+    const cntList = summary.filter(j => j.id == i.id);
+    const count = cntList.length > 0 ? cntList[0].count : 0
+    return { ...i, count }
+  })
 
   const filtersChecked = useAppStore((state) => state.filtersChecked);
   const allFiltersChecked = useAppStore((state) => state.allFiltersChecked);
@@ -98,8 +111,6 @@ export function ViewFilters(): ReactNode {
     }),
     [filtersChecked, check, editFilterClick, viewItemsClick]
   );
-
-  console.log({ filters: filters.slice(0, 2) });
 
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
@@ -119,7 +130,7 @@ export function ViewFilters(): ReactNode {
     if (isMobile) {
       return (
         <Virtuoso
-          data={filters}
+          data={data}
           context={context}
           computeItemKey={(_, row) => row.id}
           // @ts-ignore
@@ -138,7 +149,7 @@ export function ViewFilters(): ReactNode {
     }
     return (
       <TableVirtuoso
-        data={filters}
+        data={data}
         context={context}
         computeItemKey={(_, row) => row.id}
         // @ts-ignore
@@ -212,10 +223,10 @@ const RowContentDesktop = memo(function RowContentDesktop(
           {
             item.tags.slice(0, maxTagDisplay).map(
               (pr) =>
-                <Chip key={pr} size="small" variant="filled"
+                <Chip key={pr.id} size="small" variant="filled"
                   label={
                     <Typography variant="caption" color="primary.contrastText">
-                      {pr}
+                      {pr.name}
                     </Typography>
                   }
                   sx={{
@@ -328,10 +339,10 @@ const RowContentMobile = memo(function RowContentMobile(
           {
             item.tags.slice(0, maxTagDisplay).map(
               (pr) =>
-                <Chip key={pr} size="small" variant="filled"
+                <Chip key={pr.id} size="small" variant="filled"
                   label={
                     <Typography variant="caption" color="primary.contrastText">
-                      {pr}
+                      {pr.name}
                     </Typography>
                   }
                   sx={{

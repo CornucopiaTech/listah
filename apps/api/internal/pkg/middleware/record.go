@@ -1,10 +1,11 @@
 package middleware
 
 import (
-	"connectrpc.com/connect"
 	"context"
-	"go.opentelemetry.io/otel/trace"
 	"time"
+
+	"connectrpc.com/connect"
+	"go.opentelemetry.io/otel/trace"
 
 	"cornucopia/listah/internal/app/bootstrap"
 	model "cornucopia/listah/internal/pkg/model/v1"

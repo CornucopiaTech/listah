@@ -312,7 +312,7 @@ type Item struct {
 	UserId        string                 `protobuf:"bytes,2,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
 	Name          string                 `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
 	Note          string                 `protobuf:"bytes,4,opt,name=note,proto3" json:"note,omitempty"`
-	Tags          []string               `protobuf:"bytes,5,rep,name=tags,proto3" json:"tags,omitempty"`
+	Tags          []*Tag                 `protobuf:"bytes,5,rep,name=tags,proto3" json:"tags,omitempty"`
 	Props         map[string]string      `protobuf:"bytes,6,rep,name=props,proto3" json:"props,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
 	SoftDelete    bool                   `protobuf:"varint,7,opt,name=soft_delete,json=softDelete,proto3" json:"soft_delete,omitempty"`
 	TagObjs       []*Tag                 `protobuf:"bytes,8,rep,name=tag_objs,json=tagObjs,proto3" json:"tag_objs,omitempty"`
@@ -382,7 +382,7 @@ func (x *Item) GetNote() string {
 	return ""
 }
 
-func (x *Item) GetTags() []string {
+func (x *Item) GetTags() []*Tag {
 	if x != nil {
 		return x.Tags
 	}
@@ -439,12 +439,13 @@ func (x *Item) GetUpdatedAt() *timestamppb.Timestamp {
 }
 
 type Filter struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	UserId        string                 `protobuf:"bytes,2,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
-	Name          string                 `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
-	Tags          []string               `protobuf:"bytes,4,rep,name=tags,proto3" json:"tags,omitempty"`
-	TagObjs       []*Tag                 `protobuf:"bytes,8,rep,name=tag_objs,json=tagObjs,proto3" json:"tag_objs,omitempty"`
+	state  protoimpl.MessageState `protogen:"open.v1"`
+	Id     string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	UserId string                 `protobuf:"bytes,2,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	Name   string                 `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
+	Tags   []*Tag                 `protobuf:"bytes,4,rep,name=tags,proto3" json:"tags,omitempty"`
+	// repeated string tags = 4;
+	// repeated Tag tag_objs = 8;
 	Count         int32                  `protobuf:"varint,5,opt,name=count,proto3" json:"count,omitempty"`
 	SoftDelete    bool                   `protobuf:"varint,7,opt,name=soft_delete,json=softDelete,proto3" json:"soft_delete,omitempty"`
 	UpdatedBy     string                 `protobuf:"bytes,500,opt,name=updated_by,json=updatedBy,proto3" json:"updated_by,omitempty"`
@@ -504,16 +505,9 @@ func (x *Filter) GetName() string {
 	return ""
 }
 
-func (x *Filter) GetTags() []string {
+func (x *Filter) GetTags() []*Tag {
 	if x != nil {
 		return x.Tags
-	}
-	return nil
-}
-
-func (x *Filter) GetTagObjs() []*Tag {
-	if x != nil {
-		return x.TagObjs
 	}
 	return nil
 }
@@ -768,13 +762,13 @@ const file_v1_commons_proto_rawDesc = "" +
 	"\n" +
 	"ValueEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12+\n" +
-	"\x05value\x18\x02 \x01(\v2\x15.listah.v1.StringListR\x05value:\x028\x01\"\xcf\x03\n" +
+	"\x05value\x18\x02 \x01(\v2\x15.listah.v1.StringListR\x05value:\x028\x01\"\xdf\x03\n" +
 	"\x04Item\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x17\n" +
 	"\auser_id\x18\x02 \x01(\tR\x06userId\x12\x12\n" +
 	"\x04name\x18\x03 \x01(\tR\x04name\x12\x12\n" +
-	"\x04note\x18\x04 \x01(\tR\x04note\x12\x12\n" +
-	"\x04tags\x18\x05 \x03(\tR\x04tags\x120\n" +
+	"\x04note\x18\x04 \x01(\tR\x04note\x12\"\n" +
+	"\x04tags\x18\x05 \x03(\v2\x0e.listah.v1.TagR\x04tags\x120\n" +
 	"\x05props\x18\x06 \x03(\v2\x1a.listah.v1.Item.PropsEntryR\x05props\x12\x1f\n" +
 	"\vsoft_delete\x18\a \x01(\bR\n" +
 	"softDelete\x12)\n" +
@@ -791,13 +785,12 @@ const file_v1_commons_proto_rawDesc = "" +
 	"\n" +
 	"PropsEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\x97\x02\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xfc\x01\n" +
 	"\x06Filter\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x17\n" +
 	"\auser_id\x18\x02 \x01(\tR\x06userId\x12\x12\n" +
-	"\x04name\x18\x03 \x01(\tR\x04name\x12\x12\n" +
-	"\x04tags\x18\x04 \x03(\tR\x04tags\x12)\n" +
-	"\btag_objs\x18\b \x03(\v2\x0e.listah.v1.TagR\atagObjs\x12\x14\n" +
+	"\x04name\x18\x03 \x01(\tR\x04name\x12\"\n" +
+	"\x04tags\x18\x04 \x03(\v2\x0e.listah.v1.TagR\x04tags\x12\x14\n" +
 	"\x05count\x18\x05 \x01(\x05R\x05count\x12\x1f\n" +
 	"\vsoft_delete\x18\a \x01(\bR\n" +
 	"softDelete\x12\x1e\n" +
@@ -855,21 +848,22 @@ var file_v1_commons_proto_depIdxs = []int32{
 	13, // 0: listah.v1.Tag.updated_at:type_name -> google.protobuf.Timestamp
 	10, // 1: listah.v1.InnerPropTagMap.value:type_name -> listah.v1.InnerPropTagMap.ValueEntry
 	11, // 2: listah.v1.TagPropertyMap.value:type_name -> listah.v1.TagPropertyMap.ValueEntry
-	12, // 3: listah.v1.Item.props:type_name -> listah.v1.Item.PropsEntry
-	0,  // 4: listah.v1.Item.tag_objs:type_name -> listah.v1.Tag
-	2,  // 5: listah.v1.Item.prop_objs:type_name -> listah.v1.MapObj
-	13, // 6: listah.v1.Item.updated_at:type_name -> google.protobuf.Timestamp
-	0,  // 7: listah.v1.Filter.tag_objs:type_name -> listah.v1.Tag
-	13, // 8: listah.v1.Filter.updated_at:type_name -> google.protobuf.Timestamp
-	8,  // 9: listah.v1.ReadRequest.query:type_name -> listah.v1.ReadQuery
-	7,  // 10: listah.v1.ReadRequest.pagination:type_name -> listah.v1.Pagination
-	0,  // 11: listah.v1.InnerPropTagMap.ValueEntry.value:type_name -> listah.v1.Tag
-	3,  // 12: listah.v1.TagPropertyMap.ValueEntry.value:type_name -> listah.v1.StringList
-	13, // [13:13] is the sub-list for method output_type
-	13, // [13:13] is the sub-list for method input_type
-	13, // [13:13] is the sub-list for extension type_name
-	13, // [13:13] is the sub-list for extension extendee
-	0,  // [0:13] is the sub-list for field type_name
+	0,  // 3: listah.v1.Item.tags:type_name -> listah.v1.Tag
+	12, // 4: listah.v1.Item.props:type_name -> listah.v1.Item.PropsEntry
+	0,  // 5: listah.v1.Item.tag_objs:type_name -> listah.v1.Tag
+	2,  // 6: listah.v1.Item.prop_objs:type_name -> listah.v1.MapObj
+	13, // 7: listah.v1.Item.updated_at:type_name -> google.protobuf.Timestamp
+	0,  // 8: listah.v1.Filter.tags:type_name -> listah.v1.Tag
+	13, // 9: listah.v1.Filter.updated_at:type_name -> google.protobuf.Timestamp
+	8,  // 10: listah.v1.ReadRequest.query:type_name -> listah.v1.ReadQuery
+	7,  // 11: listah.v1.ReadRequest.pagination:type_name -> listah.v1.Pagination
+	0,  // 12: listah.v1.InnerPropTagMap.ValueEntry.value:type_name -> listah.v1.Tag
+	3,  // 13: listah.v1.TagPropertyMap.ValueEntry.value:type_name -> listah.v1.StringList
+	14, // [14:14] is the sub-list for method output_type
+	14, // [14:14] is the sub-list for method input_type
+	14, // [14:14] is the sub-list for extension type_name
+	14, // [14:14] is the sub-list for extension extendee
+	0,  // [0:14] is the sub-list for field type_name
 }
 
 func init() { file_v1_commons_proto_init() }

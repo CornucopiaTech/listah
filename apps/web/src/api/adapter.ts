@@ -9,6 +9,7 @@ import type {
   IFilter,
 } from "@/features"
 
+
 type DbTag = {
   id?: string,
   user_id?: string,
@@ -53,6 +54,31 @@ type DbReadQuery = {
 type DbReadRequest = {
   query: DbReadQuery,
   pagination: IPagination,
+}
+
+
+export const QueryStaleTime = process.env.NODE_ENV === "production" ? 24 * 60 * 60 * 1000 : 60 * 1000;
+
+export interface IApiEndpointConfig {
+  readTag: string;
+  readTagProperty: string;
+  readItem: string;
+  readFilter: string;
+  readFilterSummary: string;
+  updateTag: string;
+  updateItem: string;
+  updateFilter: string;
+}
+
+export const ApiEndpoints: IApiEndpointConfig = {
+  readItem: "listah.v1.ItemService/ReadItem",
+  readTag: "listah.v1.ItemService/ReadTag",
+  readTagProperty: "listah.v1.ItemService/ReadTagProperty",
+  readFilter: "listah.v1.ItemService/ReadFilter",
+  readFilterSummary: "listah.v1.ItemService/ReadFilterSummary",
+  updateTag: "listah.v1.ItemService/UpsertTag",
+  updateItem: "listah.v1.ItemService/UpsertItem",
+  updateFilter: "listah.v1.ItemService/UpsertFilter",
 }
 
 

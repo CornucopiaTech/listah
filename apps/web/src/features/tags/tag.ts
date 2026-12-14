@@ -20,6 +20,14 @@ export const ZTag = z.object({
 export type ITag = z.infer<typeof ZTag>;
 
 
+export const ZSlimTag = z.object({
+  id: z.string().catch(''),
+  userId: z.string().catch(''),
+  name: z.string().catch(''),
+});
+export type ISlimTag = z.infer<typeof ZSlimTag>;
+
+
 export const ZTags = z.array(ZTag);
 export type ITags = z.infer<typeof ZTags>;
 

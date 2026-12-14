@@ -13,7 +13,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file v1/item.proto.
  */
 export const file_v1_item: GenFile = /*@__PURE__*/
-  fileDesc("Cg12MS9pdGVtLnByb3RvEglsaXN0YWgudjEibgoaSXRlbVNlcnZpY2VSZWFkSXRlbVJlcXVlc3QSJAoFcXVlcnkY9AMgASgLMhQubGlzdGFoLnYxLlJlYWRRdWVyeRIqCgpwYWdpbmF0aW9uGPUDIAEoCzIVLmxpc3RhaC52MS5QYWdpbmF0aW9uIo8BChtJdGVtU2VydmljZVJlYWRJdGVtUmVzcG9uc2USHgoFaXRlbXMYASADKAsyDy5saXN0YWgudjEuSXRlbRIkCgVxdWVyeRj0AyABKAsyFC5saXN0YWgudjEuUmVhZFF1ZXJ5EioKCnBhZ2luYXRpb24Y9QMgASgLMhUubGlzdGFoLnYxLlBhZ2luYXRpb24iPgocSXRlbVNlcnZpY2VVcHNlcnRJdGVtUmVxdWVzdBIeCgVpdGVtcxgBIAMoCzIPLmxpc3RhaC52MS5JdGVtIjEKHUl0ZW1TZXJ2aWNlVXBzZXJ0SXRlbVJlc3BvbnNlEhAKCGl0ZW1faWRzGAEgAygJIm0KGUl0ZW1TZXJ2aWNlUmVhZFRhZ1JlcXVlc3QSJAoFcXVlcnkY9AMgASgLMhQubGlzdGFoLnYxLlJlYWRRdWVyeRIqCgpwYWdpbmF0aW9uGPUDIAEoCzIVLmxpc3RhaC52MS5QYWdpbmF0aW9uIqkCChpJdGVtU2VydmljZVJlYWRUYWdSZXNwb25zZRIcCgR0YWdzGAEgAygLMg4ubGlzdGFoLnYxLlRhZxJPCg50YWdpZF9wcm9wX21hcBgCIAMoCzI3Lmxpc3RhaC52MS5JdGVtU2VydmljZVJlYWRUYWdSZXNwb25zZS5UYWdpZFByb3BNYXBFbnRyeRIkCgVxdWVyeRj0AyABKAsyFC5saXN0YWgudjEuUmVhZFF1ZXJ5EioKCnBhZ2luYXRpb24Y9QMgASgLMhUubGlzdGFoLnYxLlBhZ2luYXRpb24aSgoRVGFnaWRQcm9wTWFwRW50cnkSCwoDa2V5GAEgASgJEiQKBXZhbHVlGAIgASgLMhUubGlzdGFoLnYxLlN0cmluZ0xpc3Q6AjgBIjsKG0l0ZW1TZXJ2aWNlVXBzZXJ0VGFnUmVxdWVzdBIcCgR0YWdzGAEgAygLMg4ubGlzdGFoLnYxLlRhZyIvChxJdGVtU2VydmljZVVwc2VydFRhZ1Jlc3BvbnNlEg8KB3RhZ19pZHMYASADKAkidQohSXRlbVNlcnZpY2VSZWFkVGFnUHJvcGVydHlSZXF1ZXN0EiQKBXF1ZXJ5GPQDIAEoCzIULmxpc3RhaC52MS5SZWFkUXVlcnkSKgoKcGFnaW5hdGlvbhj1AyABKAsyFS5saXN0YWgudjEuUGFnaW5hdGlvbiKEAgoiSXRlbVNlcnZpY2VSZWFkVGFnUHJvcGVydHlSZXNwb25zZRJHCgVwcm9wcxgBIAMoCzI4Lmxpc3RhaC52MS5JdGVtU2VydmljZVJlYWRUYWdQcm9wZXJ0eVJlc3BvbnNlLlByb3BzRW50cnkSJAoFcXVlcnkY9AMgASgLMhQubGlzdGFoLnYxLlJlYWRRdWVyeRIqCgpwYWdpbmF0aW9uGPUDIAEoCzIVLmxpc3RhaC52MS5QYWdpbmF0aW9uGkMKClByb3BzRW50cnkSCwoDa2V5GAEgASgJEiQKBXZhbHVlGAIgASgLMhUubGlzdGFoLnYxLlN0cmluZ0xpc3Q6AjgBInAKHEl0ZW1TZXJ2aWNlUmVhZEZpbHRlclJlcXVlc3QSJAoFcXVlcnkY9AMgASgLMhQubGlzdGFoLnYxLlJlYWRRdWVyeRIqCgpwYWdpbmF0aW9uGPUDIAEoCzIVLmxpc3RhaC52MS5QYWdpbmF0aW9uIpUBCh1JdGVtU2VydmljZVJlYWRGaWx0ZXJSZXNwb25zZRIiCgdmaWx0ZXJzGAEgAygLMhEubGlzdGFoLnYxLkZpbHRlchIkCgVxdWVyeRj0AyABKAsyFC5saXN0YWgudjEuUmVhZFF1ZXJ5EioKCnBhZ2luYXRpb24Y9QMgASgLMhUubGlzdGFoLnYxLlBhZ2luYXRpb24iRAoeSXRlbVNlcnZpY2VVcHNlcnRGaWx0ZXJSZXF1ZXN0EiIKB2ZpbHRlcnMYASADKAsyES5saXN0YWgudjEuRmlsdGVyIjUKH0l0ZW1TZXJ2aWNlVXBzZXJ0RmlsdGVyUmVzcG9uc2USEgoKZmlsdGVyX2lkcxgBIAMoCTLEBgoLSXRlbVNlcnZpY2USbAoIUmVhZEl0ZW0SJS5saXN0YWgudjEuSXRlbVNlcnZpY2VSZWFkSXRlbVJlcXVlc3QaJi5saXN0YWgudjEuSXRlbVNlcnZpY2VSZWFkSXRlbVJlc3BvbnNlIhGQAgG6RwsaCVJlYWQgSXRlbRJxCgpVcHNlcnRJdGVtEicubGlzdGFoLnYxLkl0ZW1TZXJ2aWNlVXBzZXJ0SXRlbVJlcXVlc3QaKC5saXN0YWgudjEuSXRlbVNlcnZpY2VVcHNlcnRJdGVtUmVzcG9uc2UiELpHDRoLVXBzZXJ0IEl0ZW0SiQEKD1JlYWRUYWdQcm9wZXJ0eRIsLmxpc3RhaC52MS5JdGVtU2VydmljZVJlYWRUYWdQcm9wZXJ0eVJlcXVlc3QaLS5saXN0YWgudjEuSXRlbVNlcnZpY2VSZWFkVGFnUHJvcGVydHlSZXNwb25zZSIZkAIBukcTGhFSZWFkIFRhZyBQcm9wZXJ0eRJoCgdSZWFkVGFnEiQubGlzdGFoLnYxLkl0ZW1TZXJ2aWNlUmVhZFRhZ1JlcXVlc3QaJS5saXN0YWgudjEuSXRlbVNlcnZpY2VSZWFkVGFnUmVzcG9uc2UiEJACAbpHChoIUmVhZCBUYWcSbQoJVXBzZXJ0VGFnEiYubGlzdGFoLnYxLkl0ZW1TZXJ2aWNlVXBzZXJ0VGFnUmVxdWVzdBonLmxpc3RhaC52MS5JdGVtU2VydmljZVVwc2VydFRhZ1Jlc3BvbnNlIg+6RwwaClVwc2VydCBUYWcSdAoKUmVhZEZpbHRlchInLmxpc3RhaC52MS5JdGVtU2VydmljZVJlYWRGaWx0ZXJSZXF1ZXN0GigubGlzdGFoLnYxLkl0ZW1TZXJ2aWNlUmVhZEZpbHRlclJlc3BvbnNlIhOQAgG6Rw0aC1JlYWQgRmlsdGVyEnkKDFVwc2VydEZpbHRlchIpLmxpc3RhaC52MS5JdGVtU2VydmljZVVwc2VydEZpbHRlclJlcXVlc3QaKi5saXN0YWgudjEuSXRlbVNlcnZpY2VVcHNlcnRGaWx0ZXJSZXNwb25zZSISukcPGg1VcHNlcnQgRmlsdGVyQilaJ2Nvcm51Y29waWEvbGlzdGFoL2ludGVybmFsL3BrZy9wcm90by92MWIGcHJvdG8z", [file_v1_commons, file_gnostic_openapi_v3_annotations]);
+  fileDesc("Cg12MS9pdGVtLnByb3RvEglsaXN0YWgudjEibgoaSXRlbVNlcnZpY2VSZWFkSXRlbVJlcXVlc3QSJAoFcXVlcnkY9AMgASgLMhQubGlzdGFoLnYxLlJlYWRRdWVyeRIqCgpwYWdpbmF0aW9uGPUDIAEoCzIVLmxpc3RhaC52MS5QYWdpbmF0aW9uIo8BChtJdGVtU2VydmljZVJlYWRJdGVtUmVzcG9uc2USHgoFaXRlbXMYASADKAsyDy5saXN0YWgudjEuSXRlbRIkCgVxdWVyeRj0AyABKAsyFC5saXN0YWgudjEuUmVhZFF1ZXJ5EioKCnBhZ2luYXRpb24Y9QMgASgLMhUubGlzdGFoLnYxLlBhZ2luYXRpb24iPgocSXRlbVNlcnZpY2VVcHNlcnRJdGVtUmVxdWVzdBIeCgVpdGVtcxgBIAMoCzIPLmxpc3RhaC52MS5JdGVtIjEKHUl0ZW1TZXJ2aWNlVXBzZXJ0SXRlbVJlc3BvbnNlEhAKCGl0ZW1faWRzGAEgAygJIm0KGUl0ZW1TZXJ2aWNlUmVhZFRhZ1JlcXVlc3QSJAoFcXVlcnkY9AMgASgLMhQubGlzdGFoLnYxLlJlYWRRdWVyeRIqCgpwYWdpbmF0aW9uGPUDIAEoCzIVLmxpc3RhaC52MS5QYWdpbmF0aW9uIqkCChpJdGVtU2VydmljZVJlYWRUYWdSZXNwb25zZRIcCgR0YWdzGAEgAygLMg4ubGlzdGFoLnYxLlRhZxJPCg50YWdpZF9wcm9wX21hcBgCIAMoCzI3Lmxpc3RhaC52MS5JdGVtU2VydmljZVJlYWRUYWdSZXNwb25zZS5UYWdpZFByb3BNYXBFbnRyeRIkCgVxdWVyeRj0AyABKAsyFC5saXN0YWgudjEuUmVhZFF1ZXJ5EioKCnBhZ2luYXRpb24Y9QMgASgLMhUubGlzdGFoLnYxLlBhZ2luYXRpb24aSgoRVGFnaWRQcm9wTWFwRW50cnkSCwoDa2V5GAEgASgJEiQKBXZhbHVlGAIgASgLMhUubGlzdGFoLnYxLlN0cmluZ0xpc3Q6AjgBInQKIEl0ZW1TZXJ2aWNlUmVhZFRhZ1N1bW1hcnlSZXF1ZXN0EiQKBXF1ZXJ5GPQDIAEoCzIULmxpc3RhaC52MS5SZWFkUXVlcnkSKgoKcGFnaW5hdGlvbhj1AyABKAsyFS5saXN0YWgudjEuUGFnaW5hdGlvbiK3AgohSXRlbVNlcnZpY2VSZWFkVGFnU3VtbWFyeVJlc3BvbnNlEhwKBHRhZ3MYASADKAsyDi5saXN0YWgudjEuVGFnElYKDnRhZ2lkX3Byb3BfbWFwGAIgAygLMj4ubGlzdGFoLnYxLkl0ZW1TZXJ2aWNlUmVhZFRhZ1N1bW1hcnlSZXNwb25zZS5UYWdpZFByb3BNYXBFbnRyeRIkCgVxdWVyeRj0AyABKAsyFC5saXN0YWgudjEuUmVhZFF1ZXJ5EioKCnBhZ2luYXRpb24Y9QMgASgLMhUubGlzdGFoLnYxLlBhZ2luYXRpb24aSgoRVGFnaWRQcm9wTWFwRW50cnkSCwoDa2V5GAEgASgJEiQKBXZhbHVlGAIgASgLMhUubGlzdGFoLnYxLlN0cmluZ0xpc3Q6AjgBIjsKG0l0ZW1TZXJ2aWNlVXBzZXJ0VGFnUmVxdWVzdBIcCgR0YWdzGAEgAygLMg4ubGlzdGFoLnYxLlRhZyIvChxJdGVtU2VydmljZVVwc2VydFRhZ1Jlc3BvbnNlEg8KB3RhZ19pZHMYASADKAkidQohSXRlbVNlcnZpY2VSZWFkVGFnUHJvcGVydHlSZXF1ZXN0EiQKBXF1ZXJ5GPQDIAEoCzIULmxpc3RhaC52MS5SZWFkUXVlcnkSKgoKcGFnaW5hdGlvbhj1AyABKAsyFS5saXN0YWgudjEuUGFnaW5hdGlvbiKEAgoiSXRlbVNlcnZpY2VSZWFkVGFnUHJvcGVydHlSZXNwb25zZRJHCgVwcm9wcxgBIAMoCzI4Lmxpc3RhaC52MS5JdGVtU2VydmljZVJlYWRUYWdQcm9wZXJ0eVJlc3BvbnNlLlByb3BzRW50cnkSJAoFcXVlcnkY9AMgASgLMhQubGlzdGFoLnYxLlJlYWRRdWVyeRIqCgpwYWdpbmF0aW9uGPUDIAEoCzIVLmxpc3RhaC52MS5QYWdpbmF0aW9uGkMKClByb3BzRW50cnkSCwoDa2V5GAEgASgJEiQKBXZhbHVlGAIgASgLMhUubGlzdGFoLnYxLlN0cmluZ0xpc3Q6AjgBInAKHEl0ZW1TZXJ2aWNlUmVhZEZpbHRlclJlcXVlc3QSJAoFcXVlcnkY9AMgASgLMhQubGlzdGFoLnYxLlJlYWRRdWVyeRIqCgpwYWdpbmF0aW9uGPUDIAEoCzIVLmxpc3RhaC52MS5QYWdpbmF0aW9uIpUBCh1JdGVtU2VydmljZVJlYWRGaWx0ZXJSZXNwb25zZRIiCgdmaWx0ZXJzGAEgAygLMhEubGlzdGFoLnYxLkZpbHRlchIkCgVxdWVyeRj0AyABKAsyFC5saXN0YWgudjEuUmVhZFF1ZXJ5EioKCnBhZ2luYXRpb24Y9QMgASgLMhUubGlzdGFoLnYxLlBhZ2luYXRpb24idwojSXRlbVNlcnZpY2VSZWFkRmlsdGVyU3VtbWFyeVJlcXVlc3QSJAoFcXVlcnkY9AMgASgLMhQubGlzdGFoLnYxLlJlYWRRdWVyeRIqCgpwYWdpbmF0aW9uGPUDIAEoCzIVLmxpc3RhaC52MS5QYWdpbmF0aW9uIpwBCiRJdGVtU2VydmljZVJlYWRGaWx0ZXJTdW1tYXJ5UmVzcG9uc2USIgoHZmlsdGVycxgBIAMoCzIRLmxpc3RhaC52MS5GaWx0ZXISJAoFcXVlcnkY9AMgASgLMhQubGlzdGFoLnYxLlJlYWRRdWVyeRIqCgpwYWdpbmF0aW9uGPUDIAEoCzIVLmxpc3RhaC52MS5QYWdpbmF0aW9uIkQKHkl0ZW1TZXJ2aWNlVXBzZXJ0RmlsdGVyUmVxdWVzdBIiCgdmaWx0ZXJzGAEgAygLMhEubGlzdGFoLnYxLkZpbHRlciI1Ch9JdGVtU2VydmljZVVwc2VydEZpbHRlclJlc3BvbnNlEhIKCmZpbHRlcl9pZHMYASADKAky4AgKC0l0ZW1TZXJ2aWNlEmwKCFJlYWRJdGVtEiUubGlzdGFoLnYxLkl0ZW1TZXJ2aWNlUmVhZEl0ZW1SZXF1ZXN0GiYubGlzdGFoLnYxLkl0ZW1TZXJ2aWNlUmVhZEl0ZW1SZXNwb25zZSIRkAIBukcLGglSZWFkIEl0ZW0ScQoKVXBzZXJ0SXRlbRInLmxpc3RhaC52MS5JdGVtU2VydmljZVVwc2VydEl0ZW1SZXF1ZXN0GigubGlzdGFoLnYxLkl0ZW1TZXJ2aWNlVXBzZXJ0SXRlbVJlc3BvbnNlIhC6Rw0aC1Vwc2VydCBJdGVtEokBCg9SZWFkVGFnUHJvcGVydHkSLC5saXN0YWgudjEuSXRlbVNlcnZpY2VSZWFkVGFnUHJvcGVydHlSZXF1ZXN0Gi0ubGlzdGFoLnYxLkl0ZW1TZXJ2aWNlUmVhZFRhZ1Byb3BlcnR5UmVzcG9uc2UiGZACAbpHExoRUmVhZCBUYWcgUHJvcGVydHkSaAoHUmVhZFRhZxIkLmxpc3RhaC52MS5JdGVtU2VydmljZVJlYWRUYWdSZXF1ZXN0GiUubGlzdGFoLnYxLkl0ZW1TZXJ2aWNlUmVhZFRhZ1Jlc3BvbnNlIhCQAgG6RwoaCFJlYWQgVGFnEoUBCg5SZWFkVGFnU3VtbWFyeRIrLmxpc3RhaC52MS5JdGVtU2VydmljZVJlYWRUYWdTdW1tYXJ5UmVxdWVzdBosLmxpc3RhaC52MS5JdGVtU2VydmljZVJlYWRUYWdTdW1tYXJ5UmVzcG9uc2UiGJACAbpHEhoQUmVhZCBUYWcgU3VtbWFyeRJtCglVcHNlcnRUYWcSJi5saXN0YWgudjEuSXRlbVNlcnZpY2VVcHNlcnRUYWdSZXF1ZXN0GicubGlzdGFoLnYxLkl0ZW1TZXJ2aWNlVXBzZXJ0VGFnUmVzcG9uc2UiD7pHDBoKVXBzZXJ0IFRhZxJ0CgpSZWFkRmlsdGVyEicubGlzdGFoLnYxLkl0ZW1TZXJ2aWNlUmVhZEZpbHRlclJlcXVlc3QaKC5saXN0YWgudjEuSXRlbVNlcnZpY2VSZWFkRmlsdGVyUmVzcG9uc2UiE5ACAbpHDRoLUmVhZCBGaWx0ZXISkQEKEVJlYWRGaWx0ZXJTdW1tYXJ5Ei4ubGlzdGFoLnYxLkl0ZW1TZXJ2aWNlUmVhZEZpbHRlclN1bW1hcnlSZXF1ZXN0Gi8ubGlzdGFoLnYxLkl0ZW1TZXJ2aWNlUmVhZEZpbHRlclN1bW1hcnlSZXNwb25zZSIbkAIBukcVGhNSZWFkIEZpbHRlciBTdW1tYXJ5EnkKDFVwc2VydEZpbHRlchIpLmxpc3RhaC52MS5JdGVtU2VydmljZVVwc2VydEZpbHRlclJlcXVlc3QaKi5saXN0YWgudjEuSXRlbVNlcnZpY2VVcHNlcnRGaWx0ZXJSZXNwb25zZSISukcPGg1VcHNlcnQgRmlsdGVyQilaJ2Nvcm51Y29waWEvbGlzdGFoL2ludGVybmFsL3BrZy9wcm90by92MWIGcHJvdG8z", [file_v1_commons, file_gnostic_openapi_v3_annotations]);
 
 /**
  * Item Messages
@@ -157,6 +157,60 @@ export const ItemServiceReadTagResponseSchema: GenMessage<ItemServiceReadTagResp
   messageDesc(file_v1_item, 5);
 
 /**
+ * @generated from message listah.v1.ItemServiceReadTagSummaryRequest
+ */
+export type ItemServiceReadTagSummaryRequest = Message<"listah.v1.ItemServiceReadTagSummaryRequest"> & {
+  /**
+   * @generated from field: listah.v1.ReadQuery query = 500;
+   */
+  query?: ReadQuery | undefined;
+
+  /**
+   * @generated from field: listah.v1.Pagination pagination = 501;
+   */
+  pagination?: Pagination | undefined;
+};
+
+/**
+ * Describes the message listah.v1.ItemServiceReadTagSummaryRequest.
+ * Use `create(ItemServiceReadTagSummaryRequestSchema)` to create a new message.
+ */
+export const ItemServiceReadTagSummaryRequestSchema: GenMessage<ItemServiceReadTagSummaryRequest> = /*@__PURE__*/
+  messageDesc(file_v1_item, 6);
+
+/**
+ * @generated from message listah.v1.ItemServiceReadTagSummaryResponse
+ */
+export type ItemServiceReadTagSummaryResponse = Message<"listah.v1.ItemServiceReadTagSummaryResponse"> & {
+  /**
+   * @generated from field: repeated listah.v1.Tag tags = 1;
+   */
+  tags: Tag[];
+
+  /**
+   * @generated from field: map<string, listah.v1.StringList> tagid_prop_map = 2;
+   */
+  tagidPropMap: { [key: string]: StringList };
+
+  /**
+   * @generated from field: listah.v1.ReadQuery query = 500;
+   */
+  query?: ReadQuery | undefined;
+
+  /**
+   * @generated from field: listah.v1.Pagination pagination = 501;
+   */
+  pagination?: Pagination | undefined;
+};
+
+/**
+ * Describes the message listah.v1.ItemServiceReadTagSummaryResponse.
+ * Use `create(ItemServiceReadTagSummaryResponseSchema)` to create a new message.
+ */
+export const ItemServiceReadTagSummaryResponseSchema: GenMessage<ItemServiceReadTagSummaryResponse> = /*@__PURE__*/
+  messageDesc(file_v1_item, 7);
+
+/**
  * @generated from message listah.v1.ItemServiceUpsertTagRequest
  */
 export type ItemServiceUpsertTagRequest = Message<"listah.v1.ItemServiceUpsertTagRequest"> & {
@@ -171,7 +225,7 @@ export type ItemServiceUpsertTagRequest = Message<"listah.v1.ItemServiceUpsertTa
  * Use `create(ItemServiceUpsertTagRequestSchema)` to create a new message.
  */
 export const ItemServiceUpsertTagRequestSchema: GenMessage<ItemServiceUpsertTagRequest> = /*@__PURE__*/
-  messageDesc(file_v1_item, 6);
+  messageDesc(file_v1_item, 8);
 
 /**
  * @generated from message listah.v1.ItemServiceUpsertTagResponse
@@ -188,7 +242,7 @@ export type ItemServiceUpsertTagResponse = Message<"listah.v1.ItemServiceUpsertT
  * Use `create(ItemServiceUpsertTagResponseSchema)` to create a new message.
  */
 export const ItemServiceUpsertTagResponseSchema: GenMessage<ItemServiceUpsertTagResponse> = /*@__PURE__*/
-  messageDesc(file_v1_item, 7);
+  messageDesc(file_v1_item, 9);
 
 /**
  * Tag Property Messages
@@ -212,7 +266,7 @@ export type ItemServiceReadTagPropertyRequest = Message<"listah.v1.ItemServiceRe
  * Use `create(ItemServiceReadTagPropertyRequestSchema)` to create a new message.
  */
 export const ItemServiceReadTagPropertyRequestSchema: GenMessage<ItemServiceReadTagPropertyRequest> = /*@__PURE__*/
-  messageDesc(file_v1_item, 8);
+  messageDesc(file_v1_item, 10);
 
 /**
  * @generated from message listah.v1.ItemServiceReadTagPropertyResponse
@@ -239,7 +293,7 @@ export type ItemServiceReadTagPropertyResponse = Message<"listah.v1.ItemServiceR
  * Use `create(ItemServiceReadTagPropertyResponseSchema)` to create a new message.
  */
 export const ItemServiceReadTagPropertyResponseSchema: GenMessage<ItemServiceReadTagPropertyResponse> = /*@__PURE__*/
-  messageDesc(file_v1_item, 9);
+  messageDesc(file_v1_item, 11);
 
 /**
  * Filter Messages
@@ -263,7 +317,7 @@ export type ItemServiceReadFilterRequest = Message<"listah.v1.ItemServiceReadFil
  * Use `create(ItemServiceReadFilterRequestSchema)` to create a new message.
  */
 export const ItemServiceReadFilterRequestSchema: GenMessage<ItemServiceReadFilterRequest> = /*@__PURE__*/
-  messageDesc(file_v1_item, 10);
+  messageDesc(file_v1_item, 12);
 
 /**
  * @generated from message listah.v1.ItemServiceReadFilterResponse
@@ -290,7 +344,56 @@ export type ItemServiceReadFilterResponse = Message<"listah.v1.ItemServiceReadFi
  * Use `create(ItemServiceReadFilterResponseSchema)` to create a new message.
  */
 export const ItemServiceReadFilterResponseSchema: GenMessage<ItemServiceReadFilterResponse> = /*@__PURE__*/
-  messageDesc(file_v1_item, 11);
+  messageDesc(file_v1_item, 13);
+
+/**
+ * @generated from message listah.v1.ItemServiceReadFilterSummaryRequest
+ */
+export type ItemServiceReadFilterSummaryRequest = Message<"listah.v1.ItemServiceReadFilterSummaryRequest"> & {
+  /**
+   * @generated from field: listah.v1.ReadQuery query = 500;
+   */
+  query?: ReadQuery | undefined;
+
+  /**
+   * @generated from field: listah.v1.Pagination pagination = 501;
+   */
+  pagination?: Pagination | undefined;
+};
+
+/**
+ * Describes the message listah.v1.ItemServiceReadFilterSummaryRequest.
+ * Use `create(ItemServiceReadFilterSummaryRequestSchema)` to create a new message.
+ */
+export const ItemServiceReadFilterSummaryRequestSchema: GenMessage<ItemServiceReadFilterSummaryRequest> = /*@__PURE__*/
+  messageDesc(file_v1_item, 14);
+
+/**
+ * @generated from message listah.v1.ItemServiceReadFilterSummaryResponse
+ */
+export type ItemServiceReadFilterSummaryResponse = Message<"listah.v1.ItemServiceReadFilterSummaryResponse"> & {
+  /**
+   * @generated from field: repeated listah.v1.Filter filters = 1;
+   */
+  filters: Filter[];
+
+  /**
+   * @generated from field: listah.v1.ReadQuery query = 500;
+   */
+  query?: ReadQuery | undefined;
+
+  /**
+   * @generated from field: listah.v1.Pagination pagination = 501;
+   */
+  pagination?: Pagination | undefined;
+};
+
+/**
+ * Describes the message listah.v1.ItemServiceReadFilterSummaryResponse.
+ * Use `create(ItemServiceReadFilterSummaryResponseSchema)` to create a new message.
+ */
+export const ItemServiceReadFilterSummaryResponseSchema: GenMessage<ItemServiceReadFilterSummaryResponse> = /*@__PURE__*/
+  messageDesc(file_v1_item, 15);
 
 /**
  * @generated from message listah.v1.ItemServiceUpsertFilterRequest
@@ -307,7 +410,7 @@ export type ItemServiceUpsertFilterRequest = Message<"listah.v1.ItemServiceUpser
  * Use `create(ItemServiceUpsertFilterRequestSchema)` to create a new message.
  */
 export const ItemServiceUpsertFilterRequestSchema: GenMessage<ItemServiceUpsertFilterRequest> = /*@__PURE__*/
-  messageDesc(file_v1_item, 12);
+  messageDesc(file_v1_item, 16);
 
 /**
  * @generated from message listah.v1.ItemServiceUpsertFilterResponse
@@ -324,7 +427,7 @@ export type ItemServiceUpsertFilterResponse = Message<"listah.v1.ItemServiceUpse
  * Use `create(ItemServiceUpsertFilterResponseSchema)` to create a new message.
  */
 export const ItemServiceUpsertFilterResponseSchema: GenMessage<ItemServiceUpsertFilterResponse> = /*@__PURE__*/
-  messageDesc(file_v1_item, 13);
+  messageDesc(file_v1_item, 17);
 
 /**
  * @generated from service listah.v1.ItemService
@@ -363,6 +466,14 @@ export const ItemService: GenService<{
     output: typeof ItemServiceReadTagResponseSchema;
   },
   /**
+   * @generated from rpc listah.v1.ItemService.ReadTagSummary
+   */
+  readTagSummary: {
+    methodKind: "unary";
+    input: typeof ItemServiceReadTagSummaryRequestSchema;
+    output: typeof ItemServiceReadTagSummaryResponseSchema;
+  },
+  /**
    * @generated from rpc listah.v1.ItemService.UpsertTag
    */
   upsertTag: {
@@ -377,6 +488,14 @@ export const ItemService: GenService<{
     methodKind: "unary";
     input: typeof ItemServiceReadFilterRequestSchema;
     output: typeof ItemServiceReadFilterResponseSchema;
+  },
+  /**
+   * @generated from rpc listah.v1.ItemService.ReadFilterSummary
+   */
+  readFilterSummary: {
+    methodKind: "unary";
+    input: typeof ItemServiceReadFilterSummaryRequestSchema;
+    output: typeof ItemServiceReadFilterSummaryResponseSchema;
   },
   /**
    * @generated from rpc listah.v1.ItemService.UpsertFilter

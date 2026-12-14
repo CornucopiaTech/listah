@@ -7,7 +7,6 @@ import type {
 } from '@/features';
 import {
   AppError,
-  ApiEndpoints,
   type BackendErrorPayload,
   type IReadRequest,
 } from "@/app-types";
@@ -19,6 +18,7 @@ import {
 import {
   adaptItems,
   adaptReadRequest,
+  ApiEndpoints,
 } from "@/api/adapter";
 
 

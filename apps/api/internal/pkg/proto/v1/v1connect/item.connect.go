@@ -42,10 +42,16 @@ const (
 	ItemServiceReadTagPropertyProcedure = "/listah.v1.ItemService/ReadTagProperty"
 	// ItemServiceReadTagProcedure is the fully-qualified name of the ItemService's ReadTag RPC.
 	ItemServiceReadTagProcedure = "/listah.v1.ItemService/ReadTag"
+	// ItemServiceReadTagSummaryProcedure is the fully-qualified name of the ItemService's
+	// ReadTagSummary RPC.
+	ItemServiceReadTagSummaryProcedure = "/listah.v1.ItemService/ReadTagSummary"
 	// ItemServiceUpsertTagProcedure is the fully-qualified name of the ItemService's UpsertTag RPC.
 	ItemServiceUpsertTagProcedure = "/listah.v1.ItemService/UpsertTag"
 	// ItemServiceReadFilterProcedure is the fully-qualified name of the ItemService's ReadFilter RPC.
 	ItemServiceReadFilterProcedure = "/listah.v1.ItemService/ReadFilter"
+	// ItemServiceReadFilterSummaryProcedure is the fully-qualified name of the ItemService's
+	// ReadFilterSummary RPC.
+	ItemServiceReadFilterSummaryProcedure = "/listah.v1.ItemService/ReadFilterSummary"
 	// ItemServiceUpsertFilterProcedure is the fully-qualified name of the ItemService's UpsertFilter
 	// RPC.
 	ItemServiceUpsertFilterProcedure = "/listah.v1.ItemService/UpsertFilter"
@@ -57,8 +63,10 @@ type ItemServiceClient interface {
 	UpsertItem(context.Context, *connect.Request[v1.ItemServiceUpsertItemRequest]) (*connect.Response[v1.ItemServiceUpsertItemResponse], error)
 	ReadTagProperty(context.Context, *connect.Request[v1.ItemServiceReadTagPropertyRequest]) (*connect.Response[v1.ItemServiceReadTagPropertyResponse], error)
 	ReadTag(context.Context, *connect.Request[v1.ItemServiceReadTagRequest]) (*connect.Response[v1.ItemServiceReadTagResponse], error)
+	ReadTagSummary(context.Context, *connect.Request[v1.ItemServiceReadTagSummaryRequest]) (*connect.Response[v1.ItemServiceReadTagSummaryResponse], error)
 	UpsertTag(context.Context, *connect.Request[v1.ItemServiceUpsertTagRequest]) (*connect.Response[v1.ItemServiceUpsertTagResponse], error)
 	ReadFilter(context.Context, *connect.Request[v1.ItemServiceReadFilterRequest]) (*connect.Response[v1.ItemServiceReadFilterResponse], error)
+	ReadFilterSummary(context.Context, *connect.Request[v1.ItemServiceReadFilterSummaryRequest]) (*connect.Response[v1.ItemServiceReadFilterSummaryResponse], error)
 	UpsertFilter(context.Context, *connect.Request[v1.ItemServiceUpsertFilterRequest]) (*connect.Response[v1.ItemServiceUpsertFilterResponse], error)
 }
 
@@ -100,6 +108,13 @@ func NewItemServiceClient(httpClient connect.HTTPClient, baseURL string, opts ..
 			connect.WithIdempotency(connect.IdempotencyNoSideEffects),
 			connect.WithClientOptions(opts...),
 		),
+		readTagSummary: connect.NewClient[v1.ItemServiceReadTagSummaryRequest, v1.ItemServiceReadTagSummaryResponse](
+			httpClient,
+			baseURL+ItemServiceReadTagSummaryProcedure,
+			connect.WithSchema(itemServiceMethods.ByName("ReadTagSummary")),
+			connect.WithIdempotency(connect.IdempotencyNoSideEffects),
+			connect.WithClientOptions(opts...),
+		),
 		upsertTag: connect.NewClient[v1.ItemServiceUpsertTagRequest, v1.ItemServiceUpsertTagResponse](
 			httpClient,
 			baseURL+ItemServiceUpsertTagProcedure,
@@ -110,6 +125,13 @@ func NewItemServiceClient(httpClient connect.HTTPClient, baseURL string, opts ..
 			httpClient,
 			baseURL+ItemServiceReadFilterProcedure,
 			connect.WithSchema(itemServiceMethods.ByName("ReadFilter")),
+			connect.WithIdempotency(connect.IdempotencyNoSideEffects),
+			connect.WithClientOptions(opts...),
+		),
+		readFilterSummary: connect.NewClient[v1.ItemServiceReadFilterSummaryRequest, v1.ItemServiceReadFilterSummaryResponse](
+			httpClient,
+			baseURL+ItemServiceReadFilterSummaryProcedure,
+			connect.WithSchema(itemServiceMethods.ByName("ReadFilterSummary")),
 			connect.WithIdempotency(connect.IdempotencyNoSideEffects),
 			connect.WithClientOptions(opts...),
 		),
@@ -124,13 +146,15 @@ func NewItemServiceClient(httpClient connect.HTTPClient, baseURL string, opts ..
 
 // itemServiceClient implements ItemServiceClient.
 type itemServiceClient struct {
-	readItem        *connect.Client[v1.ItemServiceReadItemRequest, v1.ItemServiceReadItemResponse]
-	upsertItem      *connect.Client[v1.ItemServiceUpsertItemRequest, v1.ItemServiceUpsertItemResponse]
-	readTagProperty *connect.Client[v1.ItemServiceReadTagPropertyRequest, v1.ItemServiceReadTagPropertyResponse]
-	readTag         *connect.Client[v1.ItemServiceReadTagRequest, v1.ItemServiceReadTagResponse]
-	upsertTag       *connect.Client[v1.ItemServiceUpsertTagRequest, v1.ItemServiceUpsertTagResponse]
-	readFilter      *connect.Client[v1.ItemServiceReadFilterRequest, v1.ItemServiceReadFilterResponse]
-	upsertFilter    *connect.Client[v1.ItemServiceUpsertFilterRequest, v1.ItemServiceUpsertFilterResponse]
+	readItem          *connect.Client[v1.ItemServiceReadItemRequest, v1.ItemServiceReadItemResponse]
+	upsertItem        *connect.Client[v1.ItemServiceUpsertItemRequest, v1.ItemServiceUpsertItemResponse]
+	readTagProperty   *connect.Client[v1.ItemServiceReadTagPropertyRequest, v1.ItemServiceReadTagPropertyResponse]
+	readTag           *connect.Client[v1.ItemServiceReadTagRequest, v1.ItemServiceReadTagResponse]
+	readTagSummary    *connect.Client[v1.ItemServiceReadTagSummaryRequest, v1.ItemServiceReadTagSummaryResponse]
+	upsertTag         *connect.Client[v1.ItemServiceUpsertTagRequest, v1.ItemServiceUpsertTagResponse]
+	readFilter        *connect.Client[v1.ItemServiceReadFilterRequest, v1.ItemServiceReadFilterResponse]
+	readFilterSummary *connect.Client[v1.ItemServiceReadFilterSummaryRequest, v1.ItemServiceReadFilterSummaryResponse]
+	upsertFilter      *connect.Client[v1.ItemServiceUpsertFilterRequest, v1.ItemServiceUpsertFilterResponse]
 }
 
 // ReadItem calls listah.v1.ItemService.ReadItem.
@@ -153,6 +177,11 @@ func (c *itemServiceClient) ReadTag(ctx context.Context, req *connect.Request[v1
 	return c.readTag.CallUnary(ctx, req)
 }
 
+// ReadTagSummary calls listah.v1.ItemService.ReadTagSummary.
+func (c *itemServiceClient) ReadTagSummary(ctx context.Context, req *connect.Request[v1.ItemServiceReadTagSummaryRequest]) (*connect.Response[v1.ItemServiceReadTagSummaryResponse], error) {
+	return c.readTagSummary.CallUnary(ctx, req)
+}
+
 // UpsertTag calls listah.v1.ItemService.UpsertTag.
 func (c *itemServiceClient) UpsertTag(ctx context.Context, req *connect.Request[v1.ItemServiceUpsertTagRequest]) (*connect.Response[v1.ItemServiceUpsertTagResponse], error) {
 	return c.upsertTag.CallUnary(ctx, req)
@@ -161,6 +190,11 @@ func (c *itemServiceClient) UpsertTag(ctx context.Context, req *connect.Request[
 // ReadFilter calls listah.v1.ItemService.ReadFilter.
 func (c *itemServiceClient) ReadFilter(ctx context.Context, req *connect.Request[v1.ItemServiceReadFilterRequest]) (*connect.Response[v1.ItemServiceReadFilterResponse], error) {
 	return c.readFilter.CallUnary(ctx, req)
+}
+
+// ReadFilterSummary calls listah.v1.ItemService.ReadFilterSummary.
+func (c *itemServiceClient) ReadFilterSummary(ctx context.Context, req *connect.Request[v1.ItemServiceReadFilterSummaryRequest]) (*connect.Response[v1.ItemServiceReadFilterSummaryResponse], error) {
+	return c.readFilterSummary.CallUnary(ctx, req)
 }
 
 // UpsertFilter calls listah.v1.ItemService.UpsertFilter.
@@ -174,8 +208,10 @@ type ItemServiceHandler interface {
 	UpsertItem(context.Context, *connect.Request[v1.ItemServiceUpsertItemRequest]) (*connect.Response[v1.ItemServiceUpsertItemResponse], error)
 	ReadTagProperty(context.Context, *connect.Request[v1.ItemServiceReadTagPropertyRequest]) (*connect.Response[v1.ItemServiceReadTagPropertyResponse], error)
 	ReadTag(context.Context, *connect.Request[v1.ItemServiceReadTagRequest]) (*connect.Response[v1.ItemServiceReadTagResponse], error)
+	ReadTagSummary(context.Context, *connect.Request[v1.ItemServiceReadTagSummaryRequest]) (*connect.Response[v1.ItemServiceReadTagSummaryResponse], error)
 	UpsertTag(context.Context, *connect.Request[v1.ItemServiceUpsertTagRequest]) (*connect.Response[v1.ItemServiceUpsertTagResponse], error)
 	ReadFilter(context.Context, *connect.Request[v1.ItemServiceReadFilterRequest]) (*connect.Response[v1.ItemServiceReadFilterResponse], error)
+	ReadFilterSummary(context.Context, *connect.Request[v1.ItemServiceReadFilterSummaryRequest]) (*connect.Response[v1.ItemServiceReadFilterSummaryResponse], error)
 	UpsertFilter(context.Context, *connect.Request[v1.ItemServiceUpsertFilterRequest]) (*connect.Response[v1.ItemServiceUpsertFilterResponse], error)
 }
 
@@ -213,6 +249,13 @@ func NewItemServiceHandler(svc ItemServiceHandler, opts ...connect.HandlerOption
 		connect.WithIdempotency(connect.IdempotencyNoSideEffects),
 		connect.WithHandlerOptions(opts...),
 	)
+	itemServiceReadTagSummaryHandler := connect.NewUnaryHandler(
+		ItemServiceReadTagSummaryProcedure,
+		svc.ReadTagSummary,
+		connect.WithSchema(itemServiceMethods.ByName("ReadTagSummary")),
+		connect.WithIdempotency(connect.IdempotencyNoSideEffects),
+		connect.WithHandlerOptions(opts...),
+	)
 	itemServiceUpsertTagHandler := connect.NewUnaryHandler(
 		ItemServiceUpsertTagProcedure,
 		svc.UpsertTag,
@@ -223,6 +266,13 @@ func NewItemServiceHandler(svc ItemServiceHandler, opts ...connect.HandlerOption
 		ItemServiceReadFilterProcedure,
 		svc.ReadFilter,
 		connect.WithSchema(itemServiceMethods.ByName("ReadFilter")),
+		connect.WithIdempotency(connect.IdempotencyNoSideEffects),
+		connect.WithHandlerOptions(opts...),
+	)
+	itemServiceReadFilterSummaryHandler := connect.NewUnaryHandler(
+		ItemServiceReadFilterSummaryProcedure,
+		svc.ReadFilterSummary,
+		connect.WithSchema(itemServiceMethods.ByName("ReadFilterSummary")),
 		connect.WithIdempotency(connect.IdempotencyNoSideEffects),
 		connect.WithHandlerOptions(opts...),
 	)
@@ -242,10 +292,14 @@ func NewItemServiceHandler(svc ItemServiceHandler, opts ...connect.HandlerOption
 			itemServiceReadTagPropertyHandler.ServeHTTP(w, r)
 		case ItemServiceReadTagProcedure:
 			itemServiceReadTagHandler.ServeHTTP(w, r)
+		case ItemServiceReadTagSummaryProcedure:
+			itemServiceReadTagSummaryHandler.ServeHTTP(w, r)
 		case ItemServiceUpsertTagProcedure:
 			itemServiceUpsertTagHandler.ServeHTTP(w, r)
 		case ItemServiceReadFilterProcedure:
 			itemServiceReadFilterHandler.ServeHTTP(w, r)
+		case ItemServiceReadFilterSummaryProcedure:
+			itemServiceReadFilterSummaryHandler.ServeHTTP(w, r)
 		case ItemServiceUpsertFilterProcedure:
 			itemServiceUpsertFilterHandler.ServeHTTP(w, r)
 		default:
@@ -273,12 +327,20 @@ func (UnimplementedItemServiceHandler) ReadTag(context.Context, *connect.Request
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("listah.v1.ItemService.ReadTag is not implemented"))
 }
 
+func (UnimplementedItemServiceHandler) ReadTagSummary(context.Context, *connect.Request[v1.ItemServiceReadTagSummaryRequest]) (*connect.Response[v1.ItemServiceReadTagSummaryResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("listah.v1.ItemService.ReadTagSummary is not implemented"))
+}
+
 func (UnimplementedItemServiceHandler) UpsertTag(context.Context, *connect.Request[v1.ItemServiceUpsertTagRequest]) (*connect.Response[v1.ItemServiceUpsertTagResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("listah.v1.ItemService.UpsertTag is not implemented"))
 }
 
 func (UnimplementedItemServiceHandler) ReadFilter(context.Context, *connect.Request[v1.ItemServiceReadFilterRequest]) (*connect.Response[v1.ItemServiceReadFilterResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("listah.v1.ItemService.ReadFilter is not implemented"))
+}
+
+func (UnimplementedItemServiceHandler) ReadFilterSummary(context.Context, *connect.Request[v1.ItemServiceReadFilterSummaryRequest]) (*connect.Response[v1.ItemServiceReadFilterSummaryResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("listah.v1.ItemService.ReadFilterSummary is not implemented"))
 }
 
 func (UnimplementedItemServiceHandler) UpsertFilter(context.Context, *connect.Request[v1.ItemServiceUpsertFilterRequest]) (*connect.Response[v1.ItemServiceUpsertFilterResponse], error) {
