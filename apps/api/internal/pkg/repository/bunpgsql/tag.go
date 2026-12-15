@@ -35,33 +35,26 @@ func (a *tag) Read(ctx context.Context, m *[]*model.Tag, s *model.RepoSearch) (i
 	if s.Id != "" {
 		idFilter = fmt.Sprintf(` AND t.id = '%v' `, s.Id)
 	}
-	cte := `
-		WITH items AS (
-			SELECT *
-			FROM apps.items it
-				LEFT JOIN LATERAL JSONB_ARRAY_ELEMENTS_TEXT(it.tags::JSONB) AS elem(tag_id)
-					ON TRUE
-			WHERE it.user_id::VARCHAR = '` + s.UserId + `'
-		)
-	`
+	cte := ``
 
 	query := `
-		SELECT t."id", t."user_id", t."name", t.props::VARCHAR props
-			,t.updated_at, t.soft_delete
-			,SUM(CASE WHEN it.id IS NOT NULL THEN 1 ELSE 0 END) count
-		FROM apps.tags t LEFT JOIN items it
-			ON t.user_id = it.user_id AND t.id = it.tag_id
-		WHERE t.user_id = '` + s.UserId + `' ` + idFilter + `
-			AND (t.soft_delete = false OR t.soft_delete IS NULL)
-		GROUP BY 1, 2, 3, 4, 5, 6
+		SELECT t."id", t."user_id", t."name",t.updated_at, t.is_active
+			,JSON_AGG(DISTINCT tp.prop) props
+		FROM apps.tags t
+			LEFT JOIN apps.tag_props tp
+				ON t.user_id = tp.user_id
+				AND t.id = tp.tag_id
+		WHERE t.user_id::VARCHAR = '` + s.UserId + `' ` + idFilter + `
+			AND (t.is_active = true OR t.is_active IS NULL)
+		GROUP BY t.user_id, t.id
 	`
 
 	if s.Text != "" {
-		n := ` AND ( it.name LIKE '%` + s.Text + `%' ) `
+		n := ` AND ( t.name LIKE '%` + s.Text + `%' ) `
 		query = query + n
 	}
 	if s.Tags != "" {
-		n := ` AND (it.name = ` + s.Tags + ` ) `
+		n := ` AND (t.name = ` + s.Tags + ` ) `
 		query = query + n
 	}
 
@@ -106,21 +99,20 @@ func (a *tag) ReadProperty(ctx context.Context, m *[]model.TagPropertyMapModel, 
 
 	var idFilter string
 	if s.Id != "" {
-		idFilter = fmt.Sprintf(` AND tg.id = '%v' `, s.Id)
+		idFilter = fmt.Sprintf(` AND t.id = '%v' `, s.Id)
 	}
-	cte := `
-		WITH a AS (
-			SELECT DISTINCT
-				jsonb_path_query(tg.props::JSONB, '$[*]') #>> '{}' "name"
-				,tg.id
-			FROM apps.tags tg
-			WHERE tg.props IS NOT NULL
-				AND tg.user_id::VARCHAR = '` + s.UserId + `' ` + idFilter + `
-		),
-		b AS (SELECT a.name, JSON_AGG(DISTINCT a.id) tags FROM a  GROUP BY 1)
-	`
 
-	query := `SELECT jsonb_build_object(b.name, b.tags) props FROM b`
+	cte := ``
+	query := ` 
+		SELECT 
+			JSONB_BUILD_OBJECT(tp.prop , JSON_AGG(DISTINCT t.name)) props 
+		FROM apps.tags t
+			LEFT JOIN apps.tag_props tp
+				ON t.user_id = tp.user_id
+				AND t.id = tp.tag_id
+		WHERE t.user_id::VARCHAR = '` + s.UserId + `' ` + idFilter + `
+			AND (t.is_active = true OR t.is_active IS NULL)
+	`
 
 	countq := cte + `
 		SELECT COUNT(*) row_count
@@ -151,28 +143,21 @@ func (a *tag) ReadIdProperty(ctx context.Context, m *[]model.TagPropertyMapModel
 
 	var idFilter string
 	if s.Id != "" {
-		idFilter = fmt.Sprintf(` AND tg.id = '%v' `, s.Id)
+		idFilter = fmt.Sprintf(` AND t.id = '%v' `, s.Id)
 	}
-	cte := `
-		WITH a AS (
-			SELECT DISTINCT
-				jsonb_path_query(tg.props::JSONB, '$[*]') #>> '{}' propName
-				,tg.id
-			FROM apps.tags tg
-			WHERE tg.props IS NOT NULL
-				AND tg.user_id = '` + s.UserId + `' ` + idFilter + `
-		),
-		b AS (
-			SELECT
-				a.id,
-				--JSON_AGG(DISTINCT JSONB_BUILD_OBJECT('value', a.propName)) props
-				JSON_AGG(DISTINCT a.propName) props
-			FROM a
-			GROUP BY 1
-		)
-	`
+	cte := ``
 
-	query := ` SELECT JSONB_BUILD_OBJECT(b.id, b.props) props FROM b `
+	query := `
+		SELECT
+			JSONB_BUILD_OBJECT(t.id, JSON_AGG(DISTINCT tp.prop)) props
+		FROM apps.tags t
+			LEFT JOIN apps.tag_props tp
+				ON t.user_id = tp.user_id
+				AND t.id = tp.tag_id
+		WHERE t.user_id::VARCHAR = '` + s.UserId + `' ` + idFilter + `
+			AND (t.is_active = true OR t.is_active IS NULL)
+		GROUP BY t.id
+	`
 
 	err := a.db.NewRaw(cte+query).Scan(ctx, m)
 	if err != nil {

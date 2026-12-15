@@ -480,89 +480,11 @@ async function createClient() {
   return client
 }
 
-function loader() {
-  createClient().then(
-    (c) => {
-      loadTags(c, 1, 2000)
-      return c;
-    }
-  ).then(
-    (c) => {
-      return c, selectTags(c)
-    }
-  ).then(
-    (c, allTags) => {
-      const alltags = allTags.map(
-        (t) => ({ ...t, userId: t.user_id })
-      );
-      const allUserIds = [...(new Set(alltags.map((t) => t.userId)))]
-    }
-  ).then(
-    (c) => c.end()
-  );
-
-
-
-  // let allTags = await selectTags();
-  // allTags = allTags.map(
-  //   (t) => ({ ...t, userId: t.user_id })
-  // );
-
-  // const allUserIds = [...(new Set(allTags.map((t) => t.userId)))]
-  // await allUserIds.forEach(async (uId) => {
-  //   try {
-  //     const tags = allTags.filter((t) => t.userId == uId);
-  //     // console.info({ uId, tags });
-  //     await loadItems(client, 10, 1000, tags, uId);
-  //     await loadFilters(client, 10, 1000, tags, uId);
-  //   } catch (error) {
-  //     console.info('Load Filters and Items - ', error.message)
-  //   }
-  // }).then(() => await client.end());
-
-  // await bulkUpsertSummaries();
-  // await run();
-}
-
-
-async function load_db_prev() {
-  const client = await createClient();
-  // await loadTags(client, 1, 2000);
-  const allTags = await selectTags(client);
-  const alltags = allTags.map(
-    (t) => ({ ...t, userId: t.user_id })
-  );
-
-  const allUserIds = [...(new Set(alltags.map((t) => t.userId)))];
-  // console.info({ tags: allTags.slice(0, 2) });
-  // console.info({ tags: alltags.slice(0, 2) });
-  // console.info({ allUserIds });
-
-  allUserIds.forEach(
-    async (uId) => {
-      try {
-        const tags = alltags.filter((t) => t.userId == uId);
-        // console.info({ uId, tags: tags.slice(0, 2) });
-        await loadItems(client, 1, 1000, tags, uId);
-        // await loadFilters(client, 1, 1000, tags, uId);
-      } catch (error) {
-        console.info('Load Filters and Items - ', error.message)
-      }
-    }
-  );
-  // await client.end();
-
-  // await bulkUpsertSummaries();
-  // await run();
-
-}
-
-
 async function load_db() {
   const client = await createClient();
 
   try {
-    // await loadTags(client, 1, 2000);
+    await loadTags(client, 1, 2000);
 
     const allTags = await selectTags(client);
     const alltags = allTags.map(

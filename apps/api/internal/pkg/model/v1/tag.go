@@ -9,6 +9,7 @@ import (
 	"google.golang.org/protobuf/types/known/timestamppb"
 )
 
+// ToDo: Swap SoftDelete to IsActive in proto and model
 type Tag struct {
 	bun.BaseModel `bun:"table:apps.tags,alias:t"`
 	Id            string `bun:",pk"`
@@ -17,6 +18,7 @@ type Tag struct {
 	Props         []string
 	Count         int32  `bun:",scanonly"`
 	SoftDelete    bool   `json:"softDelete" bun:"soft_delete"`
+	IsActive      bool   `json:"isActive" bun:"is_active"`
 	UpdatedBy     string `json:"updatedBy" bun:"updated_by"`
 	// UpdatedAt     time.Time `json:"updatedAt" bun:"updated_at"`
 	UpdatedAt time.Time `json:"updatedAt" bun:"updated_at,nullzero,notnull,default:current_timestamp"`

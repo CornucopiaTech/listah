@@ -8,13 +8,14 @@ SELECT * FROM apps.tags;
 SELECT * FROM apps.filters;
 
 
-SELECT 'tags', COUNT(*) FROM apps.tags GROUP BY 1
-UNION ALL
-SELECT 'items', COUNT(*) FROM apps.items GROUP BY 1
-UNION ALL
-SELECT 'filters', COUNT(*) FROM apps.filters GROUP BY 1
+SELECT 'tags' tname, COUNT(*) FROM apps.tags GROUP BY 1 UNION ALL
+SELECT 'tags', COUNT(*) FROM apps.tag_props GROUP BY 1 UNION ALL
+SELECT 'items', COUNT(*) FROM apps.items GROUP BY 1 UNION ALL
+SELECT 'items', COUNT(*) FROM apps.item_tags GROUP BY 1 UNION ALL
+SELECT 'items', COUNT(*) FROM apps.item_props GROUP BY 1 UNION ALL
+SELECT 'filters', COUNT(*) FROM apps.filters GROUP BY 1 UNION ALL
+SELECT 'filters', COUNT(*) FROM apps.filter_tags GROUP BY 1 
 ;
-
 
 -- Inefficient
 SELECT

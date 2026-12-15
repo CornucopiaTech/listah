@@ -31,6 +31,7 @@ import (
 	// "go.opentelemetry.io/otel/trace"
 	"go.opentelemetry.io/otel/exporters/otlp/otlptrace"
 	"go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracehttp"
+
 	// "go.opentelemetry.io/contrib/propagators/b3"
 	redisotel "github.com/redis/go-redis/extra/redisotel-native/v9"
 )
@@ -177,7 +178,8 @@ func createOtelTraceExporter(i *bootstrap.Infra) (sdktrace.SpanExporter, error) 
 		return nil, errors.New("jaeger exporter is no longer supported, please use otlp")
 	case "otlp":
 		opts := []otlptracehttp.Option{
-			otlptracehttp.WithEndpointURL(i.Config.Instrumentation.OtelExporterEndpoint),
+			otlptracehttp.WithEndpoint(i.Config.Instrumentation.OtelExporterEndpoint),
+			// otlptracehttp.WithEndpointURL(i.Config.Instrumentation.OtelExporterEndpoint),
 		}
 		if !withSecure() {
 			opts = append(opts, otlptracehttp.WithInsecure())
