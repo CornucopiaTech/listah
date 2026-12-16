@@ -7,6 +7,8 @@ import { loadEnvFile } from 'node:process';
 
 
 
+
+
 const file_name = import.meta.filename;
 const file_dir = import.meta.dirname;
 const app_src_dir = path.dirname(file_dir);
@@ -94,9 +96,9 @@ async function bulkUpsertTags(client, data) {
     )
     ,unnest_data AS (
       SELECT
-        "id", user_id, "name", JSONB_ARRAY_ELEMENTS_TEXT(props::JSONB) prop,
-        updated_by, updated_at
-      FROM raw_data
+        "id", user_id, "name", elem_props.prop, updated_by, updated_at
+      FROM raw_data r
+				LEFT JOIN LATERAL  JSONB_ARRAY_ELEMENTS_TEXT(r.props::JSONB) elem_props(prop) ON TRUE
     )
     ,tag_upsert AS (
       INSERT INTO apps.tags ("id", user_id, name, updated_by, updated_at)
@@ -110,19 +112,10 @@ async function bulkUpsertTags(client, data) {
     )
     ,tag_upsert_inactive AS (
       DELETE FROM apps.tag_props tgt
-      USING (
-        SELECT DISTINCT tp.user_id, tp.tag_id, tp.prop
-        FROM apps.tag_props tp
-          LEFT JOIN unnest_data t
-            ON tp.user_id = t.user_id
-            AND tp.tag_id = t.id
-            AND tp.prop = t.prop
-        WHERE t.prop IS NULL
-      ) src
-      WHERE
-        tgt.user_id = src.user_id
-        AND tgt.tag_id = src.tag_id
-        AND tgt.prop = src.prop
+      USING unnest_data src
+      WHERE tgt.user_id = src.user_id
+        AND tgt.tag_id = src.id
+        AND tgt.prop NOT IN (SELECT prop FROM unnest_data)
     )
    ,tag_upsert_active AS (
       INSERT INTO apps.tag_props(user_id, tag_id, prop)
@@ -177,7 +170,6 @@ async function bulkUpsertItems(client, data) {
         tagsb::JSONB->>'id' tag_id,
         updated_by, updated_at
       FROM pre_unnest_data
-      --WHERE tagsb IS NOT NULL
     )
     ,core_upsert AS (
       INSERT INTO apps.items ("id", user_id, "name", updated_by, updated_at)
@@ -191,18 +183,10 @@ async function bulkUpsertItems(client, data) {
     )
     ,tags_upsert_inactive AS (
       DELETE FROM apps.item_tags tgt
-      USING (
-        SELECT DISTINCT it.item_id, it.user_id, it.tag_id
-        FROM apps.item_tags it
-          LEFT JOIN unnest_data i
-            ON i.id = it.item_id
-            AND i.user_id = it.user_id
-            AND i.tag_id = it.tag_id
-        WHERE i.tag_id IS NULL
-      ) src
-      WHERE tgt.item_id = src.item_id
+      USING unnest_data src
+      WHERE tgt.item_id = src.id
         AND tgt.user_id = src.user_id
-        AND tgt.tag_id = src.tag_id
+        AND tgt.tag_id NOT IN (SELECT tag_id FROM unnest_data)
     )
    ,tags_upsert_active AS (
       INSERT INTO apps.item_tags (item_id, user_id, tag_id)
@@ -213,18 +197,10 @@ async function bulkUpsertItems(client, data) {
     )
     ,props_upsert_inactive AS (
       DELETE FROM apps.item_props tgt
-      USING (
-        SELECT DISTINCT it.item_id, it.user_id, it.prop_key
-        FROM apps.item_props it
-          LEFT JOIN unnest_data i
-            ON i.id = it.item_id
-            AND i.user_id = it.user_id
-            AND i.prop_key = it.prop_key
-        WHERE i.prop_key IS NULL
-      ) src
-      WHERE tgt.item_id = src.item_id
+      USING unnest_data src
+      WHERE tgt.item_id = src.id
         AND tgt.user_id = src.user_id
-        AND tgt.prop_key = src.prop_key
+        AND tgt.prop_key NOT IN (SELECT prop_key FROM unnest_data)
     )
    ,props_upsert_active AS (
       INSERT INTO apps.item_props (item_id, user_id, prop_key, prop_value)
@@ -297,18 +273,10 @@ async function bulkUpsertFilters(client, data) {
     )
     ,tags_upsert_inactive AS (
       DELETE FROM apps.filter_tags tgt
-      USING (
-        SELECT DISTINCT it.filter_id, it.user_id, it.tag_id
-        FROM apps.filter_tags it
-          LEFT JOIN unnest_data i
-            ON i.id = it.filter_id
-            AND i.user_id = it.user_id
-            AND i.tag_id = it.tag_id
-        WHERE i.tag_id IS NULL
-      ) src
-      WHERE tgt.filter_id = src.filter_id
+      USING unnest_data src
+      WHERE tgt.filter_id = src.id
         AND tgt.user_id = src.user_id
-        AND tgt.tag_id = src.tag_id
+        AND tgt.tag_id NOT IN (SELECT tag_id FROM unnest_data)
     )
    ,tags_upsert_active AS (
       INSERT INTO apps.filter_tags (filter_id, user_id, tag_id)
@@ -376,19 +344,19 @@ async function loadTags(c, maxLoaded, maxGen) {
   }
 }
 
-async function fakeFilters(arraySize, tagList, user) {
+async function fakeFilters(arraySize, users, tagList) {
   // console.log('fakeFilters - ', tagList.slice(0, 2))
   const maxFilterTag = 5;
-  // const allTags = await tagList.map(i => i.id);
-  const allTags = await tagList.map(i => ({ id: i.id, user_id: i.user_id, name: i.name }));
+  const userId = faker.helpers.arrayElement(users);
+  const allTags = await tagList[userId].map(i => ({ id: i.id, user_id: i.user_id, name: i.name }));
 
   const possibleTagIndex = [...Array(allTags.length).keys()].filter(i => i > 0);
 
   let combFaked = await faker.helpers.multiple(
     () => ({
       id: faker.string.uuid(),
-      userId: user,
       name: faker.lorem.sentence(),
+      userId,
       tags: faker.helpers.uniqueArray(faker.helpers.multiple(
         () => (faker.helpers.arrayElement(allTags)),
         {
@@ -401,33 +369,33 @@ async function fakeFilters(arraySize, tagList, user) {
     }),
     { count: arraySize }
   );
+
   return combFaked;
-  // return await JSON.stringify({ filters: combFaked });
 }
 
-async function loadFilters(c, maxLoaded, maxGen, tags, user) {
-  for (let i = 0; i < maxLoaded; i++) {
-    try {
-      const data = await fakeFilters(maxGen, tags, user);
-      // console.info(data.slice(0, 2));
-      const results = await bulkUpsertFilters(c, data);
-      // console.info(results.slice(0, 2));
-    } catch (e) {
-      console.info(`Load Filters - `, e.message);
-    }
+async function loadFilters(c, maxGen, allusers, tags) {
+  try {
+    const data = await fakeFilters(maxGen, allusers, tags);
+    // console.info("Filters ",);
+    // console.dir({ data: data.slice(0, 2), }, { depth: null });
+    const results = await bulkUpsertFilters(c, data);
+    // console.info(results.slice(0, 2));
+  } catch (e) {
+    console.info(`Load Filters - `, e.message);
   }
 }
 
-async function fakeItems(arraySize, tagList, user) {
+async function fakeItems(arraySize, users, tagList) {
   const maxItemTags = 7;
   const possibleTagIndex = [...Array(maxItemTags).keys()].filter(i => i > 0);
-  // const allTags = await tagList.map(i => i.id);
-  const allTags = await tagList.map(i => ({ id: i.id, user_id: i.user_id, name: i.name }));
+  const userId = faker.helpers.arrayElement(users);
+  const allTags = await tagList[userId].map(i => ({ id: i.id, user_id: i.user_id, name: i.name, props: i.props }));
+
 
   let combFaked = faker.helpers.multiple(
     () => ({
       id: faker.string.uuid(),
-      userId: user,
+      userId,
       name: faker.lorem.sentence(),
       note: faker.lorem.sentence(),
       tags: faker.helpers.uniqueArray(faker.helpers.multiple(
@@ -443,7 +411,7 @@ async function fakeItems(arraySize, tagList, user) {
   );
   combFaked = combFaked.map((i) => {
     let p = i.tags.reduce((acc, t) => {
-      return [...acc, ...tagList.filter(tl => tl.id == t.id)[0].props];
+      return [...acc, ...allTags.filter(tl => tl.id == t.id)[0].props];
     }, [])
     p = new Set(p)
     p = [...p]
@@ -451,21 +419,20 @@ async function fakeItems(arraySize, tagList, user) {
       prop_key: ip,
       prop_value: faker.word.sample()
     }))
-    return { ...i, props: prps }
-  })
+    return { ...i, props: prps, }
+  });
   return combFaked;
 }
 
-async function loadItems(c, maxLoaded, maxGen, tags, user) {
-  for (let i = 0; i < maxLoaded; i++) {
-    try {
-      const data = await fakeItems(maxGen, tags, user);
-      // console.info(data.slice(0, 2));
-      const results = await bulkUpsertItems(c, data);
-      // console.info(results.slice(0, 2));
-    } catch (e) {
-      console.info(`Load Items - `, e.message);
-    }
+async function loadItems(c, maxGen, allusers, tags) {
+  try {
+    const data = await fakeItems(maxGen, allusers, tags);
+    // console.info("Items");
+    // console.dir({ data: data.slice(0, 2), }, { depth: null });
+    const results = bulkUpsertItems(c, data);
+    // console.info(results.slice(0, 2));
+  } catch (e) {
+    console.info(`Load Items - `, e.message);
   }
 }
 
@@ -480,23 +447,28 @@ async function createClient() {
   return client
 }
 
-async function load_db() {
+
+async function loadDb() {
   const client = await createClient();
 
   try {
-    await loadTags(client, 1, 2000);
+    // await loadTags(client, 1, 2000);
 
     const allTags = await selectTags(client);
     const alltags = allTags.map(
       (t) => ({ ...t, userId: t.user_id })
     );
-
     const allUserIds = [...(new Set(alltags.map((t) => t.userId)))];
 
-    for (const uId of allUserIds) {
-      const tags = alltags.filter((t) => t.userId == uId);
-      await loadItems(client, 10, 1000, tags, uId);
-      await loadFilters(client, 10, 1000, tags, uId);
+    const tagMap = Object.fromEntries(
+      allUserIds.map(
+        (user) => [user, alltags.filter((t) => t.userId == user)]
+      )
+    );
+    const maxLoaded = 500;
+    for (let i = 0; i < maxLoaded; i++) {
+      await loadItems(client, 200, allUserIds, tagMap);
+      await loadFilters(client, 200, allUserIds, tagMap);
     }
   } catch (err) {
     console.info('Load DB - ', err.message)
@@ -505,4 +477,6 @@ async function load_db() {
   }
 }
 
-await load_db();
+await loadDb();
+
+

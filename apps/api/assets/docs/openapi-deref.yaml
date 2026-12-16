@@ -200,9 +200,6 @@ paths:
                           type: integer
                           title: count
                           format: int32
-                          description: |-
-                            repeated string tags = 4;
-                             repeated Tag tag_objs = 8;
                         softDelete:
                           type: boolean
                           title: soft_delete
@@ -266,7 +263,7 @@ paths:
                     type: array
                     items:
                       type: object
-                      properties: &ref_29
+                      properties: &ref_31
                         type:
                           type: string
                           description: 'A URL that acts as a globally unique identifier for the type of the serialized message. For example: `type.googleapis.com/google.rpc.ErrorInfo`.'
@@ -617,7 +614,7 @@ paths:
                     type: array
                     items:
                       type: object
-                      properties: &ref_28
+                      properties: &ref_30
                         id:
                           type: string
                           title: id
@@ -627,9 +624,6 @@ paths:
                         name:
                           type: string
                           title: name
-                        note:
-                          type: string
-                          title: note
                         tags:
                           type: array
                           items:
@@ -639,36 +633,22 @@ paths:
                             additionalProperties: false
                           title: tags
                         props:
-                          type: object
-                          title: props
-                          additionalProperties:
-                            type: string
-                            title: value
-                        softDelete:
-                          type: boolean
-                          title: soft_delete
-                        tagObjs:
                           type: array
                           items:
                             type: object
-                            properties: *ref_18
-                            title: Tag
-                            additionalProperties: false
-                          title: tag_objs
-                        propObjs:
-                          type: array
-                          items:
-                            type: object
-                            properties: &ref_38
+                            properties: &ref_34
                               key:
                                 type: string
                                 title: key
                               value:
                                 type: string
                                 title: value
-                            title: MapObj
+                            title: ItemProp
                             additionalProperties: false
-                          title: prop_objs
+                          title: props
+                        softDelete:
+                          type: boolean
+                          title: soft_delete
                         suspension:
                           type: integer
                           title: suspension
@@ -763,6 +743,189 @@ paths:
                 title: Connect Error
                 additionalProperties: true
                 description: 'Error type returned by Connect: https://connectrpc.com/docs/go/errors/#http-representation'
+  /listah.v1.ItemService/ReadPropertyTags:
+    get:
+      tags:
+        - listah.v1.ItemService
+      summary: ReadPropertyTags
+      description: Read Property Tags
+      operationId: listah.v1.ItemService.ReadPropertyTags.get
+      parameters:
+        - name: Connect-Protocol-Version
+          in: header
+          description: Define the version of the Connect protocol
+          schema:
+            type: number
+            examples: *ref_3
+            title: Connect-Protocol-Version
+            description: Define the version of the Connect protocol
+            const: 1
+          example: 1
+        - name: Connect-Timeout-Ms
+          in: header
+          description: Define the timeout, in ms
+          schema:
+            type: number
+            examples: *ref_4
+            title: Connect-Timeout-Ms
+            description: Define the timeout, in ms
+          example: 1000
+        - name: message
+          in: query
+          description: The URL-encoded message query parameter contains the JSON or binary serialized request message
+          content:
+            application/json:
+              schema:
+                type: object
+                properties: &ref_21
+                  query:
+                    title: query
+                    type: object
+                    properties: *ref_1
+                    additionalProperties: false
+                  pagination:
+                    title: pagination
+                    type: object
+                    properties: *ref_2
+                    additionalProperties: false
+                title: ItemServiceReadPropertyTagsRequest
+                additionalProperties: false
+                description: Property Tag Messages
+        - name: encoding
+          in: query
+          description: Define which encoding or 'Message-Codec' to use
+          required: true
+          schema:
+            examples: *ref_8
+            title: encoding
+            enum: *ref_9
+            description: Define which encoding or 'Message-Codec' to use
+          example: json
+        - name: base64
+          in: query
+          description: Specifies if the message query param is base64 encoded, which may be required for binary data
+          schema:
+            type: boolean
+            examples: *ref_10
+            title: base64
+            description: Specifies if the message query param is base64 encoded, which may be required for binary data
+          example: false
+        - name: compression
+          in: query
+          description: Which compression algorithm to use for this request
+          schema:
+            examples: *ref_11
+            title: compression
+            enum: *ref_12
+            description: Which compression algorithm to use for this request
+          example: gzip
+        - name: connect
+          in: query
+          description: Define the version of the Connect protocol
+          required: true
+          schema:
+            examples: *ref_13
+            title: connect
+            enum: *ref_14
+            description: Define the version of the Connect protocol
+          example: v1
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties: &ref_22
+                  prop:
+                    type: string
+                    title: prop
+                  tags:
+                    type: array
+                    items:
+                      type: object
+                      properties: *ref_18
+                      title: Tag
+                      additionalProperties: false
+                    title: tags
+                  query:
+                    title: query
+                    type: object
+                    properties: *ref_1
+                    additionalProperties: false
+                  pagination:
+                    title: pagination
+                    type: object
+                    properties: *ref_2
+                    additionalProperties: false
+                title: ItemServiceReadPropertyTagsResponse
+                additionalProperties: false
+        default:
+          description: Error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties: *ref_7
+                title: Connect Error
+                additionalProperties: true
+                description: 'Error type returned by Connect: https://connectrpc.com/docs/go/errors/#http-representation'
+    post:
+      tags:
+        - listah.v1.ItemService
+      summary: ReadPropertyTags
+      description: Read Property Tags
+      operationId: listah.v1.ItemService.ReadPropertyTags
+      parameters:
+        - name: Connect-Protocol-Version
+          in: header
+          description: Define the version of the Connect protocol
+          schema:
+            type: number
+            examples: *ref_3
+            title: Connect-Protocol-Version
+            description: Define the version of the Connect protocol
+            const: 1
+          example: 1
+        - name: Connect-Timeout-Ms
+          in: header
+          description: Define the timeout, in ms
+          schema:
+            type: number
+            examples: *ref_4
+            title: Connect-Timeout-Ms
+            description: Define the timeout, in ms
+          example: 1000
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties: *ref_21
+              title: ItemServiceReadPropertyTagsRequest
+              additionalProperties: false
+              description: Property Tag Messages
+        required: true
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties: *ref_22
+                title: ItemServiceReadPropertyTagsResponse
+                additionalProperties: false
+        default:
+          description: Error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties: *ref_7
+                title: Connect Error
+                additionalProperties: true
+                description: 'Error type returned by Connect: https://connectrpc.com/docs/go/errors/#http-representation'
   /listah.v1.ItemService/ReadTag:
     get:
       tags:
@@ -797,7 +960,7 @@ paths:
             application/json:
               schema:
                 type: object
-                properties: &ref_21
+                properties: &ref_23
                   query:
                     title: query
                     type: object
@@ -856,7 +1019,7 @@ paths:
             application/json:
               schema:
                 type: object
-                properties: &ref_22
+                properties: &ref_24
                   tags:
                     type: array
                     items:
@@ -871,7 +1034,7 @@ paths:
                     additionalProperties:
                       title: value
                       type: object
-                      properties: &ref_23
+                      properties: &ref_25
                         value:
                           type: array
                           items:
@@ -931,7 +1094,7 @@ paths:
           application/json:
             schema:
               type: object
-              properties: *ref_21
+              properties: *ref_23
               title: ItemServiceReadTagRequest
               additionalProperties: false
               description: Tag Messages
@@ -943,7 +1106,7 @@ paths:
             application/json:
               schema:
                 type: object
-                properties: *ref_22
+                properties: *ref_24
                 title: ItemServiceReadTagResponse
                 additionalProperties: false
         default:
@@ -990,7 +1153,7 @@ paths:
             application/json:
               schema:
                 type: object
-                properties: &ref_24
+                properties: &ref_26
                   query:
                     title: query
                     type: object
@@ -1049,14 +1212,14 @@ paths:
             application/json:
               schema:
                 type: object
-                properties: &ref_25
+                properties: &ref_27
                   props:
                     type: object
                     title: props
                     additionalProperties:
                       title: value
                       type: object
-                      properties: *ref_23
+                      properties: *ref_25
                       additionalProperties: false
                   query:
                     title: query
@@ -1111,7 +1274,7 @@ paths:
           application/json:
             schema:
               type: object
-              properties: *ref_24
+              properties: *ref_26
               title: ItemServiceReadTagPropertyRequest
               additionalProperties: false
               description: Tag Property Messages
@@ -1123,7 +1286,7 @@ paths:
             application/json:
               schema:
                 type: object
-                properties: *ref_25
+                properties: *ref_27
                 title: ItemServiceReadTagPropertyResponse
                 additionalProperties: false
         default:
@@ -1170,7 +1333,7 @@ paths:
             application/json:
               schema:
                 type: object
-                properties: &ref_26
+                properties: &ref_28
                   query:
                     title: query
                     type: object
@@ -1228,7 +1391,7 @@ paths:
             application/json:
               schema:
                 type: object
-                properties: &ref_27
+                properties: &ref_29
                   tags:
                     type: array
                     items:
@@ -1243,7 +1406,7 @@ paths:
                     additionalProperties:
                       title: value
                       type: object
-                      properties: *ref_23
+                      properties: *ref_25
                       additionalProperties: false
                   query:
                     title: query
@@ -1298,7 +1461,7 @@ paths:
           application/json:
             schema:
               type: object
-              properties: *ref_26
+              properties: *ref_28
               title: ItemServiceReadTagSummaryRequest
               additionalProperties: false
         required: true
@@ -1309,7 +1472,7 @@ paths:
             application/json:
               schema:
                 type: object
-                properties: *ref_27
+                properties: *ref_29
                 title: ItemServiceReadTagSummaryResponse
                 additionalProperties: false
         default:
@@ -1354,7 +1517,7 @@ paths:
           application/json:
             schema:
               type: object
-              properties: &ref_32
+              properties: &ref_35
                 filters:
                   type: array
                   items:
@@ -1373,7 +1536,7 @@ paths:
             application/json:
               schema:
                 type: object
-                properties: &ref_33
+                properties: &ref_36
                   filterIds:
                     type: array
                     items:
@@ -1423,12 +1586,12 @@ paths:
           application/json:
             schema:
               type: object
-              properties: &ref_34
+              properties: &ref_37
                 items:
                   type: array
                   items:
                     type: object
-                    properties: *ref_28
+                    properties: *ref_30
                     title: Item
                     additionalProperties: false
                   title: items
@@ -1442,7 +1605,7 @@ paths:
             application/json:
               schema:
                 type: object
-                properties: &ref_35
+                properties: &ref_38
                   itemIds:
                     type: array
                     items:
@@ -1492,7 +1655,7 @@ paths:
           application/json:
             schema:
               type: object
-              properties: &ref_36
+              properties: &ref_39
                 tags:
                   type: array
                   items:
@@ -1511,7 +1674,7 @@ paths:
             application/json:
               schema:
                 type: object
-                properties: &ref_37
+                properties: &ref_40
                   tagIds:
                     type: array
                     items:
@@ -1565,7 +1728,7 @@ components:
       description: 'Error type returned by Connect: https://connectrpc.com/docs/go/errors/#http-representation'
     connect.error_details.Any:
       type: object
-      properties: *ref_29
+      properties: *ref_31
       additionalProperties: true
       description: Contains an arbitrary serialized message along with a @type that describes the type of the serialized message, with an additional debug field for ConnectRPC error details.
     encoding:
@@ -1584,7 +1747,7 @@ components:
         code:
           title: code
           type: string
-          enum: &ref_30
+          enum: &ref_32
             - ERROR_CODE_UNSPECIFIED
             - VALIDATION_FAILED
             - ALREADY_EXISTS
@@ -1596,7 +1759,7 @@ components:
           type: array
           items:
             type: object
-            properties: &ref_31
+            properties: &ref_33
               field:
                 type: string
                 title: field
@@ -1615,11 +1778,11 @@ components:
     listah.v1.ErrorCode:
       type: string
       title: ErrorCode
-      enum: *ref_30
+      enum: *ref_32
       description: Machine-readable error codes for the frontend to switch on
     listah.v1.FieldViolation:
       type: object
-      properties: *ref_31
+      properties: *ref_33
       title: FieldViolation
       additionalProperties: false
       description: Custom detail for form validation or constraint violations
@@ -1643,8 +1806,13 @@ components:
       additionalProperties: false
     listah.v1.Item:
       type: object
-      properties: *ref_28
+      properties: *ref_30
       title: Item
+      additionalProperties: false
+    listah.v1.ItemProp:
+      type: object
+      properties: *ref_34
+      title: ItemProp
       additionalProperties: false
     listah.v1.ItemServiceReadFilterRequest:
       type: object
@@ -1678,71 +1846,88 @@ components:
       properties: *ref_20
       title: ItemServiceReadItemResponse
       additionalProperties: false
+    listah.v1.ItemServiceReadPropertyTagsRequest:
+      type: object
+      properties: *ref_21
+      title: ItemServiceReadPropertyTagsRequest
+      additionalProperties: false
+      description: Property Tag Messages
+    listah.v1.ItemServiceReadPropertyTagsResponse:
+      type: object
+      properties: *ref_22
+      title: ItemServiceReadPropertyTagsResponse
+      additionalProperties: false
     listah.v1.ItemServiceReadTagPropertyRequest:
       type: object
-      properties: *ref_24
+      properties: *ref_26
       title: ItemServiceReadTagPropertyRequest
       additionalProperties: false
       description: Tag Property Messages
     listah.v1.ItemServiceReadTagPropertyResponse:
       type: object
-      properties: *ref_25
+      properties: *ref_27
       title: ItemServiceReadTagPropertyResponse
       additionalProperties: false
     listah.v1.ItemServiceReadTagRequest:
       type: object
-      properties: *ref_21
+      properties: *ref_23
       title: ItemServiceReadTagRequest
       additionalProperties: false
       description: Tag Messages
     listah.v1.ItemServiceReadTagResponse:
       type: object
-      properties: *ref_22
+      properties: *ref_24
       title: ItemServiceReadTagResponse
       additionalProperties: false
     listah.v1.ItemServiceReadTagSummaryRequest:
       type: object
-      properties: *ref_26
+      properties: *ref_28
       title: ItemServiceReadTagSummaryRequest
       additionalProperties: false
     listah.v1.ItemServiceReadTagSummaryResponse:
       type: object
-      properties: *ref_27
+      properties: *ref_29
       title: ItemServiceReadTagSummaryResponse
       additionalProperties: false
     listah.v1.ItemServiceUpsertFilterRequest:
       type: object
-      properties: *ref_32
+      properties: *ref_35
       title: ItemServiceUpsertFilterRequest
       additionalProperties: false
     listah.v1.ItemServiceUpsertFilterResponse:
       type: object
-      properties: *ref_33
+      properties: *ref_36
       title: ItemServiceUpsertFilterResponse
       additionalProperties: false
     listah.v1.ItemServiceUpsertItemRequest:
       type: object
-      properties: *ref_34
+      properties: *ref_37
       title: ItemServiceUpsertItemRequest
       additionalProperties: false
     listah.v1.ItemServiceUpsertItemResponse:
       type: object
-      properties: *ref_35
+      properties: *ref_38
       title: ItemServiceUpsertItemResponse
       additionalProperties: false
     listah.v1.ItemServiceUpsertTagRequest:
       type: object
-      properties: *ref_36
+      properties: *ref_39
       title: ItemServiceUpsertTagRequest
       additionalProperties: false
     listah.v1.ItemServiceUpsertTagResponse:
       type: object
-      properties: *ref_37
+      properties: *ref_40
       title: ItemServiceUpsertTagResponse
       additionalProperties: false
     listah.v1.MapObj:
       type: object
-      properties: *ref_38
+      properties:
+        key:
+          type: string
+          title: key
+        value:
+          type: string
+          title: value
       title: MapObj
       additionalProperties: false
     listah.v1.Pagination:
@@ -1772,7 +1957,7 @@ components:
       additionalProperties: false
     listah.v1.StringList:
       type: object
-      properties: *ref_23
+      properties: *ref_25
       title: StringList
       additionalProperties: false
     listah.v1.SystemErrorDetails:
@@ -1781,7 +1966,7 @@ components:
         code:
           title: code
           type: string
-          enum: *ref_30
+          enum: *ref_32
           description: Machine-readable error codes for the frontend to switch on
         trackingId:
           type: string
@@ -1804,7 +1989,7 @@ components:
           additionalProperties:
             title: value
             type: object
-            properties: *ref_23
+            properties: *ref_25
             additionalProperties: false
       title: TagPropertyMap
       additionalProperties: false

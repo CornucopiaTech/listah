@@ -54,20 +54,19 @@ func FilterModelListToFilterProtoList(m []*Filter) []*pb.Filter {
 	return c
 }
 
-func FilterProtoToFilterModel(msg []*pb.Filter, genId bool) ([]*Filter, []string, error) {
+func FilterProtoToFilterModel(msg []*pb.Filter, genId bool) ([]*Filter, error) {
 	savedFilters := []*Filter{}
-	check := map[string]bool{"name": true, "updated_by": true, "updated_at": true}
 	for _, v := range msg {
 		newItem := &Filter{}
 
 		if v.GetUserId() == "" {
-			return nil, nil, MissingUserId
+			return nil, MissingUserId
 		}
 		if v.GetName() == "" {
-			return nil, nil, MissingName
+			return nil, MissingName
 		}
 		if len(v.GetTags()) == 0 {
-			return nil, nil, MissingTags
+			return nil, MissingTags
 		}
 
 		// Get Tags
@@ -84,9 +83,8 @@ func FilterProtoToFilterModel(msg []*pb.Filter, genId bool) ([]*Filter, []string
 			}
 		}
 		if len(gTags) == 0 {
-			return nil, nil, MissingTags
+			return nil, MissingTags
 		}
-		check["tags"] = true
 		newItem.Tags = gTags
 
 		// Get Ids
@@ -103,15 +101,9 @@ func FilterProtoToFilterModel(msg []*pb.Filter, genId bool) ([]*Filter, []string
 		// Set values that have not been set to nil
 		if v.GetSoftDelete() {
 			newItem.SoftDelete = v.GetSoftDelete()
-			check["soft_delete"] = true
 		}
 		savedFilters = append(savedFilters, newItem)
 	}
 
-	res := []string{}
-	for k := range check {
-		res = append(res, k)
-	}
-
-	return savedFilters, res, nil
+	return savedFilters, nil
 }

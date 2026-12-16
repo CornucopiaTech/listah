@@ -12,7 +12,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file v1/commons.proto.
  */
 export const file_v1_commons: GenFile = /*@__PURE__*/
-  fileDesc("ChB2MS9jb21tb25zLnByb3RvEglsaXN0YWgudjEiqQEKA1RhZxIKCgJpZBgBIAEoCRIPCgd1c2VyX2lkGAIgASgJEgwKBG5hbWUYAyABKAkSDQoFcHJvcHMYBCADKAkSDQoFY291bnQYBSABKAUSEwoLc29mdF9kZWxldGUYByABKAgSEwoKdXBkYXRlZF9ieRj0AyABKAkSLwoKdXBkYXRlZF9hdBj1AyABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wIoUBCg9Jbm5lclByb3BUYWdNYXASNAoFdmFsdWUYASADKAsyJS5saXN0YWgudjEuSW5uZXJQcm9wVGFnTWFwLlZhbHVlRW50cnkaPAoKVmFsdWVFbnRyeRILCgNrZXkYASABKAkSHQoFdmFsdWUYAiABKAsyDi5saXN0YWgudjEuVGFnOgI4ASIkCgZNYXBPYmoSCwoDa2V5GAEgASgJEg0KBXZhbHVlGAIgASgJIhsKClN0cmluZ0xpc3QSDQoFdmFsdWUYASADKAkiigEKDlRhZ1Byb3BlcnR5TWFwEjMKBXZhbHVlGAEgAygLMiQubGlzdGFoLnYxLlRhZ1Byb3BlcnR5TWFwLlZhbHVlRW50cnkaQwoKVmFsdWVFbnRyeRILCgNrZXkYASABKAkSJAoFdmFsdWUYAiABKAsyFS5saXN0YWgudjEuU3RyaW5nTGlzdDoCOAEi7QIKBEl0ZW0SCgoCaWQYASABKAkSDwoHdXNlcl9pZBgCIAEoCRIMCgRuYW1lGAMgASgJEgwKBG5vdGUYBCABKAkSHAoEdGFncxgFIAMoCzIOLmxpc3RhaC52MS5UYWcSKQoFcHJvcHMYBiADKAsyGi5saXN0YWgudjEuSXRlbS5Qcm9wc0VudHJ5EhMKC3NvZnRfZGVsZXRlGAcgASgIEiAKCHRhZ19vYmpzGAggAygLMg4ubGlzdGFoLnYxLlRhZxIkCglwcm9wX29ianMYCSADKAsyES5saXN0YWgudjEuTWFwT2JqEhIKCnN1c3BlbnNpb24YCiABKAUSEwoKdXBkYXRlZF9ieRj0AyABKAkSLwoKdXBkYXRlZF9hdBj1AyABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wGiwKClByb3BzRW50cnkSCwoDa2V5GAEgASgJEg0KBXZhbHVlGAIgASgJOgI4ASK7AQoGRmlsdGVyEgoKAmlkGAEgASgJEg8KB3VzZXJfaWQYAiABKAkSDAoEbmFtZRgDIAEoCRIcCgR0YWdzGAQgAygLMg4ubGlzdGFoLnYxLlRhZxINCgVjb3VudBgFIAEoBRITCgtzb2Z0X2RlbGV0ZRgHIAEoCBITCgp1cGRhdGVkX2J5GPQDIAEoCRIvCgp1cGRhdGVkX2F0GPUDIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXAiRgoKUGFnaW5hdGlvbhIMCgRzaXplGAEgASgDEgwKBHBhZ2UYAiABKAMSDAoEc29ydBgDIAEoCRIOCgZ2b2x1bWUYBCABKAMiRAoJUmVhZFF1ZXJ5Eg8KB3VzZXJfaWQYASABKAkSCgoCaWQYAiABKAkSDAoEdGFncxgDIAMoCRIMCgR0ZXh0GAQgASgJIl8KC1JlYWRSZXF1ZXN0EiQKBXF1ZXJ5GPQDIAEoCzIULmxpc3RhaC52MS5SZWFkUXVlcnkSKgoKcGFnaW5hdGlvbhj1AyABKAsyFS5saXN0YWgudjEuUGFnaW5hdGlvbkIpWidjb3JudWNvcGlhL2xpc3RhaC9pbnRlcm5hbC9wa2cvcHJvdG8vdjFiBnByb3RvMw", [file_google_protobuf_timestamp]);
+  fileDesc("ChB2MS9jb21tb25zLnByb3RvEglsaXN0YWgudjEiqQEKA1RhZxIKCgJpZBgBIAEoCRIPCgd1c2VyX2lkGAIgASgJEgwKBG5hbWUYAyABKAkSDQoFcHJvcHMYBCADKAkSDQoFY291bnQYBSABKAUSEwoLc29mdF9kZWxldGUYBiABKAgSEwoKdXBkYXRlZF9ieRj0AyABKAkSLwoKdXBkYXRlZF9hdBj1AyABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wIoUBCg9Jbm5lclByb3BUYWdNYXASNAoFdmFsdWUYASADKAsyJS5saXN0YWgudjEuSW5uZXJQcm9wVGFnTWFwLlZhbHVlRW50cnkaPAoKVmFsdWVFbnRyeRILCgNrZXkYASABKAkSHQoFdmFsdWUYAiABKAsyDi5saXN0YWgudjEuVGFnOgI4ASIkCgZNYXBPYmoSCwoDa2V5GAEgASgJEg0KBXZhbHVlGAIgASgJIhsKClN0cmluZ0xpc3QSDQoFdmFsdWUYASADKAkiigEKDlRhZ1Byb3BlcnR5TWFwEjMKBXZhbHVlGAEgAygLMiQubGlzdGFoLnYxLlRhZ1Byb3BlcnR5TWFwLlZhbHVlRW50cnkaQwoKVmFsdWVFbnRyeRILCgNrZXkYASABKAkSJAoFdmFsdWUYAiABKAsyFS5saXN0YWgudjEuU3RyaW5nTGlzdDoCOAEiJgoISXRlbVByb3ASCwoDa2V5GAEgASgJEg0KBXZhbHVlGAIgASgJIuIBCgRJdGVtEgoKAmlkGAEgASgJEg8KB3VzZXJfaWQYAiABKAkSDAoEbmFtZRgDIAEoCRIcCgR0YWdzGAQgAygLMg4ubGlzdGFoLnYxLlRhZxIiCgVwcm9wcxgFIAMoCzITLmxpc3RhaC52MS5JdGVtUHJvcBITCgtzb2Z0X2RlbGV0ZRgGIAEoCBISCgpzdXNwZW5zaW9uGAogASgFEhMKCnVwZGF0ZWRfYnkY9AMgASgJEi8KCnVwZGF0ZWRfYXQY9QMgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcCK7AQoGRmlsdGVyEgoKAmlkGAEgASgJEg8KB3VzZXJfaWQYAiABKAkSDAoEbmFtZRgDIAEoCRIcCgR0YWdzGAQgAygLMg4ubGlzdGFoLnYxLlRhZxINCgVjb3VudBgFIAEoBRITCgtzb2Z0X2RlbGV0ZRgGIAEoCBITCgp1cGRhdGVkX2J5GPQDIAEoCRIvCgp1cGRhdGVkX2F0GPUDIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXAiRgoKUGFnaW5hdGlvbhIMCgRzaXplGAEgASgDEgwKBHBhZ2UYAiABKAMSDAoEc29ydBgDIAEoCRIOCgZ2b2x1bWUYBCABKAMiRAoJUmVhZFF1ZXJ5Eg8KB3VzZXJfaWQYASABKAkSCgoCaWQYAiABKAkSDAoEdGFncxgDIAMoCRIMCgR0ZXh0GAQgASgJIl8KC1JlYWRSZXF1ZXN0EiQKBXF1ZXJ5GPQDIAEoCzIULmxpc3RhaC52MS5SZWFkUXVlcnkSKgoKcGFnaW5hdGlvbhj1AyABKAsyFS5saXN0YWgudjEuUGFnaW5hdGlvbkIpWidjb3JudWNvcGlhL2xpc3RhaC9pbnRlcm5hbC9wa2cvcHJvdG8vdjFiBnByb3RvMw", [file_google_protobuf_timestamp]);
 
 /**
  * @generated from message listah.v1.Tag
@@ -44,7 +44,7 @@ export type Tag = Message<"listah.v1.Tag"> & {
   count: number;
 
   /**
-   * @generated from field: bool soft_delete = 7;
+   * @generated from field: bool soft_delete = 6;
    */
   softDelete: boolean;
 
@@ -140,6 +140,28 @@ export const TagPropertyMapSchema: GenMessage<TagPropertyMap> = /*@__PURE__*/
   messageDesc(file_v1_commons, 4);
 
 /**
+ * @generated from message listah.v1.ItemProp
+ */
+export type ItemProp = Message<"listah.v1.ItemProp"> & {
+  /**
+   * @generated from field: string key = 1;
+   */
+  key: string;
+
+  /**
+   * @generated from field: string value = 2;
+   */
+  value: string;
+};
+
+/**
+ * Describes the message listah.v1.ItemProp.
+ * Use `create(ItemPropSchema)` to create a new message.
+ */
+export const ItemPropSchema: GenMessage<ItemProp> = /*@__PURE__*/
+  messageDesc(file_v1_commons, 5);
+
+/**
  * @generated from message listah.v1.Item
  */
 export type Item = Message<"listah.v1.Item"> & {
@@ -159,34 +181,19 @@ export type Item = Message<"listah.v1.Item"> & {
   name: string;
 
   /**
-   * @generated from field: string note = 4;
-   */
-  note: string;
-
-  /**
-   * @generated from field: repeated listah.v1.Tag tags = 5;
+   * @generated from field: repeated listah.v1.Tag tags = 4;
    */
   tags: Tag[];
 
   /**
-   * @generated from field: map<string, string> props = 6;
+   * @generated from field: repeated listah.v1.ItemProp props = 5;
    */
-  props: { [key: string]: string };
+  props: ItemProp[];
 
   /**
-   * @generated from field: bool soft_delete = 7;
+   * @generated from field: bool soft_delete = 6;
    */
   softDelete: boolean;
-
-  /**
-   * @generated from field: repeated listah.v1.Tag tag_objs = 8;
-   */
-  tagObjs: Tag[];
-
-  /**
-   * @generated from field: repeated listah.v1.MapObj prop_objs = 9;
-   */
-  propObjs: MapObj[];
 
   /**
    * @generated from field: int32 suspension = 10;
@@ -209,7 +216,7 @@ export type Item = Message<"listah.v1.Item"> & {
  * Use `create(ItemSchema)` to create a new message.
  */
 export const ItemSchema: GenMessage<Item> = /*@__PURE__*/
-  messageDesc(file_v1_commons, 5);
+  messageDesc(file_v1_commons, 6);
 
 /**
  * @generated from message listah.v1.Filter
@@ -236,15 +243,12 @@ export type Filter = Message<"listah.v1.Filter"> & {
   tags: Tag[];
 
   /**
-   * repeated string tags = 4;
-   * repeated Tag tag_objs = 8;
-   *
    * @generated from field: int32 count = 5;
    */
   count: number;
 
   /**
-   * @generated from field: bool soft_delete = 7;
+   * @generated from field: bool soft_delete = 6;
    */
   softDelete: boolean;
 
@@ -264,7 +268,7 @@ export type Filter = Message<"listah.v1.Filter"> & {
  * Use `create(FilterSchema)` to create a new message.
  */
 export const FilterSchema: GenMessage<Filter> = /*@__PURE__*/
-  messageDesc(file_v1_commons, 6);
+  messageDesc(file_v1_commons, 7);
 
 /**
  * @generated from message listah.v1.Pagination
@@ -296,7 +300,7 @@ export type Pagination = Message<"listah.v1.Pagination"> & {
  * Use `create(PaginationSchema)` to create a new message.
  */
 export const PaginationSchema: GenMessage<Pagination> = /*@__PURE__*/
-  messageDesc(file_v1_commons, 7);
+  messageDesc(file_v1_commons, 8);
 
 /**
  * @generated from message listah.v1.ReadQuery
@@ -328,7 +332,7 @@ export type ReadQuery = Message<"listah.v1.ReadQuery"> & {
  * Use `create(ReadQuerySchema)` to create a new message.
  */
 export const ReadQuerySchema: GenMessage<ReadQuery> = /*@__PURE__*/
-  messageDesc(file_v1_commons, 8);
+  messageDesc(file_v1_commons, 9);
 
 /**
  * @generated from message listah.v1.ReadRequest
@@ -350,5 +354,5 @@ export type ReadRequest = Message<"listah.v1.ReadRequest"> & {
  * Use `create(ReadRequestSchema)` to create a new message.
  */
 export const ReadRequestSchema: GenMessage<ReadRequest> = /*@__PURE__*/
-  messageDesc(file_v1_commons, 9);
+  messageDesc(file_v1_commons, 10);
 

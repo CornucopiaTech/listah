@@ -48,7 +48,9 @@ import type {
 } from '@/system/theme';
 import {
   useViewTags,
+  useViewTagsSummary,
   type IViewTagsContext,
+  type IViewTagsSummaryContext,
 } from "./useViewTags";
 import {
   type ITag,
@@ -380,6 +382,16 @@ export function ViewTags(): ReactNode {
     editTagClick,
     check,
   } = useViewTags() as unknown as IViewTagsContext;
+  const {
+    summary,
+  } = useViewTagsSummary() as unknown as IViewTagsSummaryContext;
+  const data = tags.map((t: ITag) => {
+    const s = summary.filter((s: ITag) => s.id == t.id);
+    const count = s.length > 0 ? s[0].count : 0;
+    return { ...t, count }
+  });
+
+  console.info({ data: data.slice(0, 2), summary: summary.slice(0, 2) });
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
   const tagsChecked = useAppStore((state) => state.tagsChecked);
@@ -411,7 +423,8 @@ export function ViewTags(): ReactNode {
     if (isMobile) {
       return (
         <Virtuoso
-          data={tags}
+          // data={tags}
+          data={data}
           context={context}
           computeItemKey={(_, row) => row.id}
           // @ts-ignore
@@ -430,7 +443,8 @@ export function ViewTags(): ReactNode {
     }
     return (
       <TableVirtuoso
-        data={tags}
+        // data={tags}
+        data={data}
         context={context}
         computeItemKey={(_, row) => row.id}
         // @ts-ignore

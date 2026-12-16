@@ -316,6 +316,110 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/listah.v1.ItemServiceReadItemResponse'
+  /listah.v1.ItemService/ReadPropertyTags:
+    get:
+      tags:
+        - listah.v1.ItemService
+      summary: ReadPropertyTags
+      description: Read Property Tags
+      operationId: listah.v1.ItemService.ReadPropertyTags.get
+      parameters:
+        - name: Connect-Protocol-Version
+          in: header
+          description: Define the version of the Connect protocol
+          schema:
+            $ref: '#/components/schemas/connect-protocol-version'
+          example: 1
+        - name: Connect-Timeout-Ms
+          in: header
+          description: Define the timeout, in ms
+          schema:
+            $ref: '#/components/schemas/connect-timeout-header'
+          example: 1000
+        - name: message
+          in: query
+          description: The URL-encoded message query parameter contains the JSON or binary serialized request message
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/listah.v1.ItemServiceReadPropertyTagsRequest'
+        - name: encoding
+          in: query
+          description: Define which encoding or 'Message-Codec' to use
+          required: true
+          schema:
+            $ref: '#/components/schemas/encoding'
+          example: json
+        - name: base64
+          in: query
+          description: Specifies if the message query param is base64 encoded, which may be required for binary data
+          schema:
+            $ref: '#/components/schemas/base64'
+          example: false
+        - name: compression
+          in: query
+          description: Which compression algorithm to use for this request
+          schema:
+            $ref: '#/components/schemas/compression'
+          example: gzip
+        - name: connect
+          in: query
+          description: Define the version of the Connect protocol
+          required: true
+          schema:
+            $ref: '#/components/schemas/connect'
+          example: v1
+      responses:
+        default:
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/connect.error'
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/listah.v1.ItemServiceReadPropertyTagsResponse'
+    post:
+      tags:
+        - listah.v1.ItemService
+      summary: ReadPropertyTags
+      description: Read Property Tags
+      operationId: listah.v1.ItemService.ReadPropertyTags
+      parameters:
+        - name: Connect-Protocol-Version
+          in: header
+          description: Define the version of the Connect protocol
+          schema:
+            $ref: '#/components/schemas/connect-protocol-version'
+          example: 1
+        - name: Connect-Timeout-Ms
+          in: header
+          description: Define the timeout, in ms
+          schema:
+            $ref: '#/components/schemas/connect-timeout-header'
+          example: 1000
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/listah.v1.ItemServiceReadPropertyTagsRequest'
+        required: true
+      responses:
+        default:
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/connect.error'
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/listah.v1.ItemServiceReadPropertyTagsResponse'
   /listah.v1.ItemService/ReadTag:
     get:
       tags:
@@ -910,9 +1014,6 @@ components:
           type: integer
           title: count
           format: int32
-          description: |-
-            repeated string tags = 4;
-             repeated Tag tag_objs = 8;
         softDelete:
           type: boolean
           title: soft_delete
@@ -947,33 +1048,19 @@ components:
         name:
           type: string
           title: name
-        note:
-          type: string
-          title: note
         tags:
           type: array
           items:
             $ref: '#/components/schemas/listah.v1.Tag'
           title: tags
         props:
-          type: object
+          type: array
+          items:
+            $ref: '#/components/schemas/listah.v1.ItemProp'
           title: props
-          additionalProperties:
-            type: string
-            title: value
         softDelete:
           type: boolean
           title: soft_delete
-        tagObjs:
-          type: array
-          items:
-            $ref: '#/components/schemas/listah.v1.Tag'
-          title: tag_objs
-        propObjs:
-          type: array
-          items:
-            $ref: '#/components/schemas/listah.v1.MapObj'
-          title: prop_objs
         suspension:
           type: integer
           title: suspension
@@ -985,6 +1072,17 @@ components:
           title: updated_at
           $ref: '#/components/schemas/google.protobuf.Timestamp'
       title: Item
+      additionalProperties: false
+    listah.v1.ItemProp:
+      type: object
+      properties:
+        key:
+          type: string
+          title: key
+        value:
+          type: string
+          title: value
+      title: ItemProp
       additionalProperties: false
     listah.v1.ItemServiceReadFilterRequest:
       type: object
@@ -1068,6 +1166,37 @@ components:
           title: pagination
           $ref: '#/components/schemas/listah.v1.Pagination'
       title: ItemServiceReadItemResponse
+      additionalProperties: false
+    listah.v1.ItemServiceReadPropertyTagsRequest:
+      type: object
+      properties:
+        query:
+          title: query
+          $ref: '#/components/schemas/listah.v1.ReadQuery'
+        pagination:
+          title: pagination
+          $ref: '#/components/schemas/listah.v1.Pagination'
+      title: ItemServiceReadPropertyTagsRequest
+      additionalProperties: false
+      description: Property Tag Messages
+    listah.v1.ItemServiceReadPropertyTagsResponse:
+      type: object
+      properties:
+        prop:
+          type: string
+          title: prop
+        tags:
+          type: array
+          items:
+            $ref: '#/components/schemas/listah.v1.Tag'
+          title: tags
+        query:
+          title: query
+          $ref: '#/components/schemas/listah.v1.ReadQuery'
+        pagination:
+          title: pagination
+          $ref: '#/components/schemas/listah.v1.Pagination'
+      title: ItemServiceReadPropertyTagsResponse
       additionalProperties: false
     listah.v1.ItemServiceReadTagPropertyRequest:
       type: object

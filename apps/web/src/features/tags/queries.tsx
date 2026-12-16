@@ -19,6 +19,7 @@ import type {
 } from '@/app-types';
 import {
   getTag,
+  getTagSummary,
   getTagProperty,
   postTag,
   QueryStaleTime,
@@ -43,6 +44,21 @@ export function tagGroupOptions(opts: IReadRequest) {
 
 export function useViewTagsQuery(opts: IReadRequest): UseQueryResult<ITagReadResponse> {
   return useQuery(tagGroupOptions(opts))
+}
+
+
+export function tagSummaryGroupOptions(opts: IReadRequest) {
+  return queryOptions({
+    queryKey: ["tag-summary", opts],
+    queryFn: () => getTagSummary(opts),
+    staleTime: QueryStaleTime,
+    enabled: !!opts?.query?.userId,
+    placeholderData: keepPreviousData,
+  })
+}
+
+export function useViewTagsSummaryQuery(opts: IReadRequest): UseQueryResult<ITagReadResponse> {
+  return useQuery(tagSummaryGroupOptions(opts))
 }
 
 

@@ -21,18 +21,14 @@ import {
   ViewTags,
   ViewTagShell,
   ViewTagsProvider,
+  ViewTagsSummaryProvider,
   UpdateTags,
   UpdateTagsProvider,
   UpdateItems,
   UpdateItemsProvider,
   CreateNewProvider,
 
-  // useViewTags,
-  // FormContext,
-  // PagingContext,
-  // useUpdateTags,
   // SearchItemsProvider,
-  //
 } from "@/features";
 
 
@@ -51,11 +47,13 @@ export function Tags(): ReactNode {
 
       {/* Main Page Content */}
       <CreateNewProvider>
-        <ViewTagsProvider>
-          <ViewTagShell>
-            <ViewTags />
-          </ViewTagShell>
-        </ViewTagsProvider>
+        <ViewTagsSummaryProvider>
+          <ViewTagsProvider>
+            <ViewTagShell>
+              <ViewTags />
+            </ViewTagShell>
+          </ViewTagsProvider>
+        </ViewTagsSummaryProvider>
       </CreateNewProvider>
     </PageShell >
   );

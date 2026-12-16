@@ -8,6 +8,7 @@ databaseChangeLog:
       preconditions:
         - onFail: MARK_RAN # Options: HALT, CONTINUE, MARK_RAN, WARN
           not:
+            # Filters
             - uniqueConstraintExists:
                 constraintName: unique_filters_userid_id_name
                 schemaName: apps
@@ -16,7 +17,25 @@ databaseChangeLog:
                 constraintName: unique_filters_name_userid
                 schemaName: apps
                 tableName: filters
+            - uniqueConstraintExists:
+                constraintName: unique_filters_id_userid
+                schemaName: apps
+                tableName: filters
+            # Filter Tags
+            - uniqueConstraintExists:
+                constraintName: unique_filtertags_userid_filterid_tagid
+                schemaName: apps
+                tableName: filter_tags
+            - foreignKeyConstraintExists:
+                constraintName: fk_filtertags_filterid
+                schemaName: apps
+                tableName: filter_tags
+            - foreignKeyConstraintExists:
+                constraintName: fk_filtertags_tagid
+                schemaName: apps
+                tableName: filter_tags
       changes:
+        # Filters
         - createTable:
             schemaName: apps
             tableName: filters
@@ -39,16 +58,16 @@ databaseChangeLog:
                   constraints:
                     nullable: false
               - column:
-                  name: is_active
+                  name: soft_delete
                   type: boolean
-                  defaultValueBoolean: true
+                  defaultValueBoolean: false
               - column:
                   name: updated_by
                   type: varchar
                   defaultValue: api
               - column:
                   name: updated_at
-                  type: timestamp
+                  type: timestamptz
                   defaultValueComputed: CURRENT_TIMESTAMP
 
         - addUniqueConstraint:
@@ -64,3 +83,69 @@ databaseChangeLog:
             schemaName: apps
             tableName: filters
             validate: true
+
+        - addUniqueConstraint:
+            columnNames: id, user_id
+            constraintName: unique_filters_id_userid
+            schemaName: apps
+            tableName: filters
+            validate: true
+
+
+
+        # Filter Tags
+        - createTable:
+            schemaName: apps
+            tableName: filter_tags
+            ifNotExists: true
+            columns:
+              - column:
+                  name: filter_id
+                  type: varchar
+                  constraints:
+                    nullable: false
+              - column:
+                  name: user_id
+                  type: varchar
+                  constraints:
+                    nullable: false
+              - column:
+                  name: tag_id
+                  type: varchar
+                  constraints:
+                    nullable: false
+              - column:
+                  name: is_active
+                  type: boolean
+                  defaultValueBoolean: true
+
+        - addUniqueConstraint:
+            columnNames: user_id, filter_id, tag_id
+            constraintName: unique_filtertags_userid_filterid_tagid
+            schemaName: apps
+            tableName: filter_tags
+            validate: true
+
+        - addForeignKeyConstraint:
+            baseTableName: filter_tags
+            baseTableSchemaName: apps
+            baseColumnNames: filter_id
+            constraintName: fk_filtertags_filterid
+            referencedTableName: filters
+            referencedTableSchemaName: apps
+            referencedColumnNames: id
+            onDelete: CASCADE
+            onUpdate: CASCADE
+            validate:  true
+
+        - addForeignKeyConstraint:
+            baseTableName: filter_tags
+            baseTableSchemaName: apps
+            baseColumnNames: tag_id
+            constraintName: fk_filtertags_tagid
+            referencedTableName: tags
+            referencedTableSchemaName: apps
+            referencedColumnNames: id
+            onDelete: CASCADE
+            onUpdate: CASCADE
+            validate:  true

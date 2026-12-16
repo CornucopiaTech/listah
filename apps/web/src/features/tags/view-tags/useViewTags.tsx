@@ -36,7 +36,8 @@ import {
   Pagination,
 } from '@/app-types';
 import {
-  useViewTagsQuery
+  useViewTagsQuery,
+  useViewTagsSummaryQuery,
 } from '../queries';
 import {
   encodeState,
@@ -67,6 +68,14 @@ export type IViewTagsContext = {
   toggleSelectAll: () => void,
 }
 
+export type IViewTagsSummaryContext = {
+  summary: ITag[],
+  pagination: Pagination,
+  isPending: boolean,
+  isError: boolean,
+  error: Error | null,
+}
+
 
 const ViewTagsContext = createContext<IViewTagsContext | undefined>(undefined);
 
@@ -74,6 +83,16 @@ export function useViewTags() {
   const context = useContext(ViewTagsContext);
   if (!context) {
     throw new Error('useViewTags must be used within a ViewTagsProvider');
+  }
+  return context;
+}
+
+const ViewTagsSummaryContext = createContext<IViewTagsSummaryContext | undefined>(undefined);
+
+export function useViewTagsSummary() {
+  const context = useContext(ViewTagsSummaryContext);
+  if (!context) {
+    throw new Error('useViewTagsSummary must be used within a ViewTagsSummaryProvider');
   }
   return context;
 }
@@ -99,11 +118,14 @@ export function ViewTagsProvider({ children }: { children: ReactNode }) {
   const { data, isPending, isError, error, }: UseQueryResult<ITagReadResponse> = useViewTagsQuery(opts);
   const servertags = data?.tags ?? []
   const tags = servertags.map(
-    (v: ITag) => ({ ...v, tempUpdatedAt: new Date(v.updatedAt) })
+    (v: ITag) => ({
+      ...v, rawUpdatedAt: v.updatedAt, tempUpdatedAt: new Date(v.updatedAt)
+    })
   ).map(
     (v: ITag) => ({
       ...v,
-      updatedAt: `${v.tempUpdatedAt?.getFullYear()}-${String(v.tempUpdatedAt?.getMonth()).padStart(2, '0')}-${String(v.tempUpdatedAt?.getDay()).padStart(2, '0')}`
+      // @ts-ignore
+      updatedAt: `${v.tempUpdatedAt?.getFullYear()}-${String(1 + v.tempUpdatedAt?.getMonth()).padStart(2, '0')}-${String(v.tempUpdatedAt?.getDate()).padStart(2, '0')}`
     })
   );
   const paginationObj = data?.pagination ? data.pagination : urlPagination ? urlPagination : DefaultPagination;
@@ -208,4 +230,33 @@ export function ViewTagsProvider({ children }: { children: ReactNode }) {
   } as unknown as IViewTagsContext), [opts]);
 
   return <ViewTagsContext.Provider value={contextValue}> {children} </ViewTagsContext.Provider>
+}
+
+export function ViewTagsSummaryProvider({ children }: { children: ReactNode }) {
+  const { user } = useUser();
+  const routeApi = getRouteApi("/tags");
+  const { query: urlQuery, pagination: urlPagination } = decodeState(routeApi.useSearch({ select: (search) => search.p, })) as unknown as IReadRequest;
+  const opts = {
+    pagination: { ...urlPagination },
+    query: { ...urlQuery, userId: user?.id ?? "", },
+  };
+
+  const { data, isPending, isError, error, }: UseQueryResult<ITagReadResponse> = useViewTagsSummaryQuery(opts);
+  const servertags = data?.tags ?? []
+  const summary = servertags.map(i => i);
+  const paginationObj = data?.pagination ? data.pagination : urlPagination ? urlPagination : DefaultPagination;
+  const pagination = new Pagination(paginationObj);
+
+
+
+
+  const contextValue = useMemo(() => ({
+    summary,
+    pagination,
+    isPending,
+    isError,
+    error,
+  } as unknown as IViewTagsSummaryContext), [opts]);
+
+  return <ViewTagsSummaryContext.Provider value={contextValue}> {children} </ViewTagsSummaryContext.Provider>
 }

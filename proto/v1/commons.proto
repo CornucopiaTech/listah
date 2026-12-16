@@ -20,9 +20,14 @@ message Tag {
   string name = 3;
   repeated string props = 4;
   int32 count = 5;
-  bool soft_delete = 7;
+  bool soft_delete = 6;
   string updated_by = 500;
   google.protobuf.Timestamp updated_at = 501;
+}
+
+message PropertyTag {
+  string prop = 1;
+  repeated Tag tags = 2;
 }
 
 // message TagProperty1 {
@@ -48,16 +53,19 @@ message StringList {
 message TagPropertyMap {
   map<string,StringList> value = 1;
 }
+
+message ItemProp {
+  string key = 1;
+  string value = 2;
+}
+
 message Item {
   string id = 1;
   string user_id = 2;
   string name = 3;
-  string note = 4;
-  repeated Tag tags = 5;
-  map<string,string> props = 6;
-  bool soft_delete = 7;
-  repeated Tag tag_objs = 8;
-  repeated MapObj prop_objs = 9;
+  repeated Tag tags = 4;
+  repeated ItemProp props = 5;
+  bool soft_delete = 6;
   int32 suspension = 10;
   string updated_by = 500;
   google.protobuf.Timestamp updated_at = 501;
@@ -68,10 +76,8 @@ message Filter {
   string user_id = 2;
   string name = 3;
   repeated Tag tags = 4;
-  // repeated string tags = 4;
-  // repeated Tag tag_objs = 8;
   int32 count = 5;
-  bool soft_delete = 7;
+  bool soft_delete = 6;
   string updated_by = 500;
   google.protobuf.Timestamp updated_at = 501;
 }

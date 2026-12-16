@@ -7,22 +7,10 @@ databaseChangeLog:
         file: migrations/apps_tags_0.0.yaml
         relativeToChangelogFile: true
     - include:
-        file: migrations/apps_tag_props_0.0.yaml
-        relativeToChangelogFile: true
-    - include:
         file: migrations/apps_items_0.0.yaml
         relativeToChangelogFile: true
     - include:
-        file: migrations/apps_item_props_0.0.yaml
-        relativeToChangelogFile: true
-    - include:
-        file: migrations/apps_item_tags_0.0.yaml
-        relativeToChangelogFile: true
-    - include:
         file: migrations/apps_filters_0.0.yaml
-        relativeToChangelogFile: true
-    - include:
-        file: migrations/apps_filter_tags_0.0.yaml
         relativeToChangelogFile: true
     - include:
         file: migrations/instrumentation_0.0.yaml

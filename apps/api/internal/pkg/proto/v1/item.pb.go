@@ -665,6 +665,127 @@ func (x *ItemServiceReadTagPropertyResponse) GetPagination() *Pagination {
 	return nil
 }
 
+// Property Tag Messages
+type ItemServiceReadPropertyTagsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Query         *ReadQuery             `protobuf:"bytes,500,opt,name=query,proto3" json:"query,omitempty"`
+	Pagination    *Pagination            `protobuf:"bytes,501,opt,name=pagination,proto3" json:"pagination,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ItemServiceReadPropertyTagsRequest) Reset() {
+	*x = ItemServiceReadPropertyTagsRequest{}
+	mi := &file_v1_item_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ItemServiceReadPropertyTagsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ItemServiceReadPropertyTagsRequest) ProtoMessage() {}
+
+func (x *ItemServiceReadPropertyTagsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_v1_item_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ItemServiceReadPropertyTagsRequest.ProtoReflect.Descriptor instead.
+func (*ItemServiceReadPropertyTagsRequest) Descriptor() ([]byte, []int) {
+	return file_v1_item_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *ItemServiceReadPropertyTagsRequest) GetQuery() *ReadQuery {
+	if x != nil {
+		return x.Query
+	}
+	return nil
+}
+
+func (x *ItemServiceReadPropertyTagsRequest) GetPagination() *Pagination {
+	if x != nil {
+		return x.Pagination
+	}
+	return nil
+}
+
+type ItemServiceReadPropertyTagsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Prop          string                 `protobuf:"bytes,1,opt,name=prop,proto3" json:"prop,omitempty"`
+	Tags          []*Tag                 `protobuf:"bytes,2,rep,name=tags,proto3" json:"tags,omitempty"`
+	Query         *ReadQuery             `protobuf:"bytes,500,opt,name=query,proto3" json:"query,omitempty"`
+	Pagination    *Pagination            `protobuf:"bytes,501,opt,name=pagination,proto3" json:"pagination,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ItemServiceReadPropertyTagsResponse) Reset() {
+	*x = ItemServiceReadPropertyTagsResponse{}
+	mi := &file_v1_item_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ItemServiceReadPropertyTagsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ItemServiceReadPropertyTagsResponse) ProtoMessage() {}
+
+func (x *ItemServiceReadPropertyTagsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_v1_item_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ItemServiceReadPropertyTagsResponse.ProtoReflect.Descriptor instead.
+func (*ItemServiceReadPropertyTagsResponse) Descriptor() ([]byte, []int) {
+	return file_v1_item_proto_rawDescGZIP(), []int{13}
+}
+
+func (x *ItemServiceReadPropertyTagsResponse) GetProp() string {
+	if x != nil {
+		return x.Prop
+	}
+	return ""
+}
+
+func (x *ItemServiceReadPropertyTagsResponse) GetTags() []*Tag {
+	if x != nil {
+		return x.Tags
+	}
+	return nil
+}
+
+func (x *ItemServiceReadPropertyTagsResponse) GetQuery() *ReadQuery {
+	if x != nil {
+		return x.Query
+	}
+	return nil
+}
+
+func (x *ItemServiceReadPropertyTagsResponse) GetPagination() *Pagination {
+	if x != nil {
+		return x.Pagination
+	}
+	return nil
+}
+
 // Filter Messages
 type ItemServiceReadFilterRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -676,7 +797,7 @@ type ItemServiceReadFilterRequest struct {
 
 func (x *ItemServiceReadFilterRequest) Reset() {
 	*x = ItemServiceReadFilterRequest{}
-	mi := &file_v1_item_proto_msgTypes[12]
+	mi := &file_v1_item_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -688,7 +809,7 @@ func (x *ItemServiceReadFilterRequest) String() string {
 func (*ItemServiceReadFilterRequest) ProtoMessage() {}
 
 func (x *ItemServiceReadFilterRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_v1_item_proto_msgTypes[12]
+	mi := &file_v1_item_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -701,7 +822,7 @@ func (x *ItemServiceReadFilterRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ItemServiceReadFilterRequest.ProtoReflect.Descriptor instead.
 func (*ItemServiceReadFilterRequest) Descriptor() ([]byte, []int) {
-	return file_v1_item_proto_rawDescGZIP(), []int{12}
+	return file_v1_item_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *ItemServiceReadFilterRequest) GetQuery() *ReadQuery {
@@ -729,7 +850,7 @@ type ItemServiceReadFilterResponse struct {
 
 func (x *ItemServiceReadFilterResponse) Reset() {
 	*x = ItemServiceReadFilterResponse{}
-	mi := &file_v1_item_proto_msgTypes[13]
+	mi := &file_v1_item_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -741,7 +862,7 @@ func (x *ItemServiceReadFilterResponse) String() string {
 func (*ItemServiceReadFilterResponse) ProtoMessage() {}
 
 func (x *ItemServiceReadFilterResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_v1_item_proto_msgTypes[13]
+	mi := &file_v1_item_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -754,7 +875,7 @@ func (x *ItemServiceReadFilterResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ItemServiceReadFilterResponse.ProtoReflect.Descriptor instead.
 func (*ItemServiceReadFilterResponse) Descriptor() ([]byte, []int) {
-	return file_v1_item_proto_rawDescGZIP(), []int{13}
+	return file_v1_item_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *ItemServiceReadFilterResponse) GetFilters() []*Filter {
@@ -788,7 +909,7 @@ type ItemServiceReadFilterSummaryRequest struct {
 
 func (x *ItemServiceReadFilterSummaryRequest) Reset() {
 	*x = ItemServiceReadFilterSummaryRequest{}
-	mi := &file_v1_item_proto_msgTypes[14]
+	mi := &file_v1_item_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -800,7 +921,7 @@ func (x *ItemServiceReadFilterSummaryRequest) String() string {
 func (*ItemServiceReadFilterSummaryRequest) ProtoMessage() {}
 
 func (x *ItemServiceReadFilterSummaryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_v1_item_proto_msgTypes[14]
+	mi := &file_v1_item_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -813,7 +934,7 @@ func (x *ItemServiceReadFilterSummaryRequest) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use ItemServiceReadFilterSummaryRequest.ProtoReflect.Descriptor instead.
 func (*ItemServiceReadFilterSummaryRequest) Descriptor() ([]byte, []int) {
-	return file_v1_item_proto_rawDescGZIP(), []int{14}
+	return file_v1_item_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *ItemServiceReadFilterSummaryRequest) GetQuery() *ReadQuery {
@@ -841,7 +962,7 @@ type ItemServiceReadFilterSummaryResponse struct {
 
 func (x *ItemServiceReadFilterSummaryResponse) Reset() {
 	*x = ItemServiceReadFilterSummaryResponse{}
-	mi := &file_v1_item_proto_msgTypes[15]
+	mi := &file_v1_item_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -853,7 +974,7 @@ func (x *ItemServiceReadFilterSummaryResponse) String() string {
 func (*ItemServiceReadFilterSummaryResponse) ProtoMessage() {}
 
 func (x *ItemServiceReadFilterSummaryResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_v1_item_proto_msgTypes[15]
+	mi := &file_v1_item_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -866,7 +987,7 @@ func (x *ItemServiceReadFilterSummaryResponse) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use ItemServiceReadFilterSummaryResponse.ProtoReflect.Descriptor instead.
 func (*ItemServiceReadFilterSummaryResponse) Descriptor() ([]byte, []int) {
-	return file_v1_item_proto_rawDescGZIP(), []int{15}
+	return file_v1_item_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *ItemServiceReadFilterSummaryResponse) GetFilters() []*Filter {
@@ -899,7 +1020,7 @@ type ItemServiceUpsertFilterRequest struct {
 
 func (x *ItemServiceUpsertFilterRequest) Reset() {
 	*x = ItemServiceUpsertFilterRequest{}
-	mi := &file_v1_item_proto_msgTypes[16]
+	mi := &file_v1_item_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -911,7 +1032,7 @@ func (x *ItemServiceUpsertFilterRequest) String() string {
 func (*ItemServiceUpsertFilterRequest) ProtoMessage() {}
 
 func (x *ItemServiceUpsertFilterRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_v1_item_proto_msgTypes[16]
+	mi := &file_v1_item_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -924,7 +1045,7 @@ func (x *ItemServiceUpsertFilterRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ItemServiceUpsertFilterRequest.ProtoReflect.Descriptor instead.
 func (*ItemServiceUpsertFilterRequest) Descriptor() ([]byte, []int) {
-	return file_v1_item_proto_rawDescGZIP(), []int{16}
+	return file_v1_item_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *ItemServiceUpsertFilterRequest) GetFilters() []*Filter {
@@ -943,7 +1064,7 @@ type ItemServiceUpsertFilterResponse struct {
 
 func (x *ItemServiceUpsertFilterResponse) Reset() {
 	*x = ItemServiceUpsertFilterResponse{}
-	mi := &file_v1_item_proto_msgTypes[17]
+	mi := &file_v1_item_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -955,7 +1076,7 @@ func (x *ItemServiceUpsertFilterResponse) String() string {
 func (*ItemServiceUpsertFilterResponse) ProtoMessage() {}
 
 func (x *ItemServiceUpsertFilterResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_v1_item_proto_msgTypes[17]
+	mi := &file_v1_item_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -968,7 +1089,7 @@ func (x *ItemServiceUpsertFilterResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ItemServiceUpsertFilterResponse.ProtoReflect.Descriptor instead.
 func (*ItemServiceUpsertFilterResponse) Descriptor() ([]byte, []int) {
-	return file_v1_item_proto_rawDescGZIP(), []int{17}
+	return file_v1_item_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *ItemServiceUpsertFilterResponse) GetFilterIds() []string {
@@ -1046,7 +1167,19 @@ const file_v1_item_proto_rawDesc = "" +
 	"\n" +
 	"PropsEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12+\n" +
-	"\x05value\x18\x02 \x01(\v2\x15.listah.v1.StringListR\x05value:\x028\x01\"\x83\x01\n" +
+	"\x05value\x18\x02 \x01(\v2\x15.listah.v1.StringListR\x05value:\x028\x01\"\x89\x01\n" +
+	"\"ItemServiceReadPropertyTagsRequest\x12+\n" +
+	"\x05query\x18\xf4\x03 \x01(\v2\x14.listah.v1.ReadQueryR\x05query\x126\n" +
+	"\n" +
+	"pagination\x18\xf5\x03 \x01(\v2\x15.listah.v1.PaginationR\n" +
+	"pagination\"\xc2\x01\n" +
+	"#ItemServiceReadPropertyTagsResponse\x12\x12\n" +
+	"\x04prop\x18\x01 \x01(\tR\x04prop\x12\"\n" +
+	"\x04tags\x18\x02 \x03(\v2\x0e.listah.v1.TagR\x04tags\x12+\n" +
+	"\x05query\x18\xf4\x03 \x01(\v2\x14.listah.v1.ReadQueryR\x05query\x126\n" +
+	"\n" +
+	"pagination\x18\xf5\x03 \x01(\v2\x15.listah.v1.PaginationR\n" +
+	"pagination\"\x83\x01\n" +
 	"\x1cItemServiceReadFilterRequest\x12+\n" +
 	"\x05query\x18\xf4\x03 \x01(\v2\x14.listah.v1.ReadQueryR\x05query\x126\n" +
 	"\n" +
@@ -1073,12 +1206,13 @@ const file_v1_item_proto_rawDesc = "" +
 	"\afilters\x18\x01 \x03(\v2\x11.listah.v1.FilterR\afilters\"@\n" +
 	"\x1fItemServiceUpsertFilterResponse\x12\x1d\n" +
 	"\n" +
-	"filter_ids\x18\x01 \x03(\tR\tfilterIds2\xe0\b\n" +
+	"filter_ids\x18\x01 \x03(\tR\tfilterIds2\xf0\t\n" +
 	"\vItemService\x12l\n" +
 	"\bReadItem\x12%.listah.v1.ItemServiceReadItemRequest\x1a&.listah.v1.ItemServiceReadItemResponse\"\x11\xbaG\v\x1a\tRead Item\x90\x02\x01\x12q\n" +
 	"\n" +
 	"UpsertItem\x12'.listah.v1.ItemServiceUpsertItemRequest\x1a(.listah.v1.ItemServiceUpsertItemResponse\"\x10\xbaG\r\x1a\vUpsert Item\x12\x89\x01\n" +
-	"\x0fReadTagProperty\x12,.listah.v1.ItemServiceReadTagPropertyRequest\x1a-.listah.v1.ItemServiceReadTagPropertyResponse\"\x19\xbaG\x13\x1a\x11Read Tag Property\x90\x02\x01\x12h\n" +
+	"\x0fReadTagProperty\x12,.listah.v1.ItemServiceReadTagPropertyRequest\x1a-.listah.v1.ItemServiceReadTagPropertyResponse\"\x19\xbaG\x13\x1a\x11Read Tag Property\x90\x02\x01\x12\x8d\x01\n" +
+	"\x10ReadPropertyTags\x12-.listah.v1.ItemServiceReadPropertyTagsRequest\x1a..listah.v1.ItemServiceReadPropertyTagsResponse\"\x1a\xbaG\x14\x1a\x12Read Property Tags\x90\x02\x01\x12h\n" +
 	"\aReadTag\x12$.listah.v1.ItemServiceReadTagRequest\x1a%.listah.v1.ItemServiceReadTagResponse\"\x10\xbaG\n" +
 	"\x1a\bRead Tag\x90\x02\x01\x12\x85\x01\n" +
 	"\x0eReadTagSummary\x12+.listah.v1.ItemServiceReadTagSummaryRequest\x1a,.listah.v1.ItemServiceReadTagSummaryResponse\"\x18\xbaG\x12\x1a\x10Read Tag Summary\x90\x02\x01\x12m\n" +
@@ -1101,7 +1235,7 @@ func file_v1_item_proto_rawDescGZIP() []byte {
 	return file_v1_item_proto_rawDescData
 }
 
-var file_v1_item_proto_msgTypes = make([]protoimpl.MessageInfo, 21)
+var file_v1_item_proto_msgTypes = make([]protoimpl.MessageInfo, 23)
 var file_v1_item_proto_goTypes = []any{
 	(*ItemServiceReadItemRequest)(nil),           // 0: listah.v1.ItemServiceReadItemRequest
 	(*ItemServiceReadItemResponse)(nil),          // 1: listah.v1.ItemServiceReadItemResponse
@@ -1115,84 +1249,93 @@ var file_v1_item_proto_goTypes = []any{
 	(*ItemServiceUpsertTagResponse)(nil),         // 9: listah.v1.ItemServiceUpsertTagResponse
 	(*ItemServiceReadTagPropertyRequest)(nil),    // 10: listah.v1.ItemServiceReadTagPropertyRequest
 	(*ItemServiceReadTagPropertyResponse)(nil),   // 11: listah.v1.ItemServiceReadTagPropertyResponse
-	(*ItemServiceReadFilterRequest)(nil),         // 12: listah.v1.ItemServiceReadFilterRequest
-	(*ItemServiceReadFilterResponse)(nil),        // 13: listah.v1.ItemServiceReadFilterResponse
-	(*ItemServiceReadFilterSummaryRequest)(nil),  // 14: listah.v1.ItemServiceReadFilterSummaryRequest
-	(*ItemServiceReadFilterSummaryResponse)(nil), // 15: listah.v1.ItemServiceReadFilterSummaryResponse
-	(*ItemServiceUpsertFilterRequest)(nil),       // 16: listah.v1.ItemServiceUpsertFilterRequest
-	(*ItemServiceUpsertFilterResponse)(nil),      // 17: listah.v1.ItemServiceUpsertFilterResponse
-	nil,                                          // 18: listah.v1.ItemServiceReadTagResponse.TagidPropMapEntry
-	nil,                                          // 19: listah.v1.ItemServiceReadTagSummaryResponse.TagidPropMapEntry
-	nil,                                          // 20: listah.v1.ItemServiceReadTagPropertyResponse.PropsEntry
-	(*ReadQuery)(nil),                            // 21: listah.v1.ReadQuery
-	(*Pagination)(nil),                           // 22: listah.v1.Pagination
-	(*Item)(nil),                                 // 23: listah.v1.Item
-	(*Tag)(nil),                                  // 24: listah.v1.Tag
-	(*Filter)(nil),                               // 25: listah.v1.Filter
-	(*StringList)(nil),                           // 26: listah.v1.StringList
+	(*ItemServiceReadPropertyTagsRequest)(nil),   // 12: listah.v1.ItemServiceReadPropertyTagsRequest
+	(*ItemServiceReadPropertyTagsResponse)(nil),  // 13: listah.v1.ItemServiceReadPropertyTagsResponse
+	(*ItemServiceReadFilterRequest)(nil),         // 14: listah.v1.ItemServiceReadFilterRequest
+	(*ItemServiceReadFilterResponse)(nil),        // 15: listah.v1.ItemServiceReadFilterResponse
+	(*ItemServiceReadFilterSummaryRequest)(nil),  // 16: listah.v1.ItemServiceReadFilterSummaryRequest
+	(*ItemServiceReadFilterSummaryResponse)(nil), // 17: listah.v1.ItemServiceReadFilterSummaryResponse
+	(*ItemServiceUpsertFilterRequest)(nil),       // 18: listah.v1.ItemServiceUpsertFilterRequest
+	(*ItemServiceUpsertFilterResponse)(nil),      // 19: listah.v1.ItemServiceUpsertFilterResponse
+	nil,                                          // 20: listah.v1.ItemServiceReadTagResponse.TagidPropMapEntry
+	nil,                                          // 21: listah.v1.ItemServiceReadTagSummaryResponse.TagidPropMapEntry
+	nil,                                          // 22: listah.v1.ItemServiceReadTagPropertyResponse.PropsEntry
+	(*ReadQuery)(nil),                            // 23: listah.v1.ReadQuery
+	(*Pagination)(nil),                           // 24: listah.v1.Pagination
+	(*Item)(nil),                                 // 25: listah.v1.Item
+	(*Tag)(nil),                                  // 26: listah.v1.Tag
+	(*Filter)(nil),                               // 27: listah.v1.Filter
+	(*StringList)(nil),                           // 28: listah.v1.StringList
 }
 var file_v1_item_proto_depIdxs = []int32{
-	21, // 0: listah.v1.ItemServiceReadItemRequest.query:type_name -> listah.v1.ReadQuery
-	22, // 1: listah.v1.ItemServiceReadItemRequest.pagination:type_name -> listah.v1.Pagination
-	23, // 2: listah.v1.ItemServiceReadItemResponse.items:type_name -> listah.v1.Item
-	21, // 3: listah.v1.ItemServiceReadItemResponse.query:type_name -> listah.v1.ReadQuery
-	22, // 4: listah.v1.ItemServiceReadItemResponse.pagination:type_name -> listah.v1.Pagination
-	23, // 5: listah.v1.ItemServiceUpsertItemRequest.items:type_name -> listah.v1.Item
-	21, // 6: listah.v1.ItemServiceReadTagRequest.query:type_name -> listah.v1.ReadQuery
-	22, // 7: listah.v1.ItemServiceReadTagRequest.pagination:type_name -> listah.v1.Pagination
-	24, // 8: listah.v1.ItemServiceReadTagResponse.tags:type_name -> listah.v1.Tag
-	18, // 9: listah.v1.ItemServiceReadTagResponse.tagid_prop_map:type_name -> listah.v1.ItemServiceReadTagResponse.TagidPropMapEntry
-	21, // 10: listah.v1.ItemServiceReadTagResponse.query:type_name -> listah.v1.ReadQuery
-	22, // 11: listah.v1.ItemServiceReadTagResponse.pagination:type_name -> listah.v1.Pagination
-	21, // 12: listah.v1.ItemServiceReadTagSummaryRequest.query:type_name -> listah.v1.ReadQuery
-	22, // 13: listah.v1.ItemServiceReadTagSummaryRequest.pagination:type_name -> listah.v1.Pagination
-	24, // 14: listah.v1.ItemServiceReadTagSummaryResponse.tags:type_name -> listah.v1.Tag
-	19, // 15: listah.v1.ItemServiceReadTagSummaryResponse.tagid_prop_map:type_name -> listah.v1.ItemServiceReadTagSummaryResponse.TagidPropMapEntry
-	21, // 16: listah.v1.ItemServiceReadTagSummaryResponse.query:type_name -> listah.v1.ReadQuery
-	22, // 17: listah.v1.ItemServiceReadTagSummaryResponse.pagination:type_name -> listah.v1.Pagination
-	24, // 18: listah.v1.ItemServiceUpsertTagRequest.tags:type_name -> listah.v1.Tag
-	21, // 19: listah.v1.ItemServiceReadTagPropertyRequest.query:type_name -> listah.v1.ReadQuery
-	22, // 20: listah.v1.ItemServiceReadTagPropertyRequest.pagination:type_name -> listah.v1.Pagination
-	20, // 21: listah.v1.ItemServiceReadTagPropertyResponse.props:type_name -> listah.v1.ItemServiceReadTagPropertyResponse.PropsEntry
-	21, // 22: listah.v1.ItemServiceReadTagPropertyResponse.query:type_name -> listah.v1.ReadQuery
-	22, // 23: listah.v1.ItemServiceReadTagPropertyResponse.pagination:type_name -> listah.v1.Pagination
-	21, // 24: listah.v1.ItemServiceReadFilterRequest.query:type_name -> listah.v1.ReadQuery
-	22, // 25: listah.v1.ItemServiceReadFilterRequest.pagination:type_name -> listah.v1.Pagination
-	25, // 26: listah.v1.ItemServiceReadFilterResponse.filters:type_name -> listah.v1.Filter
-	21, // 27: listah.v1.ItemServiceReadFilterResponse.query:type_name -> listah.v1.ReadQuery
-	22, // 28: listah.v1.ItemServiceReadFilterResponse.pagination:type_name -> listah.v1.Pagination
-	21, // 29: listah.v1.ItemServiceReadFilterSummaryRequest.query:type_name -> listah.v1.ReadQuery
-	22, // 30: listah.v1.ItemServiceReadFilterSummaryRequest.pagination:type_name -> listah.v1.Pagination
-	25, // 31: listah.v1.ItemServiceReadFilterSummaryResponse.filters:type_name -> listah.v1.Filter
-	21, // 32: listah.v1.ItemServiceReadFilterSummaryResponse.query:type_name -> listah.v1.ReadQuery
-	22, // 33: listah.v1.ItemServiceReadFilterSummaryResponse.pagination:type_name -> listah.v1.Pagination
-	25, // 34: listah.v1.ItemServiceUpsertFilterRequest.filters:type_name -> listah.v1.Filter
-	26, // 35: listah.v1.ItemServiceReadTagResponse.TagidPropMapEntry.value:type_name -> listah.v1.StringList
-	26, // 36: listah.v1.ItemServiceReadTagSummaryResponse.TagidPropMapEntry.value:type_name -> listah.v1.StringList
-	26, // 37: listah.v1.ItemServiceReadTagPropertyResponse.PropsEntry.value:type_name -> listah.v1.StringList
-	0,  // 38: listah.v1.ItemService.ReadItem:input_type -> listah.v1.ItemServiceReadItemRequest
-	2,  // 39: listah.v1.ItemService.UpsertItem:input_type -> listah.v1.ItemServiceUpsertItemRequest
-	10, // 40: listah.v1.ItemService.ReadTagProperty:input_type -> listah.v1.ItemServiceReadTagPropertyRequest
-	4,  // 41: listah.v1.ItemService.ReadTag:input_type -> listah.v1.ItemServiceReadTagRequest
-	6,  // 42: listah.v1.ItemService.ReadTagSummary:input_type -> listah.v1.ItemServiceReadTagSummaryRequest
-	8,  // 43: listah.v1.ItemService.UpsertTag:input_type -> listah.v1.ItemServiceUpsertTagRequest
-	12, // 44: listah.v1.ItemService.ReadFilter:input_type -> listah.v1.ItemServiceReadFilterRequest
-	14, // 45: listah.v1.ItemService.ReadFilterSummary:input_type -> listah.v1.ItemServiceReadFilterSummaryRequest
-	16, // 46: listah.v1.ItemService.UpsertFilter:input_type -> listah.v1.ItemServiceUpsertFilterRequest
-	1,  // 47: listah.v1.ItemService.ReadItem:output_type -> listah.v1.ItemServiceReadItemResponse
-	3,  // 48: listah.v1.ItemService.UpsertItem:output_type -> listah.v1.ItemServiceUpsertItemResponse
-	11, // 49: listah.v1.ItemService.ReadTagProperty:output_type -> listah.v1.ItemServiceReadTagPropertyResponse
-	5,  // 50: listah.v1.ItemService.ReadTag:output_type -> listah.v1.ItemServiceReadTagResponse
-	7,  // 51: listah.v1.ItemService.ReadTagSummary:output_type -> listah.v1.ItemServiceReadTagSummaryResponse
-	9,  // 52: listah.v1.ItemService.UpsertTag:output_type -> listah.v1.ItemServiceUpsertTagResponse
-	13, // 53: listah.v1.ItemService.ReadFilter:output_type -> listah.v1.ItemServiceReadFilterResponse
-	15, // 54: listah.v1.ItemService.ReadFilterSummary:output_type -> listah.v1.ItemServiceReadFilterSummaryResponse
-	17, // 55: listah.v1.ItemService.UpsertFilter:output_type -> listah.v1.ItemServiceUpsertFilterResponse
-	47, // [47:56] is the sub-list for method output_type
-	38, // [38:47] is the sub-list for method input_type
-	38, // [38:38] is the sub-list for extension type_name
-	38, // [38:38] is the sub-list for extension extendee
-	0,  // [0:38] is the sub-list for field type_name
+	23, // 0: listah.v1.ItemServiceReadItemRequest.query:type_name -> listah.v1.ReadQuery
+	24, // 1: listah.v1.ItemServiceReadItemRequest.pagination:type_name -> listah.v1.Pagination
+	25, // 2: listah.v1.ItemServiceReadItemResponse.items:type_name -> listah.v1.Item
+	23, // 3: listah.v1.ItemServiceReadItemResponse.query:type_name -> listah.v1.ReadQuery
+	24, // 4: listah.v1.ItemServiceReadItemResponse.pagination:type_name -> listah.v1.Pagination
+	25, // 5: listah.v1.ItemServiceUpsertItemRequest.items:type_name -> listah.v1.Item
+	23, // 6: listah.v1.ItemServiceReadTagRequest.query:type_name -> listah.v1.ReadQuery
+	24, // 7: listah.v1.ItemServiceReadTagRequest.pagination:type_name -> listah.v1.Pagination
+	26, // 8: listah.v1.ItemServiceReadTagResponse.tags:type_name -> listah.v1.Tag
+	20, // 9: listah.v1.ItemServiceReadTagResponse.tagid_prop_map:type_name -> listah.v1.ItemServiceReadTagResponse.TagidPropMapEntry
+	23, // 10: listah.v1.ItemServiceReadTagResponse.query:type_name -> listah.v1.ReadQuery
+	24, // 11: listah.v1.ItemServiceReadTagResponse.pagination:type_name -> listah.v1.Pagination
+	23, // 12: listah.v1.ItemServiceReadTagSummaryRequest.query:type_name -> listah.v1.ReadQuery
+	24, // 13: listah.v1.ItemServiceReadTagSummaryRequest.pagination:type_name -> listah.v1.Pagination
+	26, // 14: listah.v1.ItemServiceReadTagSummaryResponse.tags:type_name -> listah.v1.Tag
+	21, // 15: listah.v1.ItemServiceReadTagSummaryResponse.tagid_prop_map:type_name -> listah.v1.ItemServiceReadTagSummaryResponse.TagidPropMapEntry
+	23, // 16: listah.v1.ItemServiceReadTagSummaryResponse.query:type_name -> listah.v1.ReadQuery
+	24, // 17: listah.v1.ItemServiceReadTagSummaryResponse.pagination:type_name -> listah.v1.Pagination
+	26, // 18: listah.v1.ItemServiceUpsertTagRequest.tags:type_name -> listah.v1.Tag
+	23, // 19: listah.v1.ItemServiceReadTagPropertyRequest.query:type_name -> listah.v1.ReadQuery
+	24, // 20: listah.v1.ItemServiceReadTagPropertyRequest.pagination:type_name -> listah.v1.Pagination
+	22, // 21: listah.v1.ItemServiceReadTagPropertyResponse.props:type_name -> listah.v1.ItemServiceReadTagPropertyResponse.PropsEntry
+	23, // 22: listah.v1.ItemServiceReadTagPropertyResponse.query:type_name -> listah.v1.ReadQuery
+	24, // 23: listah.v1.ItemServiceReadTagPropertyResponse.pagination:type_name -> listah.v1.Pagination
+	23, // 24: listah.v1.ItemServiceReadPropertyTagsRequest.query:type_name -> listah.v1.ReadQuery
+	24, // 25: listah.v1.ItemServiceReadPropertyTagsRequest.pagination:type_name -> listah.v1.Pagination
+	26, // 26: listah.v1.ItemServiceReadPropertyTagsResponse.tags:type_name -> listah.v1.Tag
+	23, // 27: listah.v1.ItemServiceReadPropertyTagsResponse.query:type_name -> listah.v1.ReadQuery
+	24, // 28: listah.v1.ItemServiceReadPropertyTagsResponse.pagination:type_name -> listah.v1.Pagination
+	23, // 29: listah.v1.ItemServiceReadFilterRequest.query:type_name -> listah.v1.ReadQuery
+	24, // 30: listah.v1.ItemServiceReadFilterRequest.pagination:type_name -> listah.v1.Pagination
+	27, // 31: listah.v1.ItemServiceReadFilterResponse.filters:type_name -> listah.v1.Filter
+	23, // 32: listah.v1.ItemServiceReadFilterResponse.query:type_name -> listah.v1.ReadQuery
+	24, // 33: listah.v1.ItemServiceReadFilterResponse.pagination:type_name -> listah.v1.Pagination
+	23, // 34: listah.v1.ItemServiceReadFilterSummaryRequest.query:type_name -> listah.v1.ReadQuery
+	24, // 35: listah.v1.ItemServiceReadFilterSummaryRequest.pagination:type_name -> listah.v1.Pagination
+	27, // 36: listah.v1.ItemServiceReadFilterSummaryResponse.filters:type_name -> listah.v1.Filter
+	23, // 37: listah.v1.ItemServiceReadFilterSummaryResponse.query:type_name -> listah.v1.ReadQuery
+	24, // 38: listah.v1.ItemServiceReadFilterSummaryResponse.pagination:type_name -> listah.v1.Pagination
+	27, // 39: listah.v1.ItemServiceUpsertFilterRequest.filters:type_name -> listah.v1.Filter
+	28, // 40: listah.v1.ItemServiceReadTagResponse.TagidPropMapEntry.value:type_name -> listah.v1.StringList
+	28, // 41: listah.v1.ItemServiceReadTagSummaryResponse.TagidPropMapEntry.value:type_name -> listah.v1.StringList
+	28, // 42: listah.v1.ItemServiceReadTagPropertyResponse.PropsEntry.value:type_name -> listah.v1.StringList
+	0,  // 43: listah.v1.ItemService.ReadItem:input_type -> listah.v1.ItemServiceReadItemRequest
+	2,  // 44: listah.v1.ItemService.UpsertItem:input_type -> listah.v1.ItemServiceUpsertItemRequest
+	10, // 45: listah.v1.ItemService.ReadTagProperty:input_type -> listah.v1.ItemServiceReadTagPropertyRequest
+	12, // 46: listah.v1.ItemService.ReadPropertyTags:input_type -> listah.v1.ItemServiceReadPropertyTagsRequest
+	4,  // 47: listah.v1.ItemService.ReadTag:input_type -> listah.v1.ItemServiceReadTagRequest
+	6,  // 48: listah.v1.ItemService.ReadTagSummary:input_type -> listah.v1.ItemServiceReadTagSummaryRequest
+	8,  // 49: listah.v1.ItemService.UpsertTag:input_type -> listah.v1.ItemServiceUpsertTagRequest
+	14, // 50: listah.v1.ItemService.ReadFilter:input_type -> listah.v1.ItemServiceReadFilterRequest
+	16, // 51: listah.v1.ItemService.ReadFilterSummary:input_type -> listah.v1.ItemServiceReadFilterSummaryRequest
+	18, // 52: listah.v1.ItemService.UpsertFilter:input_type -> listah.v1.ItemServiceUpsertFilterRequest
+	1,  // 53: listah.v1.ItemService.ReadItem:output_type -> listah.v1.ItemServiceReadItemResponse
+	3,  // 54: listah.v1.ItemService.UpsertItem:output_type -> listah.v1.ItemServiceUpsertItemResponse
+	11, // 55: listah.v1.ItemService.ReadTagProperty:output_type -> listah.v1.ItemServiceReadTagPropertyResponse
+	13, // 56: listah.v1.ItemService.ReadPropertyTags:output_type -> listah.v1.ItemServiceReadPropertyTagsResponse
+	5,  // 57: listah.v1.ItemService.ReadTag:output_type -> listah.v1.ItemServiceReadTagResponse
+	7,  // 58: listah.v1.ItemService.ReadTagSummary:output_type -> listah.v1.ItemServiceReadTagSummaryResponse
+	9,  // 59: listah.v1.ItemService.UpsertTag:output_type -> listah.v1.ItemServiceUpsertTagResponse
+	15, // 60: listah.v1.ItemService.ReadFilter:output_type -> listah.v1.ItemServiceReadFilterResponse
+	17, // 61: listah.v1.ItemService.ReadFilterSummary:output_type -> listah.v1.ItemServiceReadFilterSummaryResponse
+	19, // 62: listah.v1.ItemService.UpsertFilter:output_type -> listah.v1.ItemServiceUpsertFilterResponse
+	53, // [53:63] is the sub-list for method output_type
+	43, // [43:53] is the sub-list for method input_type
+	43, // [43:43] is the sub-list for extension type_name
+	43, // [43:43] is the sub-list for extension extendee
+	0,  // [0:43] is the sub-list for field type_name
 }
 
 func init() { file_v1_item_proto_init() }
@@ -1207,7 +1350,7 @@ func file_v1_item_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_v1_item_proto_rawDesc), len(file_v1_item_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   21,
+			NumMessages:   23,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

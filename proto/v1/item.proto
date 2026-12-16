@@ -74,6 +74,20 @@ message ItemServiceReadTagPropertyResponse {
 }
 
 
+// Property Tag Messages
+message ItemServiceReadPropertyTagsRequest {
+  ReadQuery query = 500;
+  Pagination pagination = 501;
+
+}
+message ItemServiceReadPropertyTagsResponse {
+  repeated PropertyTag prop_tags = 1;
+
+  ReadQuery query = 500;
+  Pagination pagination = 501;
+}
+
+
 // Filter Messages
 message ItemServiceReadFilterRequest {
   ReadQuery query = 500;
@@ -115,6 +129,10 @@ service ItemService {
   rpc ReadTagProperty(ItemServiceReadTagPropertyRequest) returns (ItemServiceReadTagPropertyResponse){
     option idempotency_level = NO_SIDE_EFFECTS;
     option (gnostic.openapi.v3.operation).description = "Read Tag Property";
+  }
+  rpc ReadPropertyTags(ItemServiceReadPropertyTagsRequest) returns (ItemServiceReadPropertyTagsResponse){
+    option idempotency_level = NO_SIDE_EFFECTS;
+    option (gnostic.openapi.v3.operation).description = "Read Property Tags";
   }
   rpc ReadTag(ItemServiceReadTagRequest) returns (ItemServiceReadTagResponse){
     option idempotency_level = NO_SIDE_EFFECTS;

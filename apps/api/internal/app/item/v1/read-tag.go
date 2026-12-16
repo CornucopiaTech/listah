@@ -80,21 +80,13 @@ func (s *Server) ReadTagSummary(ctx context.Context, req *connect.Request[pb.Ite
 	}
 
 	readModel := []*model.Tag{}
-	recordCnt, err := s.BunRepo.Tag.Read(ctx, &readModel, sq)
+	recordCnt, err := s.BunRepo.Tag.ReadSummary(ctx, &readModel, sq)
 	if err != nil {
 		return nil, err
 	}
 
-	readIdModel := []model.TagPropertyMapModel{}
-	err = s.BunRepo.Tag.ReadIdProperty(ctx, &readIdModel, sq)
-	if err != nil {
-		return nil, err
-	}
 	// Convert readModel to response proto using the model conversion function
 	rs := model.TagModelListToTagProtoList(readModel)
-
-	// Convert readModel to response proto using the model conversion function
-	ms := model.MapModelToTagPropertyMapProto(readIdModel)
 
 	pg := req.Msg.GetPagination()
 	if pg == nil {
@@ -102,10 +94,9 @@ func (s *Server) ReadTagSummary(ctx context.Context, req *connect.Request[pb.Ite
 	}
 	pg.Volume = int64(recordCnt)
 	resm := &pb.ItemServiceReadTagSummaryResponse{
-		Tags:         rs,
-		TagidPropMap: ms,
-		Query:        req.Msg.GetQuery(),
-		Pagination:   pg,
+		Tags:       rs,
+		Query:      req.Msg.GetQuery(),
+		Pagination: pg,
 	}
 	return connect.NewResponse(resm), nil
 }
@@ -127,22 +118,22 @@ func (s *Server) ReadTagProperty(ctx context.Context, req *connect.Request[pb.It
 	if err != nil {
 		return nil, err
 	}
-
-	readModel := []model.TagPropertyMapModel{}
-	recordCnt, err := s.BunRepo.Tag.ReadProperty(ctx, &readModel, sq)
+	readIdModel := []model.TagPropertyMapModel{}
+	err = s.BunRepo.Tag.ReadIdProperty(ctx, &readIdModel, sq)
 	if err != nil {
 		return nil, err
 	}
+
 	// Convert readModel to response proto using the model conversion function
-	rs := model.TagPropertyModelToTagPropertyMapProto(readModel)
+	ms := model.MapModelToTagPropertyMapProto(readIdModel)
 
 	pg := req.Msg.GetPagination()
 	if pg == nil {
 		pg = model.DefaultPbPagination
 	}
-	pg.Volume = int64(recordCnt)
+
 	resm := &pb.ItemServiceReadTagPropertyResponse{
-		Props:      rs,
+		Props:      ms,
 		Query:      req.Msg.GetQuery(),
 		Pagination: pg,
 	}

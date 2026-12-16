@@ -61,6 +61,7 @@ export const QueryStaleTime = process.env.NODE_ENV === "production" ? 24 * 60 * 
 
 export interface IApiEndpointConfig {
   readTag: string;
+  readTagSummary: string;
   readTagProperty: string;
   readItem: string;
   readFilter: string;
@@ -73,6 +74,7 @@ export interface IApiEndpointConfig {
 export const ApiEndpoints: IApiEndpointConfig = {
   readItem: "listah.v1.ItemService/ReadItem",
   readTag: "listah.v1.ItemService/ReadTag",
+  readTagSummary: "listah.v1.ItemService/ReadTagSummary",
   readTagProperty: "listah.v1.ItemService/ReadTagProperty",
   readFilter: "listah.v1.ItemService/ReadFilter",
   readFilterSummary: "listah.v1.ItemService/ReadFilterSummary",

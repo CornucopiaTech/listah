@@ -16,7 +16,20 @@ databaseChangeLog:
                 constraintName: unique_tags_userid_name
                 schemaName: apps
                 tableName: tags
+            - uniqueConstraintExists:
+                constraintName: unique_tags_userid_id
+                schemaName: apps
+                tableName: tags
+            - uniqueConstraintExists:
+                constraintName: unique_tagprops_userid_tagid_prop
+                schemaName: apps
+                tableName: tag_props
+            - foreignKeyConstraintExists:
+                constraintName: fk_tagprops_tagid
+                schemaName: apps
+                tableName: tag_props
       changes:
+        # Tags
         - createTable:
             schemaName: apps
             tableName: tags
@@ -39,16 +52,16 @@ databaseChangeLog:
                   constraints:
                     nullable: false
               - column:
-                  name: is_active
+                  name: soft_delete
                   type: boolean
-                  defaultValueBoolean: true
+                  defaultValueBoolean: false
               - column:
                   name: updated_by
                   type: varchar
                   defaultValue: api
               - column:
                   name: updated_at
-                  type: timestamp
+                  type: timestamptz
                   defaultValueComputed: CURRENT_TIMESTAMP
 
         - addUniqueConstraint:
@@ -64,3 +77,51 @@ databaseChangeLog:
             schemaName: apps
             tableName: tags
             validate: true
+
+        - addUniqueConstraint:
+            columnNames: user_id, id
+            constraintName: unique_tags_userid_id
+            schemaName: apps
+            tableName: tags
+            validate: true
+
+        # Tag Props
+        - createTable:
+            schemaName: apps
+            tableName: tag_props
+            ifNotExists: true
+            columns:
+              - column:
+                  name: user_id
+                  type: varchar
+                  constraints:
+                    nullable: false
+              - column:
+                  name: tag_id
+                  type: varchar
+                  constraints:
+                    nullable: false
+              - column:
+                  name: prop
+                  type: varchar
+                  constraints:
+                    nullable: false
+
+        - addUniqueConstraint:
+            columnNames: user_id, tag_id, prop
+            constraintName: unique_tagprops_userid_tagid_prop
+            schemaName: apps
+            tableName: tag_props
+            validate: true
+
+        - addForeignKeyConstraint:
+            baseTableName: tag_props
+            baseTableSchemaName: apps
+            baseColumnNames: tag_id
+            constraintName: fk_tagprops_tagid
+            referencedTableName: tags
+            referencedTableSchemaName: apps
+            referencedColumnNames: id
+            onDelete: CASCADE
+            onUpdate: CASCADE
+            validate:  true

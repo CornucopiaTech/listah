@@ -109,7 +109,8 @@ export function ViewFiltersProvider({ children }: { children: ReactNode }) {
   ).map(
     (v: IFilter) => ({
       ...v,
-      updatedAt: `${v.tempUpdatedAt?.getFullYear()}-${String(v.tempUpdatedAt?.getMonth()).padStart(2, '0')}-${String(v.tempUpdatedAt?.getDay()).padStart(2, '0')}`
+      // @ts-ignore
+      updatedAt: `${v.tempUpdatedAt?.getFullYear()}-${String(1 + v.tempUpdatedAt?.getMonth()).padStart(2, '0')}-${String(v.tempUpdatedAt?.getDate()).padStart(2, '0')}`
     })
   );
   const paginationObj = data?.pagination ? data.pagination : urlPagination ? urlPagination : DefaultPagination;

@@ -11,8 +11,9 @@ import (
 	pb "cornucopia/listah/internal/pkg/proto/v1"
 )
 
-var ItemConflictFields = []string{
-	"id", "user_id",
+type ItemProp struct {
+	Key   string
+	Value string
 }
 
 type Item struct {
@@ -20,48 +21,12 @@ type Item struct {
 	Id            string `bun:",pk"`
 	UserId        string
 	Name          string
-	Note          string
-	Tags          []Tag             `bun:"type:jsonb"`
-	Props         map[string]string `bun:"type:jsonb"`
-	SoftDelete    bool              `bun:",nullzero,default:false"`
-	// TagObjs       []Tag             `bun:"type:jsonb,scanonly"`
-	// PropObjs      []MapObj          `bun:"type:jsonb,scanonly"`
-	UpdatedBy    string
-	UpdatedAt    time.Time
-	ReactivateAt *time.Time
-}
-
-func (v *Item) ItemModelToItemProto() *pb.Item {
-	to := []*pb.Tag{}
-	for _, iv := range v.Tags {
-		to = append(to, &pb.Tag{
-			Id:     iv.Id,
-			UserId: iv.UserId,
-			Name:   iv.Name,
-			Props:  iv.Props,
-		})
-	}
-	// mo := []*pb.MapObj{}
-	// for _, iv := range v.PropObjs {
-	// 	mo = append(mo, &pb.MapObj{
-	// 		Key:   iv.Key,
-	// 		Value: iv.Value,
-	// 	})
-	// }
-	return &pb.Item{
-		Id:     v.Id,
-		UserId: v.UserId,
-		Name:   v.Name,
-		Note:   v.Note,
-		// Tags:       v.Tags,
-		Tags:       to,
-		Props:      v.Props,
-		SoftDelete: v.SoftDelete,
-		TagObjs:    to,
-		// PropObjs:   mo,
-		UpdatedAt: timestamppb.New(v.UpdatedAt),
-		UpdatedBy: v.UpdatedBy,
-	}
+	Tags          []Tag      `bun:"type:jsonb,scanonly"`
+	Props         []ItemProp `bun:"type:jsonb,scanonly"`
+	SoftDelete    bool       `bun:",nullzero,default:false"`
+	UpdatedBy     string
+	UpdatedAt     time.Time
+	ReactivateAt  *time.Time
 }
 
 func (v *Item) ToItemProto() *pb.Item {
@@ -74,89 +39,55 @@ func (v *Item) ToItemProto() *pb.Item {
 			Props:  iv.Props,
 		})
 	}
-	// mo := []*pb.MapObj{}
-	// for _, iv := range v.PropObjs {
-	// 	mo = append(mo, &pb.MapObj{
-	// 		Key:   iv.Key,
-	// 		Value: iv.Value,
-	// 	})
-	// }
+	tp := []*pb.ItemProp{}
+	for _, iv := range v.Props {
+		tp = append(tp, &pb.ItemProp{
+			Key:   iv.Key,
+			Value: iv.Value,
+		})
+	}
 	return &pb.Item{
-		Id:     v.Id,
-		UserId: v.UserId,
-		Name:   v.Name,
-		Note:   v.Note,
-		// Tags:       v.Tags,
+		Id:         v.Id,
+		UserId:     v.UserId,
+		Name:       v.Name,
 		Tags:       to,
-		Props:      v.Props,
+		Props:      tp,
 		SoftDelete: v.SoftDelete,
-		TagObjs:    to,
-		// PropObjs:   mo,
-		UpdatedAt: timestamppb.New(v.UpdatedAt),
-		UpdatedBy: v.UpdatedBy,
+		UpdatedAt:  timestamppb.New(v.UpdatedAt),
+		UpdatedBy:  v.UpdatedBy,
 	}
 }
 
 func ItemModelListToItemProtoList(m []*Item) ([]*pb.Item, error) {
 	if len(m) > 0 {
-		fmt.Printf("\n\n Filters: %+v \n\n\n\n\n", m[0])
+		fmt.Printf("\n\n Items: %+v \n\n\n\n\n", m[0])
 	}
 
 	items := []*pb.Item{}
 	for _, v := range m {
 		items = append(items, v.ToItemProto())
-		// to := []*pb.Tag{}
-		// for _, iv := range v.TagObjs {
-		// 	to = append(to, &pb.Tag{
-		// 		Id:     iv.Id,
-		// 		UserId: iv.UserId,
-		// 		Name:   iv.Name,
-		// 		Props:  iv.Props,
-		// 	})
-		// }
-		// mo := []*pb.MapObj{}
-		// for _, iv := range v.PropObjs {
-		// 	mo = append(mo, &pb.MapObj{
-		// 		Key:   iv.Key,
-		// 		Value: iv.Value,
-		// 	})
-		// }
-		// items = append(items, &pb.Item{
-		// 	Id:         v.Id,
-		// 	UserId:     v.UserId,
-		// 	Name:       v.Name,
-		// 	Note:       v.Note,
-		// 	Tags:       v.Tags,
-		// 	Props:      v.Props,
-		// 	SoftDelete: v.SoftDelete,
-		// 	TagObjs:    to,
-		// 	PropObjs:   mo,
-		// 	UpdatedAt:  timestamppb.New(v.UpdatedAt),
-		// 	UpdatedBy:  v.UpdatedBy,
-		// })
 	}
 	if len(items) > 0 {
-		fmt.Printf("\n\n Filters: %+v \n\n\n\n\n", items[0])
+		fmt.Printf("\n\n Items: %+v \n\n\n\n\n", items[0])
 	}
 	return items, nil
 }
 
-func ItemProtoToItemModel(msg []*pb.Item, genId bool) ([]*Item, []string, error) {
+func ItemProtoToItemModel(msg []*pb.Item, genId bool) ([]*Item, error) {
 	items := []*Item{}
-	check := map[string]bool{"name": true, "updated_by": true, "updated_at": true}
 
 	for _, v := range msg {
 		newItem := &Item{}
 		if v.GetUserId() == "" {
-			return nil, nil, MissingUserId
+			return nil, MissingUserId
 		}
 		if v.GetName() == "" {
-			return nil, nil, MissingName
+			return nil, MissingName
 		}
 
 		// Get Tags
 		if len(v.GetTags()) == 0 {
-			return nil, nil, MissingTags
+			return nil, MissingTags
 		}
 		gTags := []Tag{}
 		for _, gP := range v.GetTags() {
@@ -171,9 +102,8 @@ func ItemProtoToItemModel(msg []*pb.Item, genId bool) ([]*Item, []string, error)
 			}
 		}
 		if len(gTags) == 0 {
-			return nil, nil, MissingTags
+			return nil, MissingTags
 		}
-		check["tags"] = true
 		newItem.Tags = gTags
 
 		id := v.GetId()
@@ -187,19 +117,26 @@ func ItemProtoToItemModel(msg []*pb.Item, genId bool) ([]*Item, []string, error)
 		newItem.UpdatedAt = time.Now()
 
 		// Set values that have not been set to nil
-		if v.GetNote() != "" {
-			newItem.Note = v.GetNote()
-			check["note"] = true
+		if len(v.GetTags()) == 0 {
+			return nil, MissingTags
 		}
-		if len(v.GetProps()) != 0 {
-			newItem.Props = v.GetProps()
-			check["props"] = true
+		gProps := []ItemProp{}
+		for _, gP := range v.GetProps() {
+			if gP.GetKey() != "" {
+				to := ItemProp{
+					Key:   gP.GetKey(),
+					Value: gP.GetValue(),
+				}
+				gProps = append(gProps, to)
+			}
+		}
+
+		if len(gProps) != 0 {
+			newItem.Props = gProps
 		}
 		if v.GetSoftDelete() {
 			newItem.SoftDelete = v.GetSoftDelete()
-			check["soft_delete"] = true
 		}
-		check["reactivate_at"] = true
 		if v.GetSuspension() != 0 {
 			sus := time.Now().Add(time.Duration(v.GetSuspension()) * 24 * time.Hour)
 			newItem.ReactivateAt = &sus
@@ -209,10 +146,5 @@ func ItemProtoToItemModel(msg []*pb.Item, genId bool) ([]*Item, []string, error)
 		items = append(items, newItem)
 	}
 
-	// Get the fields that need to be updated for conflict resolution
-	res := []string{}
-	for k := range check {
-		res = append(res, k)
-	}
-	return items, res, nil
+	return items, nil
 }

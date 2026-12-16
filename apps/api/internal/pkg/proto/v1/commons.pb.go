@@ -29,7 +29,7 @@ type Tag struct {
 	Name          string                 `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
 	Props         []string               `protobuf:"bytes,4,rep,name=props,proto3" json:"props,omitempty"`
 	Count         int32                  `protobuf:"varint,5,opt,name=count,proto3" json:"count,omitempty"`
-	SoftDelete    bool                   `protobuf:"varint,7,opt,name=soft_delete,json=softDelete,proto3" json:"soft_delete,omitempty"`
+	SoftDelete    bool                   `protobuf:"varint,6,opt,name=soft_delete,json=softDelete,proto3" json:"soft_delete,omitempty"`
 	UpdatedBy     string                 `protobuf:"bytes,500,opt,name=updated_by,json=updatedBy,proto3" json:"updated_by,omitempty"`
 	UpdatedAt     *timestamppb.Timestamp `protobuf:"bytes,501,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -306,17 +306,66 @@ func (x *TagPropertyMap) GetValue() map[string]*StringList {
 	return nil
 }
 
+type ItemProp struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Key           string                 `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
+	Value         string                 `protobuf:"bytes,2,opt,name=value,proto3" json:"value,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ItemProp) Reset() {
+	*x = ItemProp{}
+	mi := &file_v1_commons_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ItemProp) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ItemProp) ProtoMessage() {}
+
+func (x *ItemProp) ProtoReflect() protoreflect.Message {
+	mi := &file_v1_commons_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ItemProp.ProtoReflect.Descriptor instead.
+func (*ItemProp) Descriptor() ([]byte, []int) {
+	return file_v1_commons_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *ItemProp) GetKey() string {
+	if x != nil {
+		return x.Key
+	}
+	return ""
+}
+
+func (x *ItemProp) GetValue() string {
+	if x != nil {
+		return x.Value
+	}
+	return ""
+}
+
 type Item struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	UserId        string                 `protobuf:"bytes,2,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
 	Name          string                 `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
-	Note          string                 `protobuf:"bytes,4,opt,name=note,proto3" json:"note,omitempty"`
-	Tags          []*Tag                 `protobuf:"bytes,5,rep,name=tags,proto3" json:"tags,omitempty"`
-	Props         map[string]string      `protobuf:"bytes,6,rep,name=props,proto3" json:"props,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
-	SoftDelete    bool                   `protobuf:"varint,7,opt,name=soft_delete,json=softDelete,proto3" json:"soft_delete,omitempty"`
-	TagObjs       []*Tag                 `protobuf:"bytes,8,rep,name=tag_objs,json=tagObjs,proto3" json:"tag_objs,omitempty"`
-	PropObjs      []*MapObj              `protobuf:"bytes,9,rep,name=prop_objs,json=propObjs,proto3" json:"prop_objs,omitempty"`
+	Tags          []*Tag                 `protobuf:"bytes,4,rep,name=tags,proto3" json:"tags,omitempty"`
+	Props         []*ItemProp            `protobuf:"bytes,5,rep,name=props,proto3" json:"props,omitempty"`
+	SoftDelete    bool                   `protobuf:"varint,6,opt,name=soft_delete,json=softDelete,proto3" json:"soft_delete,omitempty"`
 	Suspension    int32                  `protobuf:"varint,10,opt,name=suspension,proto3" json:"suspension,omitempty"`
 	UpdatedBy     string                 `protobuf:"bytes,500,opt,name=updated_by,json=updatedBy,proto3" json:"updated_by,omitempty"`
 	UpdatedAt     *timestamppb.Timestamp `protobuf:"bytes,501,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
@@ -326,7 +375,7 @@ type Item struct {
 
 func (x *Item) Reset() {
 	*x = Item{}
-	mi := &file_v1_commons_proto_msgTypes[5]
+	mi := &file_v1_commons_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -338,7 +387,7 @@ func (x *Item) String() string {
 func (*Item) ProtoMessage() {}
 
 func (x *Item) ProtoReflect() protoreflect.Message {
-	mi := &file_v1_commons_proto_msgTypes[5]
+	mi := &file_v1_commons_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -351,7 +400,7 @@ func (x *Item) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Item.ProtoReflect.Descriptor instead.
 func (*Item) Descriptor() ([]byte, []int) {
-	return file_v1_commons_proto_rawDescGZIP(), []int{5}
+	return file_v1_commons_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *Item) GetId() string {
@@ -375,13 +424,6 @@ func (x *Item) GetName() string {
 	return ""
 }
 
-func (x *Item) GetNote() string {
-	if x != nil {
-		return x.Note
-	}
-	return ""
-}
-
 func (x *Item) GetTags() []*Tag {
 	if x != nil {
 		return x.Tags
@@ -389,7 +431,7 @@ func (x *Item) GetTags() []*Tag {
 	return nil
 }
 
-func (x *Item) GetProps() map[string]string {
+func (x *Item) GetProps() []*ItemProp {
 	if x != nil {
 		return x.Props
 	}
@@ -401,20 +443,6 @@ func (x *Item) GetSoftDelete() bool {
 		return x.SoftDelete
 	}
 	return false
-}
-
-func (x *Item) GetTagObjs() []*Tag {
-	if x != nil {
-		return x.TagObjs
-	}
-	return nil
-}
-
-func (x *Item) GetPropObjs() []*MapObj {
-	if x != nil {
-		return x.PropObjs
-	}
-	return nil
 }
 
 func (x *Item) GetSuspension() int32 {
@@ -439,15 +467,13 @@ func (x *Item) GetUpdatedAt() *timestamppb.Timestamp {
 }
 
 type Filter struct {
-	state  protoimpl.MessageState `protogen:"open.v1"`
-	Id     string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	UserId string                 `protobuf:"bytes,2,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
-	Name   string                 `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
-	Tags   []*Tag                 `protobuf:"bytes,4,rep,name=tags,proto3" json:"tags,omitempty"`
-	// repeated string tags = 4;
-	// repeated Tag tag_objs = 8;
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	UserId        string                 `protobuf:"bytes,2,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	Name          string                 `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
+	Tags          []*Tag                 `protobuf:"bytes,4,rep,name=tags,proto3" json:"tags,omitempty"`
 	Count         int32                  `protobuf:"varint,5,opt,name=count,proto3" json:"count,omitempty"`
-	SoftDelete    bool                   `protobuf:"varint,7,opt,name=soft_delete,json=softDelete,proto3" json:"soft_delete,omitempty"`
+	SoftDelete    bool                   `protobuf:"varint,6,opt,name=soft_delete,json=softDelete,proto3" json:"soft_delete,omitempty"`
 	UpdatedBy     string                 `protobuf:"bytes,500,opt,name=updated_by,json=updatedBy,proto3" json:"updated_by,omitempty"`
 	UpdatedAt     *timestamppb.Timestamp `protobuf:"bytes,501,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -456,7 +482,7 @@ type Filter struct {
 
 func (x *Filter) Reset() {
 	*x = Filter{}
-	mi := &file_v1_commons_proto_msgTypes[6]
+	mi := &file_v1_commons_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -468,7 +494,7 @@ func (x *Filter) String() string {
 func (*Filter) ProtoMessage() {}
 
 func (x *Filter) ProtoReflect() protoreflect.Message {
-	mi := &file_v1_commons_proto_msgTypes[6]
+	mi := &file_v1_commons_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -481,7 +507,7 @@ func (x *Filter) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Filter.ProtoReflect.Descriptor instead.
 func (*Filter) Descriptor() ([]byte, []int) {
-	return file_v1_commons_proto_rawDescGZIP(), []int{6}
+	return file_v1_commons_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *Filter) GetId() string {
@@ -552,7 +578,7 @@ type Pagination struct {
 
 func (x *Pagination) Reset() {
 	*x = Pagination{}
-	mi := &file_v1_commons_proto_msgTypes[7]
+	mi := &file_v1_commons_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -564,7 +590,7 @@ func (x *Pagination) String() string {
 func (*Pagination) ProtoMessage() {}
 
 func (x *Pagination) ProtoReflect() protoreflect.Message {
-	mi := &file_v1_commons_proto_msgTypes[7]
+	mi := &file_v1_commons_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -577,7 +603,7 @@ func (x *Pagination) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Pagination.ProtoReflect.Descriptor instead.
 func (*Pagination) Descriptor() ([]byte, []int) {
-	return file_v1_commons_proto_rawDescGZIP(), []int{7}
+	return file_v1_commons_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *Pagination) GetSize() int64 {
@@ -620,7 +646,7 @@ type ReadQuery struct {
 
 func (x *ReadQuery) Reset() {
 	*x = ReadQuery{}
-	mi := &file_v1_commons_proto_msgTypes[8]
+	mi := &file_v1_commons_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -632,7 +658,7 @@ func (x *ReadQuery) String() string {
 func (*ReadQuery) ProtoMessage() {}
 
 func (x *ReadQuery) ProtoReflect() protoreflect.Message {
-	mi := &file_v1_commons_proto_msgTypes[8]
+	mi := &file_v1_commons_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -645,7 +671,7 @@ func (x *ReadQuery) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadQuery.ProtoReflect.Descriptor instead.
 func (*ReadQuery) Descriptor() ([]byte, []int) {
-	return file_v1_commons_proto_rawDescGZIP(), []int{8}
+	return file_v1_commons_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *ReadQuery) GetUserId() string {
@@ -686,7 +712,7 @@ type ReadRequest struct {
 
 func (x *ReadRequest) Reset() {
 	*x = ReadRequest{}
-	mi := &file_v1_commons_proto_msgTypes[9]
+	mi := &file_v1_commons_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -698,7 +724,7 @@ func (x *ReadRequest) String() string {
 func (*ReadRequest) ProtoMessage() {}
 
 func (x *ReadRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_v1_commons_proto_msgTypes[9]
+	mi := &file_v1_commons_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -711,7 +737,7 @@ func (x *ReadRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReadRequest.ProtoReflect.Descriptor instead.
 func (*ReadRequest) Descriptor() ([]byte, []int) {
-	return file_v1_commons_proto_rawDescGZIP(), []int{9}
+	return file_v1_commons_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *ReadRequest) GetQuery() *ReadQuery {
@@ -739,7 +765,7 @@ const file_v1_commons_proto_rawDesc = "" +
 	"\x04name\x18\x03 \x01(\tR\x04name\x12\x14\n" +
 	"\x05props\x18\x04 \x03(\tR\x05props\x12\x14\n" +
 	"\x05count\x18\x05 \x01(\x05R\x05count\x12\x1f\n" +
-	"\vsoft_delete\x18\a \x01(\bR\n" +
+	"\vsoft_delete\x18\x06 \x01(\bR\n" +
 	"softDelete\x12\x1e\n" +
 	"\n" +
 	"updated_by\x18\xf4\x03 \x01(\tR\tupdatedBy\x12:\n" +
@@ -762,18 +788,18 @@ const file_v1_commons_proto_rawDesc = "" +
 	"\n" +
 	"ValueEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12+\n" +
-	"\x05value\x18\x02 \x01(\v2\x15.listah.v1.StringListR\x05value:\x028\x01\"\xdf\x03\n" +
+	"\x05value\x18\x02 \x01(\v2\x15.listah.v1.StringListR\x05value:\x028\x01\"2\n" +
+	"\bItemProp\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value\"\xaf\x02\n" +
 	"\x04Item\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x17\n" +
 	"\auser_id\x18\x02 \x01(\tR\x06userId\x12\x12\n" +
-	"\x04name\x18\x03 \x01(\tR\x04name\x12\x12\n" +
-	"\x04note\x18\x04 \x01(\tR\x04note\x12\"\n" +
-	"\x04tags\x18\x05 \x03(\v2\x0e.listah.v1.TagR\x04tags\x120\n" +
-	"\x05props\x18\x06 \x03(\v2\x1a.listah.v1.Item.PropsEntryR\x05props\x12\x1f\n" +
-	"\vsoft_delete\x18\a \x01(\bR\n" +
-	"softDelete\x12)\n" +
-	"\btag_objs\x18\b \x03(\v2\x0e.listah.v1.TagR\atagObjs\x12.\n" +
-	"\tprop_objs\x18\t \x03(\v2\x11.listah.v1.MapObjR\bpropObjs\x12\x1e\n" +
+	"\x04name\x18\x03 \x01(\tR\x04name\x12\"\n" +
+	"\x04tags\x18\x04 \x03(\v2\x0e.listah.v1.TagR\x04tags\x12)\n" +
+	"\x05props\x18\x05 \x03(\v2\x13.listah.v1.ItemPropR\x05props\x12\x1f\n" +
+	"\vsoft_delete\x18\x06 \x01(\bR\n" +
+	"softDelete\x12\x1e\n" +
 	"\n" +
 	"suspension\x18\n" +
 	" \x01(\x05R\n" +
@@ -781,18 +807,14 @@ const file_v1_commons_proto_rawDesc = "" +
 	"\n" +
 	"updated_by\x18\xf4\x03 \x01(\tR\tupdatedBy\x12:\n" +
 	"\n" +
-	"updated_at\x18\xf5\x03 \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\x1a8\n" +
-	"\n" +
-	"PropsEntry\x12\x10\n" +
-	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xfc\x01\n" +
+	"updated_at\x18\xf5\x03 \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\"\xfc\x01\n" +
 	"\x06Filter\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x17\n" +
 	"\auser_id\x18\x02 \x01(\tR\x06userId\x12\x12\n" +
 	"\x04name\x18\x03 \x01(\tR\x04name\x12\"\n" +
 	"\x04tags\x18\x04 \x03(\v2\x0e.listah.v1.TagR\x04tags\x12\x14\n" +
 	"\x05count\x18\x05 \x01(\x05R\x05count\x12\x1f\n" +
-	"\vsoft_delete\x18\a \x01(\bR\n" +
+	"\vsoft_delete\x18\x06 \x01(\bR\n" +
 	"softDelete\x12\x1e\n" +
 	"\n" +
 	"updated_by\x18\xf4\x03 \x01(\tR\tupdatedBy\x12:\n" +
@@ -834,36 +856,34 @@ var file_v1_commons_proto_goTypes = []any{
 	(*MapObj)(nil),                // 2: listah.v1.MapObj
 	(*StringList)(nil),            // 3: listah.v1.StringList
 	(*TagPropertyMap)(nil),        // 4: listah.v1.TagPropertyMap
-	(*Item)(nil),                  // 5: listah.v1.Item
-	(*Filter)(nil),                // 6: listah.v1.Filter
-	(*Pagination)(nil),            // 7: listah.v1.Pagination
-	(*ReadQuery)(nil),             // 8: listah.v1.ReadQuery
-	(*ReadRequest)(nil),           // 9: listah.v1.ReadRequest
-	nil,                           // 10: listah.v1.InnerPropTagMap.ValueEntry
-	nil,                           // 11: listah.v1.TagPropertyMap.ValueEntry
-	nil,                           // 12: listah.v1.Item.PropsEntry
+	(*ItemProp)(nil),              // 5: listah.v1.ItemProp
+	(*Item)(nil),                  // 6: listah.v1.Item
+	(*Filter)(nil),                // 7: listah.v1.Filter
+	(*Pagination)(nil),            // 8: listah.v1.Pagination
+	(*ReadQuery)(nil),             // 9: listah.v1.ReadQuery
+	(*ReadRequest)(nil),           // 10: listah.v1.ReadRequest
+	nil,                           // 11: listah.v1.InnerPropTagMap.ValueEntry
+	nil,                           // 12: listah.v1.TagPropertyMap.ValueEntry
 	(*timestamppb.Timestamp)(nil), // 13: google.protobuf.Timestamp
 }
 var file_v1_commons_proto_depIdxs = []int32{
 	13, // 0: listah.v1.Tag.updated_at:type_name -> google.protobuf.Timestamp
-	10, // 1: listah.v1.InnerPropTagMap.value:type_name -> listah.v1.InnerPropTagMap.ValueEntry
-	11, // 2: listah.v1.TagPropertyMap.value:type_name -> listah.v1.TagPropertyMap.ValueEntry
+	11, // 1: listah.v1.InnerPropTagMap.value:type_name -> listah.v1.InnerPropTagMap.ValueEntry
+	12, // 2: listah.v1.TagPropertyMap.value:type_name -> listah.v1.TagPropertyMap.ValueEntry
 	0,  // 3: listah.v1.Item.tags:type_name -> listah.v1.Tag
-	12, // 4: listah.v1.Item.props:type_name -> listah.v1.Item.PropsEntry
-	0,  // 5: listah.v1.Item.tag_objs:type_name -> listah.v1.Tag
-	2,  // 6: listah.v1.Item.prop_objs:type_name -> listah.v1.MapObj
-	13, // 7: listah.v1.Item.updated_at:type_name -> google.protobuf.Timestamp
-	0,  // 8: listah.v1.Filter.tags:type_name -> listah.v1.Tag
-	13, // 9: listah.v1.Filter.updated_at:type_name -> google.protobuf.Timestamp
-	8,  // 10: listah.v1.ReadRequest.query:type_name -> listah.v1.ReadQuery
-	7,  // 11: listah.v1.ReadRequest.pagination:type_name -> listah.v1.Pagination
-	0,  // 12: listah.v1.InnerPropTagMap.ValueEntry.value:type_name -> listah.v1.Tag
-	3,  // 13: listah.v1.TagPropertyMap.ValueEntry.value:type_name -> listah.v1.StringList
-	14, // [14:14] is the sub-list for method output_type
-	14, // [14:14] is the sub-list for method input_type
-	14, // [14:14] is the sub-list for extension type_name
-	14, // [14:14] is the sub-list for extension extendee
-	0,  // [0:14] is the sub-list for field type_name
+	5,  // 4: listah.v1.Item.props:type_name -> listah.v1.ItemProp
+	13, // 5: listah.v1.Item.updated_at:type_name -> google.protobuf.Timestamp
+	0,  // 6: listah.v1.Filter.tags:type_name -> listah.v1.Tag
+	13, // 7: listah.v1.Filter.updated_at:type_name -> google.protobuf.Timestamp
+	9,  // 8: listah.v1.ReadRequest.query:type_name -> listah.v1.ReadQuery
+	8,  // 9: listah.v1.ReadRequest.pagination:type_name -> listah.v1.Pagination
+	0,  // 10: listah.v1.InnerPropTagMap.ValueEntry.value:type_name -> listah.v1.Tag
+	3,  // 11: listah.v1.TagPropertyMap.ValueEntry.value:type_name -> listah.v1.StringList
+	12, // [12:12] is the sub-list for method output_type
+	12, // [12:12] is the sub-list for method input_type
+	12, // [12:12] is the sub-list for extension type_name
+	12, // [12:12] is the sub-list for extension extendee
+	0,  // [0:12] is the sub-list for field type_name
 }
 
 func init() { file_v1_commons_proto_init() }

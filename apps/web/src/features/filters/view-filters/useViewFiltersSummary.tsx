@@ -70,14 +70,7 @@ export function ViewFiltersSummaryProvider({ children }: { children: ReactNode }
 
   const { data, isPending, isError, error }: UseQueryResult<IFilterReadResponse> = useViewFilterSummaryQuery(opts);
   const serverfilters = data?.filters ?? [];
-  const summary = serverfilters.map(
-    (v: IFilter) => ({ ...v, tempUpdatedAt: new Date(v.updatedAt) })
-  ).map(
-    (v: IFilter) => ({
-      ...v,
-      updatedAt: `${v.tempUpdatedAt?.getFullYear()}-${String(v.tempUpdatedAt?.getMonth()).padStart(2, '0')}-${String(v.tempUpdatedAt?.getDay()).padStart(2, '0')}`
-    })
-  );
+  const summary = serverfilters.map((v: IFilter) => v);
 
   console.info({ serverfilters: serverfilters.slice(0, 2) });
   console.info({ summary: summary.slice(0, 2) });
