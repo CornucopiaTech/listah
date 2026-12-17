@@ -77,7 +77,6 @@ func (s *Server) ReadFilterSummary(ctx context.Context, req *connect.Request[pb.
 		return nil, err
 	}
 
-	fmt.Printf("Filter: \n\n\n\n\n %+v  \n\n\n\n\n", readModel[0])
 	// Convert readModel to response proto using the model conversion function
 	rs := model.FilterModelListToFilterProtoList(readModel)
 

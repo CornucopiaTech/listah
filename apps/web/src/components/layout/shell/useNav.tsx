@@ -32,6 +32,15 @@ import {
 
 const NavContext = createContext<INavContext | undefined>(undefined);
 
+export function useNav() {
+  const context = useContext(NavContext);
+
+  if (!context) {
+    throw new Error('useNav must be used within a NavProvider');
+  }
+  return context;
+}
+
 
 export function NavProvider({ children }: { children: ReactNode }) {
   const theme: AppTheme = useTheme();
@@ -88,13 +97,4 @@ export function NavProvider({ children }: { children: ReactNode }) {
       {children}
     </NavContext.Provider>
   );
-}
-
-export function useNav() {
-  const context = useContext(NavContext);
-
-  if (!context) {
-    throw new Error('useNav must be used within a NavProvider');
-  }
-  return context;
 }

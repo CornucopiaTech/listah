@@ -9,6 +9,19 @@ import (
 	"google.golang.org/protobuf/types/known/timestamppb"
 )
 
+type TagPropertyMap struct {
+	Value map[string]StringList
+}
+
+type TagPropertyMapModel struct {
+	Props []map[string][]string
+}
+
+type TagProperty struct {
+	Key   string
+	Value []string
+}
+
 type Tag struct {
 	bun.BaseModel `bun:"table:apps.tags,alias:t"`
 	Id            string `bun:",pk"`
@@ -88,36 +101,13 @@ func TagProtoToTagModel(msg []*pb.Tag, genId bool) ([]*Tag, error) {
 	return items, nil
 }
 
-func TagPropertyModelToTagPropertyMapProto(m []TagPropertyMapModel) map[string]*pb.StringList {
-	r := map[string]*pb.StringList{}
-	for _, v0 := range m {
-		for k, v1 := range v0.Props {
-			r[k] = &pb.StringList{Value: v1}
-		}
+func TagPropertyModelToTagPropertyProto(m []TagProperty) []*pb.TagProperty {
+	r := []*pb.TagProperty{}
+	for _, v := range m {
+		r = append(r, &pb.TagProperty{
+			Key:   v.Key,
+			Value: v.Value,
+		})
 	}
 	return r
 }
-
-func MapModelToTagPropertyMapProto(m []TagPropertyMapModel) map[string]*pb.StringList {
-	r := map[string]*pb.StringList{}
-
-	for _, v0 := range m {
-		for k, v1 := range v0.Props {
-			r[k] = &pb.StringList{Value: v1}
-		}
-	}
-
-	return r
-}
-
-// func PropertyTagsModelToPropertyTagsProto(m []PropertyTags) map[string]*pb.StringList {
-// 	r := map[string]*pb.StringList{}
-
-// 	for _, v0 := range m {
-// 		for k, v1 := range v0.Props {
-// 			r[k] = &pb.StringList{Value: v1}
-// 		}
-// 	}
-
-// 	return r
-// }

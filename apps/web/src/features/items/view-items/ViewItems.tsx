@@ -159,8 +159,6 @@ export function ViewItems(): ReactNode {
   const itemsChecked = useAppStore((state) => state.itemsChecked);
   const allItemsChecked = useAppStore((state) => state.allItemsChecked);
 
-  console.info({ item: items.slice(0, 2) })
-
 
   const context = useMemo(
     () => ({
@@ -251,7 +249,7 @@ const RowContentDesktop = memo(function RowContentDesktop(
     fontWeight: "500",
     display: "flex"
   }
-  const tagobj = item.tagObjs ?? [];
+  const tagobj = item.tags ?? [];
 
   return (
     <Fragment>
@@ -354,11 +352,7 @@ const RowContentMobile = memo(function RowContentMobile(
     fontWeight: "500",
     display: "flex"
   }
-  const tagobj = item.tagObjs ?? [];
-
-  if (index == 0) {
-    console.info({ item })
-  }
+  const tagobj = item.tags ?? [];
 
   return (
     <Card key={item.id} sx={{ borderColor: 'divider', margin: "1rem" }}>

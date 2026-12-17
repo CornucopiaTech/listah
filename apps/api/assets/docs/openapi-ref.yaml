@@ -1025,17 +1025,6 @@ components:
           $ref: '#/components/schemas/google.protobuf.Timestamp'
       title: Filter
       additionalProperties: false
-    listah.v1.InnerPropTagMap:
-      type: object
-      properties:
-        value:
-          type: object
-          title: value
-          additionalProperties:
-            title: value
-            $ref: '#/components/schemas/listah.v1.Tag'
-      title: InnerPropTagMap
-      additionalProperties: false
     listah.v1.Item:
       type: object
       properties:
@@ -1182,14 +1171,11 @@ components:
     listah.v1.ItemServiceReadPropertyTagsResponse:
       type: object
       properties:
-        prop:
-          type: string
-          title: prop
-        tags:
+        propTags:
           type: array
           items:
-            $ref: '#/components/schemas/listah.v1.Tag'
-          title: tags
+            $ref: '#/components/schemas/listah.v1.PropertyTag'
+          title: prop_tags
         query:
           title: query
           $ref: '#/components/schemas/listah.v1.ReadQuery'
@@ -1214,11 +1200,10 @@ components:
       type: object
       properties:
         props:
-          type: object
+          type: array
+          items:
+            $ref: '#/components/schemas/listah.v1.TagProperty'
           title: props
-          additionalProperties:
-            title: value
-            $ref: '#/components/schemas/listah.v1.StringList'
         query:
           title: query
           $ref: '#/components/schemas/listah.v1.ReadQuery'
@@ -1385,6 +1370,16 @@ components:
           format: int64
       title: Pagination
       additionalProperties: false
+    listah.v1.PropertyTag:
+      type: object
+      properties:
+        props:
+          type: array
+          items:
+            $ref: '#/components/schemas/listah.v1.MapObj'
+          title: props
+      title: PropertyTag
+      additionalProperties: false
     listah.v1.ReadQuery:
       type: object
       properties:
@@ -1469,6 +1464,19 @@ components:
           title: updated_at
           $ref: '#/components/schemas/google.protobuf.Timestamp'
       title: Tag
+      additionalProperties: false
+    listah.v1.TagProperty:
+      type: object
+      properties:
+        key:
+          type: string
+          title: key
+        value:
+          type: array
+          items:
+            type: string
+          title: value
+      title: TagProperty
       additionalProperties: false
     listah.v1.TagPropertyMap:
       type: object

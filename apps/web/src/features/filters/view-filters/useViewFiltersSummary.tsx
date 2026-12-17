@@ -72,11 +72,6 @@ export function ViewFiltersSummaryProvider({ children }: { children: ReactNode }
   const serverfilters = data?.filters ?? [];
   const summary = serverfilters.map((v: IFilter) => v);
 
-  console.info({ serverfilters: serverfilters.slice(0, 2) });
-  console.info({ summary: summary.slice(0, 2) });
-
-
-
 
   const contextValue = useMemo(() => ({
     summary,

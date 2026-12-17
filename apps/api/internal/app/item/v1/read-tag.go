@@ -36,16 +36,8 @@ func (s *Server) ReadTag(ctx context.Context, req *connect.Request[pb.ItemServic
 		return nil, err
 	}
 
-	readIdModel := []model.TagPropertyMapModel{}
-	err = s.BunRepo.Tag.ReadIdProperty(ctx, &readIdModel, sq)
-	if err != nil {
-		return nil, err
-	}
 	// Convert readModel to response proto using the model conversion function
 	rs := model.TagModelListToTagProtoList(readModel)
-
-	// Convert readModel to response proto using the model conversion function
-	ms := model.MapModelToTagPropertyMapProto(readIdModel)
 
 	pg := req.Msg.GetPagination()
 	if pg == nil {
@@ -53,10 +45,9 @@ func (s *Server) ReadTag(ctx context.Context, req *connect.Request[pb.ItemServic
 	}
 	pg.Volume = int64(recordCnt)
 	resm := &pb.ItemServiceReadTagResponse{
-		Tags:         rs,
-		TagidPropMap: ms,
-		Query:        req.Msg.GetQuery(),
-		Pagination:   pg,
+		Tags:       rs,
+		Query:      req.Msg.GetQuery(),
+		Pagination: pg,
 	}
 	return connect.NewResponse(resm), nil
 }
@@ -118,14 +109,14 @@ func (s *Server) ReadTagProperty(ctx context.Context, req *connect.Request[pb.It
 	if err != nil {
 		return nil, err
 	}
-	readIdModel := []model.TagPropertyMapModel{}
+	readIdModel := []model.TagProperty{}
 	err = s.BunRepo.Tag.ReadIdProperty(ctx, &readIdModel, sq)
 	if err != nil {
 		return nil, err
 	}
 
 	// Convert readModel to response proto using the model conversion function
-	ms := model.MapModelToTagPropertyMapProto(readIdModel)
+	ms := model.TagPropertyModelToTagPropertyProto(readIdModel)
 
 	pg := req.Msg.GetPagination()
 	if pg == nil {

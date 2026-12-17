@@ -44,6 +44,7 @@ import {
 } from "../queries";
 import {
   useViewTagsQuery,
+  useViewTagsPropertyQuery,
 } from "@/features/tags";
 import {
   DefaultItem,
@@ -55,9 +56,11 @@ import {
   validateName,
   prepItemUpdate,
 } from "./updates";
-import {
-  type ITag,
-  type ITagReadResponse,
+import type {
+  ITag,
+  ITagProperty,
+  ITagReadResponse,
+  ITagPropertyReadResponse,
 } from "@/features/tags";
 
 
@@ -86,14 +89,20 @@ export function useUpdateItems() {
   return context;
 }
 
-function prepFormData({ item, data, }: { item: IItem, data: ITagReadResponse }) {
-  const serverTags: ITag[] = data?.tags ?? [];
-  const serverTagPropMap = new Map<string, { value: string[] }>(Object.entries(data?.tagidPropMap ?? {}));
+function prepFormData(
+  {
+    item, tags, tagProps
+  }: {
+    item: IItem, tags: ITag[], tagProps: ITagProperty[],
+  }) {
+
+  const serverTagPropMap = new Map<string, string[]>(
+    tagProps.map(o => [o.key, o.value])
+  );
+
   // Use the list of all possible tags for the display object using the tags in the item iteself and the tags from the passed tag or passed filter.
-  let allItemTags = item && item.tags ? [...item.tags] : [];
-  let tgs = item && item.tags ? [...item.tags] : [];
-  allItemTags = [...new Set(allItemTags)]
-  tgs = [...new Set(tgs)]
+  let allItemTags = item && item.tags ? item.tags.map(i => i.id) : [];
+  allItemTags = [...new Set(allItemTags)];
 
   // Use this comprehensive list of tags to get all possible properties for the display item using serverTags.
   let displayItemProps: string[] = []
@@ -101,7 +110,7 @@ function prepFormData({ item, data, }: { item: IItem, data: ITagReadResponse }) 
     (it) => {
       const iVal = serverTagPropMap.get(it);
       if (iVal) {
-        displayItemProps = [...displayItemProps, ...iVal.value]
+        displayItemProps = [...displayItemProps, ...iVal]
       }
     }
   );
@@ -110,18 +119,21 @@ function prepFormData({ item, data, }: { item: IItem, data: ITagReadResponse }) 
 
   // Get the key-values object for the identified properties.
   const displayItemPropsObj = displayItemProps.map((tg) => {
-    const ap = item?.propObjs?.filter(ip => ip.key == tg) ?? []
+    const ap = item?.props?.filter(ip => ip.key == tg) ?? []
     if (ap.length == 0) {
       return { key: tg, value: "" }
     }
     return ap[0]
   })
 
-  let tagObj: ITag[] = []
+  let tagObj: ITag[] = [];
   allItemTags.forEach((tg: string) => {
-    const ap = serverTags?.filter(ip => ip.id == tg) ?? [];
+    const ap = tags?.filter(ip => ip.id == tg) ?? [];
+    const ip = item.tags?.filter(ip => ip.id == tg) ?? [];
     if (ap.length > 0) {
       tagObj = [...tagObj, ap[0]]
+    } else if (ip.length > 0) {
+      tagObj = [...tagObj, ip[0] as unknown as ITag]
     }
   });
 
@@ -131,50 +143,60 @@ function prepFormData({ item, data, }: { item: IItem, data: ITagReadResponse }) 
       note: item.note, props: displayItemPropsObj, tags: tagObj,
       softDelete: item.softDelete, suspension: 0,
     },
-    tagsSet: new Set(serverTags.map(p => p.name)),
+    tagsSet: new Set(tags.map(p => p.name)),
   };
   return formData;
 }
 
-export function UpdateItemsProvider({ children, route }: { children: ReactNode, route?: IRouteStrings }) {
+export function UpdateItemsProvider({
+  children, route }: {
+    children: ReactNode, route?: IRouteStrings
+  }) {
   const { user } = useUser();
   const navigate = useNavigate();
   const proute = route ?? "/items";
   // @ts-ignore
   const routeApi = getRouteApi(proute);
-  // @ts-ignore
-  const { obj, flag, modal } = decodeState(routeApi.useSearch({ select: (search) => search.e, })) as unknown as IEditor;
+
+  const { obj, flag, modal } = decodeState(routeApi.useSearch({
+    // @ts-ignore
+    select: (search) => search.e,
+  })) as unknown as IEditor;
   const tagQuery = {
     ...DefaultReadRequest,
     query: { ...DefaultReadQuery, userId: user?.id || "" },
     pagination: { ...DefaultPagination, size: -1, }
   }
+
   const {
-    isPending, data: queryData, error
+    isPending: tagIsPending, data: serverTagData, error: tagIsError
   }: UseQueryResult<ITagReadResponse> = useViewTagsQuery(tagQuery);
-  const data = queryData as unknown as ITagReadResponse;
-  const tags = data?.tags ?? [];
+  const tags = (serverTagData as unknown as ITagReadResponse)?.tags ?? [];
+
+
+  const {
+    isPending: tagPropsIsPending, data: serverTagProps, error: tagPropsIsError
+  }: UseQueryResult<ITagPropertyReadResponse> = useViewTagsPropertyQuery(tagQuery);
+  const tagProps = (serverTagProps as unknown as ITagPropertyReadResponse)?.props ?? [];
+  const isPending = tagIsPending ?? tagPropsIsPending;
+  const error = tagIsError ?? tagPropsIsError;
+
 
   const item = (obj ?? DefaultItem) as unknown as IItem;
   const title = item.id == "" ? "Add new item" : "Update item";
-  const formData = prepFormData({ item, data, });
+  const formData = prepFormData({ item, tags, tagProps });
 
   const mutation = useUpdateItemsQuery();
-  const formSubmission = ({ value }: { value: IItemForm }) => {
+  const formSubmission = ({ value }: { value: IItem }) => {
     const submitValue = prepItemUpdate({ value, userId: user?.id || "" });
     mutation.mutate([submitValue]);
   };
 
-  function formValidator({ value }: { value: IItemForm }) {
+  function formValidator({ value }: { value: IItem }) {
     const invalidName = validateName(value.name as string);
     if (invalidName) {
       return invalidName;
     }
-
-    // const invalidTag = validateItemTags(value.tags, formData.tagsSet);
-    // if (invalidTag) {
-    //   return invalidTag
-    // }
     return undefined;
   }
 

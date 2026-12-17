@@ -318,10 +318,6 @@ const RowContentMobile = memo(function RowContentMobile(
     display: "flex"
   }
 
-  if (index == 0) {
-    console.info({ filter: item })
-  }
-
   return (
     <Card key={item.id} sx={{ borderColor: 'divider', margin: "1rem" }}>
       <CardContent sx={{ p: 2 }}>

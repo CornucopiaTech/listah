@@ -837,17 +837,28 @@ paths:
               schema:
                 type: object
                 properties: &ref_22
-                  prop:
-                    type: string
-                    title: prop
-                  tags:
+                  propTags:
                     type: array
                     items:
                       type: object
-                      properties: *ref_18
-                      title: Tag
+                      properties: &ref_42
+                        props:
+                          type: array
+                          items:
+                            type: object
+                            properties: &ref_41
+                              key:
+                                type: string
+                                title: key
+                              value:
+                                type: string
+                                title: value
+                            title: MapObj
+                            additionalProperties: false
+                          title: props
+                      title: PropertyTag
                       additionalProperties: false
-                    title: tags
+                    title: prop_tags
                   query:
                     title: query
                     type: object
@@ -1034,7 +1045,7 @@ paths:
                     additionalProperties:
                       title: value
                       type: object
-                      properties: &ref_25
+                      properties: &ref_27
                         value:
                           type: array
                           items:
@@ -1153,7 +1164,7 @@ paths:
             application/json:
               schema:
                 type: object
-                properties: &ref_26
+                properties: &ref_25
                   query:
                     title: query
                     type: object
@@ -1212,15 +1223,23 @@ paths:
             application/json:
               schema:
                 type: object
-                properties: &ref_27
+                properties: &ref_26
                   props:
-                    type: object
-                    title: props
-                    additionalProperties:
-                      title: value
+                    type: array
+                    items:
                       type: object
-                      properties: *ref_25
+                      properties: &ref_43
+                        key:
+                          type: string
+                          title: key
+                        value:
+                          type: array
+                          items:
+                            type: string
+                          title: value
+                      title: TagProperty
                       additionalProperties: false
+                    title: props
                   query:
                     title: query
                     type: object
@@ -1274,7 +1293,7 @@ paths:
           application/json:
             schema:
               type: object
-              properties: *ref_26
+              properties: *ref_25
               title: ItemServiceReadTagPropertyRequest
               additionalProperties: false
               description: Tag Property Messages
@@ -1286,7 +1305,7 @@ paths:
             application/json:
               schema:
                 type: object
-                properties: *ref_27
+                properties: *ref_26
                 title: ItemServiceReadTagPropertyResponse
                 additionalProperties: false
         default:
@@ -1406,7 +1425,7 @@ paths:
                     additionalProperties:
                       title: value
                       type: object
-                      properties: *ref_25
+                      properties: *ref_27
                       additionalProperties: false
                   query:
                     title: query
@@ -1791,19 +1810,6 @@ components:
       properties: *ref_15
       title: Filter
       additionalProperties: false
-    listah.v1.InnerPropTagMap:
-      type: object
-      properties:
-        value:
-          type: object
-          title: value
-          additionalProperties:
-            title: value
-            type: object
-            properties: *ref_18
-            additionalProperties: false
-      title: InnerPropTagMap
-      additionalProperties: false
     listah.v1.Item:
       type: object
       properties: *ref_30
@@ -1859,13 +1865,13 @@ components:
       additionalProperties: false
     listah.v1.ItemServiceReadTagPropertyRequest:
       type: object
-      properties: *ref_26
+      properties: *ref_25
       title: ItemServiceReadTagPropertyRequest
       additionalProperties: false
       description: Tag Property Messages
     listah.v1.ItemServiceReadTagPropertyResponse:
       type: object
-      properties: *ref_27
+      properties: *ref_26
       title: ItemServiceReadTagPropertyResponse
       additionalProperties: false
     listah.v1.ItemServiceReadTagRequest:
@@ -1921,19 +1927,18 @@ components:
       additionalProperties: false
     listah.v1.MapObj:
       type: object
-      properties:
-        key:
-          type: string
-          title: key
-        value:
-          type: string
-          title: value
+      properties: *ref_41
       title: MapObj
       additionalProperties: false
     listah.v1.Pagination:
       type: object
       properties: *ref_2
       title: Pagination
+      additionalProperties: false
+    listah.v1.PropertyTag:
+      type: object
+      properties: *ref_42
+      title: PropertyTag
       additionalProperties: false
     listah.v1.ReadQuery:
       type: object
@@ -1957,7 +1962,7 @@ components:
       additionalProperties: false
     listah.v1.StringList:
       type: object
-      properties: *ref_25
+      properties: *ref_27
       title: StringList
       additionalProperties: false
     listah.v1.SystemErrorDetails:
@@ -1980,6 +1985,11 @@ components:
       properties: *ref_18
       title: Tag
       additionalProperties: false
+    listah.v1.TagProperty:
+      type: object
+      properties: *ref_43
+      title: TagProperty
+      additionalProperties: false
     listah.v1.TagPropertyMap:
       type: object
       properties:
@@ -1989,7 +1999,7 @@ components:
           additionalProperties:
             title: value
             type: object
-            properties: *ref_25
+            properties: *ref_27
             additionalProperties: false
       title: TagPropertyMap
       additionalProperties: false

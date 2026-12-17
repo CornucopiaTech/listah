@@ -3,10 +3,11 @@ package v1
 import (
 	pb "cornucopia/listah/internal/pkg/proto/v1"
 	"fmt"
-	"github.com/pkg/errors"
-	"github.com/uptrace/bun"
 	"strings"
 	"time"
+
+	"github.com/pkg/errors"
+	"github.com/uptrace/bun"
 )
 
 var InvalidJWTMsg = "invalid JWT: "
@@ -53,22 +54,14 @@ type ErrorLog struct {
 	ResponseTime  time.Time
 }
 
-type TagProperty struct {
-	UserId  string
-	Name    string
-	TagObjs []Tag `bun:"type:jsonb,scanonly"`
-}
+// type TagProperty struct {
+// 	UserId  string
+// 	Name    string
+// 	TagObjs []Tag `bun:"type:jsonb,scanonly"`
+// }
 
 type StringList struct {
 	Value []string
-}
-
-type TagPropertyMap struct {
-	Value map[string]StringList
-}
-
-type TagPropertyMapModel struct {
-	Props map[string][]string
 }
 
 type Pagination struct {
@@ -110,7 +103,6 @@ type UpsertInfo struct {
 	Resolve  []string
 }
 
-// func ReadRequestToRepoSearch(msg *pb.ItemServiceReadItemRequest) (*RepoSearch, error) {
 func ReadRequestToRepoSearch(msg *pb.ReadRequest) (*RepoSearch, error) {
 	if msg.GetQuery() == nil {
 		return nil, MissingQuery
@@ -133,6 +125,8 @@ func ReadRequestToRepoSearch(msg *pb.ReadRequest) (*RepoSearch, error) {
 	if pg != nil {
 		if pg.Size > 0 {
 			pSize = pg.Size
+		} else if pg.Size < 0 {
+			pSize = 0
 		}
 		if pg.Page != pNum {
 			pNum = pg.Page

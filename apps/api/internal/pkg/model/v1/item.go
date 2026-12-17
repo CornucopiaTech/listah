@@ -1,7 +1,6 @@
 package v1
 
 import (
-	"fmt"
 	"time"
 
 	"github.com/google/uuid"
@@ -59,16 +58,9 @@ func (v *Item) ToItemProto() *pb.Item {
 }
 
 func ItemModelListToItemProtoList(m []*Item) ([]*pb.Item, error) {
-	if len(m) > 0 {
-		fmt.Printf("\n\n Items: %+v \n\n\n\n\n", m[0])
-	}
-
 	items := []*pb.Item{}
 	for _, v := range m {
 		items = append(items, v.ToItemProto())
-	}
-	if len(items) > 0 {
-		fmt.Printf("\n\n Items: %+v \n\n\n\n\n", items[0])
 	}
 	return items, nil
 }

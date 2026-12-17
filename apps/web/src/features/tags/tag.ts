@@ -43,11 +43,10 @@ export const DefaultTag: ITag = {
 
 
 
-export const ZTagProperty = z.record(
-  z.string(), z.object({
-    value: z.array(z.string())
-  })
-);
+export const ZTagProperty = z.object({
+  key: z.string(),
+  value: z.array(z.string()),
+});
 export type ITagProperty = z.infer<typeof ZTagProperty>;
 
 
@@ -55,14 +54,12 @@ export type ITagProperty = z.infer<typeof ZTagProperty>;
 
 export const ZTagReadResponse = z.object({
   tags: z.array(ZTag).catch([]),
-  tagidPropMap: ZTagProperty.catch({}),
   query: ZReadQuery.catch(DefaultReadQuery),
   pagination: ZPagination.catch(DefaultPagination),
 });
 export type ITagReadResponse = z.infer<typeof ZTagReadResponse>;
 export const DefaultReadRequestResponse: ITagReadResponse = {
   tags: [],
-  tagidPropMap: {},
   query: DefaultReadQuery,
   pagination: DefaultPagination,
 }

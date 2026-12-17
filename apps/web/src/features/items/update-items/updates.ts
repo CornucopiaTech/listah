@@ -9,7 +9,6 @@ import {
 import type {
   IItem,
   IItemForm,
-  IItemFormProps,
 } from '../item';
 
 import type {
@@ -20,21 +19,13 @@ import type {
 
 export function prepItemUpdate({ value, userId }: { value: IItemForm, userId: string }): IItem {
   const itemId = value.id && value.id != "" ? value.id : uuidv4();
-  const subProps: Record<string, string> = {};
-  value.props.forEach((i: IItemFormProps) => {
-    subProps[i.key] = i.value;
-  })
-  const tgs = value.tags?.filter(t => t.name != "").map(t => t.id);
-
   const submitValue = {
     id: itemId,
     userId,
     name: value.name,
     note: value.note,
-    tags: tgs,
-    props: subProps,
-    tagObjs: undefined,
-    propObjList: undefined,
+    tags: value.tags.filter(i => i.id != ""),
+    props: value.props,
     softDelete: value.softDelete,
     suspension: value.suspension,
     updatedAt: (new Date(Date.now())).toJSON(),
@@ -64,9 +55,5 @@ export function itemFormValidator({ value }: { value: IItemForm }) {
     return invalidName;
   }
 
-  // const invalidTag = validateFilterFormTag(value.tags);
-  // if (invalidTag) {
-  //   return invalidTag
-  // }
   return undefined;
 }

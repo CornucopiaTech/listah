@@ -54,12 +54,12 @@ func (a *item) Read(ctx context.Context, m *[]*model.Item, s *model.RepoSearch) 
 				ON i.id = ip.item_id
 				AND i.user_id = ip.user_id
 			LEFT JOIN apps.tags t
-				ON t.id = it.tag_id 
+				ON t.id = it.tag_id
 				AND t.user_id = it.user_id
 		WHERE i.user_id = '` + s.UserId + `' ` + idFilter + `
 			AND (i.soft_delete = false OR i.soft_delete IS NULL)
 			AND (
-				i.reactivate_at IS NULL OR 
+				i.reactivate_at IS NULL OR
 				(i.reactivate_at IS NOT NULL AND i.reactivate_at::DATE <= CURRENT_DATE)
 			)
 		GROUP BY 1, 2, 3, 4, 5
@@ -126,17 +126,17 @@ func (a *item) Upsert(ctx context.Context, m *[]*model.Item) (interface{}, error
     )
     ,unnest_data AS (
       SELECT
-        "id", user_id, "name", reactivate_at, 
+        "id", user_id, "name", reactivate_at,
 				soft_delete, updated_by, updated_at,
         tagsb, propsb,
-        propsb::JSONB->>'prop_key' prop_key,
-        propsb::JSONB->>'prop_value' prop_value,
-        tagsb::JSONB->>'id' tag_id
+        propsb::JSONB->>'Key' prop_key,
+        propsb::JSONB->>'Value' prop_value,
+        tagsb::JSONB->>'Id' tag_id
       FROM pre_unnest_data
     )
     ,core_upsert AS (
       INSERT INTO apps.items (
-				"id", user_id, "name", reactivate_at, soft_delete, 
+				"id", user_id, "name", reactivate_at, soft_delete,
 				updated_by, updated_at
 			)
       SELECT "id", user_id, "name", reactivate_at, soft_delete, updated_by, updated_at
@@ -149,9 +149,9 @@ func (a *item) Upsert(ctx context.Context, m *[]*model.Item) (interface{}, error
         updated_by = EXCLUDED.updated_by,
         updated_at = EXCLUDED.updated_at
 			WHERE (
-				apps.items."name" IS DISTINCT FROM EXCLUDED."name" OR 
-				apps.items.reactivate_at IS DISTINCT FROM EXCLUDED.reactivate_at OR 
-				apps.items.soft_delete IS DISTINCT FROM EXCLUDED.soft_delete OR 
+				apps.items."name" IS DISTINCT FROM EXCLUDED."name" OR
+				apps.items.reactivate_at IS DISTINCT FROM EXCLUDED.reactivate_at OR
+				apps.items.soft_delete IS DISTINCT FROM EXCLUDED.soft_delete OR
 				apps.items.updated_by IS DISTINCT FROM EXCLUDED.updated_by OR
 				apps.items.updated_at IS DISTINCT FROM EXCLUDED.updated_at
 			)

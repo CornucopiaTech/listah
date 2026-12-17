@@ -51,24 +51,20 @@ export const AppPageContentHeightTablet = `calc(100dvh - ${AppPageAllowanceTable
 
 
 export const ViewListBoxSize: {
-  // height: string,
   height: { xs: string, lg: string };
   width: string;
   overflowY: string;
 } = {
-  // height: `calc(${AppPageContentHeight} - 250px)`,
   height: { xs: AppPageContentHeightMobile, lg: AppPageContentHeight },
   width: '100%', overflowY: 'auto',    // Enables scrolling when content overflows
 }
 
 
 export const ListBoxSize: {
-  // height: string,
   height: { xs: string, sm: string, md: string };
   width: string;
   overflowY: string;
 } = {
-  // height: `calc(${AppPageContentHeight} - 200px)`,
   height: {
     xs: AppPageContentHeightMobile,
     sm: AppPageContentHeightTablet,

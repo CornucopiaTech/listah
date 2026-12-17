@@ -55,8 +55,7 @@ import {
   useUpdateItems,
 } from "./useUpdateItems";
 import {
-  type IItem,
-  type IItemFormProps,
+  type IItemProps,
 } from "../item";
 import {
   DefaultTag,
@@ -75,39 +74,55 @@ function AppItemFormTagAutocompleteField(): ReactNode {
   } = useUpdateItems() as unknown as IUpdateItemsContext;
   const { tagsSet } = formData;
   const theme: AppTheme = useTheme();
-  const [tagToDelete, setTagToDelete] = useState<{ c: any, p: any } | null>(null);
+
+  const defaultTagToDelete = { p: null, c: null }
+  const [tagToDelete, setTagToDelete] = useState<{ c: any, p: any }>(defaultTagToDelete);
   const serverTags = tags;
 
+  const yesDeleteTag = () => handleTagDeletePostConfirm({ ...tagToDelete, uInput: true });
+  const noKeepTag = () => handleTagDeletePostConfirm({ ...tagToDelete, uInput: false });
 
   function addNewTagProps({ value }: any) {
+    // Update the list of item props when a tag is added or removed.
+
+    // Get the current list of props
     const oldProps = form.getFieldValue('props');
+
+    // Get the props of all the tags that are currently in the item
     let newPropList: string[] = [];
     (value as ITag[]).forEach((iterTag: ITag) => {
       const iterTagProps = iterTag?.props ?? []
       newPropList = [...newPropList, ...iterTagProps]
     }, []);
+
+    // Removed dupes and sort the properties.
     newPropList = [...new Set(newPropList)].sort()
-    let newProps: IItemFormProps[] = [];
+
+    // Parse the new list of props to get the props that will be attached to the item.
+    let newProps: IItemProps[] = [];
     newPropList.filter(i => i !== "").forEach(
       (iterProp: string) => {
-        const inOldProp = oldProps.filter((i: IItemFormProps) => i.key == iterProp)
+        const inOldProp = oldProps.filter((i: IItemProps) => i.key == iterProp)
         if (inOldProp.length == 0) {
           newProps = [...newProps, { key: iterProp, value: "" }]
         } else {
           newProps = [...newProps, { key: iterProp, value: inOldProp[0].value || "" }]
         }
       }
-    )
-    newProps = newProps.sort((a: IItemFormProps, b: IItemFormProps) => b.value.localeCompare(a.value))
+    );
+
+    // Sort the props by key and set the new props object to the form field.
+    newProps = newProps.sort((a: IItemProps, b: IItemProps) => b.key.localeCompare(a.key))
     form.setFieldValue('props', newProps)
   }
 
   function handleTagsChange(parentF: any, childF: any, newValue: string | null) {
     const sval = newValue ? newValue : "";
-    if (sval == "") {
+    if (sval == "" && childF.state.value.id != "") {
       // If the value was deleted, replace the tag object with the default tag object.
-      // @ts-ignore
       setTagToDelete({ c: childF, p: parentF });
+    } else if (sval == "" && childF.state.value.id == "") {
+      handleTagDeletePostConfirm({ c: childF, p: parentF, uInput: true })
     } else {
       // If a nonzero value is added, then use the information to update the tag object.
       handleTagAdd(parentF, childF, newValue)
@@ -116,45 +131,63 @@ function AppItemFormTagAutocompleteField(): ReactNode {
 
   function handleTagAdd(parentF: any, childF: any, newValue: string | null) {
     const sval = newValue ? newValue : "";
+
+    // Get the list of tags from the parent field.
     const fField = parentF?.state?.value as unknown as ITag[] ?? [];
 
     // If a nonzero value is added, then use the information to update the tag object.
+    // Use the value passed to get the tag object from the full list of tags.
     const it = serverTags.filter((itt: ITag) => itt.name == sval);
+    // If the passed value is a known name of a tag, add the tag to the item
     if (it.length > 0) {
-      // If the passed value is a known name of a tag..
       childF.handleChange(it[0]);
       addNewTagProps({ value: [...fField, it[0]] })
     }
+    // Else, add the default tag to the item.
+    // This will be filtered out before saving if no tag is eventually selected before saving..
     else {
       childF.handleChange({ ...DefaultTag, name: sval });
     }
   }
 
-  function handleTagDeletePostConfirm(uInput: boolean) {
-    // if (yesDelete) {
-    if (uInput) {
-      // @ts-ignore
-      const par = tagToDelete?.p;
-      // @ts-ignore
-      const chd = tagToDelete?.c;
-      const fField = par?.state?.value as unknown as ITag[] ?? [];
-      const newTagList = fField.filter(fsv => fsv.id != chd.state.value.id);
-      addNewTagProps({ value: newTagList });
-      if (newTagList.filter(itt => itt.name !== "").length >= 1) {
-        const removeIdx = par.state.value.map(
-          (iF: ITag) => iF.id
-        ).indexOf(chd.state.value.id);
-        if (removeIdx > -1) {
-          par.removeValue(removeIdx);
-        }
-      } else {
-        chd.handleChange(DefaultTag);
+  function handleTagDeletePostConfirm({ p, c, uInput }: { p: any, c: any, uInput: boolean }) {
+    if (!uInput) {
+      setTagToDelete(defaultTagToDelete);
+      return
+    }
+
+    // Get the parent field of the tag to be deleted.
+    // @ts-ignore
+    const par = p;
+    // Get the child field of the tag to be deleted. I.e the specific instance/object in the tag list that would be deleted.
+    // @ts-ignore
+    const chd = c;
+    const fField = par?.state?.value as unknown as ITag[] ?? [];
+
+    // Filter out the tag that should be deleted from the list of tags.
+    const newTagList = fField.filter(fsv => fsv.id != chd.state.value.id);
+
+    // Change the tag props based on this new list of tags.
+    addNewTagProps({ value: newTagList });
+
+    // If there will be more than 1 tag left after removing the child tag, remove the index of the child tag from the parent tag.
+    if (newTagList.filter(itt => itt.name !== "").length >= 1) {
+      const removeIdx = par.state.value.map(
+        (iF: ITag) => iF.id
+      ).indexOf(chd.state.value.id);
+      if (removeIdx > -1) {
+        par.removeValue(removeIdx);
       }
     }
-    setTagToDelete(null);
+    // If there will be no tags left after removing the child tag, set the child tag to the default tag so that there would always be a tag object to manipulate.
+    else {
+      chd.handleChange(DefaultTag);
+    }
+    setTagToDelete(defaultTagToDelete);
   }
 
   const dialogTitle = tagToDelete?.c?.state.value.name ?? "";
+
   const dialogContent = (
     <Fragment>
       <Typography variant="body2">
@@ -181,11 +214,10 @@ function AppItemFormTagAutocompleteField(): ReactNode {
 
   const dialogActions = (
     <Stack direction="row" spacing={4}>
-      <Button variant="contained" onClick={() => handleTagDeletePostConfirm(false)}>Cancel</Button>
-      <Button variant="contained" color="error" onClick={() => handleTagDeletePostConfirm(true)}> Delete </Button>
+      <Button variant="contained" onClick={noKeepTag}>Cancel</Button>
+      <Button variant="contained" color="error" onClick={yesDeleteTag}> Delete </Button>
     </Stack>
   );
-
 
   const validator = {
     onChange: ({ value }: { value: ITag }) => validateItemTag(value as unknown as ITag, tagsSet),
@@ -198,7 +230,7 @@ function AppItemFormTagAutocompleteField(): ReactNode {
         (field: any) => {
           return <Fragment>
             <AlertDialog
-              openDialog={tagToDelete !== null}
+              openDialog={tagToDelete.p !== null}
               title={dialogTitle}
               content={dialogContent}
               actions={dialogActions}
@@ -211,54 +243,51 @@ function AppItemFormTagAutocompleteField(): ReactNode {
               </Button>
               {
                 field.state.value && field.state.value.length > 0 &&
-                <Grid container spacing={3} sx={{ width: '100%' }}>{
+                <Grid container spacing={3}>{
                   field.state.value && field.state.value.map((_: any, i: number) => {
                     return (
                       <form.Field key={i} name={`tags[${i}]`} validators={validator} >{
                         (subField: any) => {
-                          return (
-                            <Grid
-                              key={i} //Using the tag id as the key causes the form to lose focus when adding new tags to the form, especially when the form length is longer than the maximum allowed length of the dialog.
-                              size={{ xs: 12, sm: 6, lg: 4 }}>
-                              <Autocomplete
-                                slotProps={{ listbox: { sx: { fontSize: '14px', } }, }}
-                                size="small"
-                                id={"item-tag-" + i}
-                                autoHighlight
-                                options={serverTags.map((opt: ITag) => opt.name)}
-                                value={subField.state.value.name}
-                                inputValue={subField.state.value.name}
-                                onChange={
-                                  (e: SyntheticEvent<Element, Event>, newValue: string | null) => {
-                                    // Handles ONLY changes from the provided options.
-                                    e && e.preventDefault();
-                                    e && e.stopPropagation();
-                                    handleTagsChange(field, subField, newValue);
-                                  }
-                                }
-                                onInputChange={
-                                  (e: SyntheticEvent<Element, Event>, newValue: string) => {
-                                    // Handles both handwritten and provided option value changes.
-                                    e && e.preventDefault();
-                                    e && e.stopPropagation();
-                                    handleTagsChange(field, subField, newValue);
-                                  }
-                                }
-                                renderInput={
-                                  (params) =>
-                                    <TextField
-                                      error={subField.state.meta.errors.length > 0}
-                                      helperText={subField.state.meta.errors.join(', ')}
-                                      // slotProps causes autocorrect to stop working
-                                      margin="dense"
-                                      {...params}
-                                      label=""
-                                      // label={"tag " + (i + 1)}
-                                      variant="standard"
-                                    />
-                                }
-                              />
-                            </Grid>
+                          return (<Autocomplete key={i} //Using the tag id as the key causes the form to lose focus when adding new tags to the form, especially when the form length is longer than the maximum allowed length of the dialog.
+                            sx={{ width: "300px" }}
+                            slotProps={{ listbox: { sx: { fontSize: '14px', } }, }}
+                            size="small"
+                            id={"item-tag-" + i}
+                            autoHighlight
+                            options={serverTags.map((opt: ITag) => opt.name)}
+                            value={subField.state.value.name}
+                            inputValue={subField.state.value.name}
+                            onChange={
+                              (e: SyntheticEvent<Element, Event>, newValue: string | null) => {
+                                // Handles ONLY changes from the provided options.
+                                e && e.preventDefault();
+                                e && e.stopPropagation();
+                                handleTagsChange(field, subField, newValue);
+                              }
+                            }
+                            onInputChange={
+                              (e: SyntheticEvent<Element, Event>, newValue: string) => {
+                                // Handles both handwritten and provided option value changes.
+                                e && e.preventDefault();
+                                e && e.stopPropagation();
+                                handleTagsChange(field, subField, newValue);
+                              }
+                            }
+                            renderInput={
+                              (params) =>
+                                <TextField
+                                  error={subField.state.meta.errors.length > 0}
+                                  helperText={subField.state.meta.errors.join(', ')}
+                                  // slotProps causes autocorrect to stop working
+                                  margin="dense"
+                                  {...params}
+                                  label=""
+                                  // label={"tag " + (i + 1)}
+                                  variant="standard"
+                                />
+                            }
+
+                          />
                           )
                         }
                       }</form.Field>
@@ -305,7 +334,7 @@ export function UpdateItems() {
   if (tags.length > 0 && formData) {
     const suspension = [
       {
-        value: null,
+        value: 0,
         label: 'None',
       },
       {
@@ -337,41 +366,40 @@ export function UpdateItems() {
               children={(field: any) => {
                 const props = getFormTextFieldProps({ key: "name", field, });
                 // @ts-ignore
-                return <Grid sx={{ width: { xs: "90%", md: "45%" }, minWidth: "100px" }}><TextField {...props} /> </Grid>
+                return <TextField {...props} />
               }}
             />
             <form.Field key="suspension" name="suspension"
               children={(field: any) => {
-                return <Grid sx={{ width: { xs: "90%", md: "45%" }, minWidth: "100px" }}>
-                  <TextField
-                    id="view suspension"
-                    select
-                    label="view suspension"
-                    value={field.state.value}
-                    helperText="suspend item from view for"
-                    variant="standard"
-                    multiline
-                    size="small"
-                    margin="dense"
-                    fullWidth
-                    onChange={(e: ChangeEvent<HTMLTextAreaElement | HTMLInputElement>) => field.handleChange(e.target.value)} >
-                    {suspension.map((option) => (
-                      <MenuItem key={option.value} value={option.value ?? ""}>
-                        {option.label}
-                      </MenuItem>
-                    ))}
-                  </TextField>
-                </Grid>
+                return <TextField
+                  id="view suspension"
+                  select
+                  label="view suspension"
+                  value={field.state.value}
+                  helperText="suspend item from view for"
+                  variant="standard"
+                  multiline
+                  size="small"
+                  margin="dense"
+                  fullWidth
+                  onChange={(e: ChangeEvent<HTMLTextAreaElement | HTMLInputElement>) => field.handleChange(e.target.value)}
+                  sx={{ minWidth: "100px" }}
+                >
+                  {suspension.map((option) => (
+                    <MenuItem key={option.value} value={option.value ?? ""}>
+                      {option.label}
+                    </MenuItem>
+                  ))}
+                </TextField>
               }}
             />
             <form.Field key="note" name="note"
               children={(field: any) => {
                 const props = getFormTextFieldProps({ key: "note", field, });
                 // @ts-ignore
-                return <Grid sx={{ width: { xs: "90%", md: "45%" }, minWidth: "100px" }}><TextField key="note" {...props} /> </Grid>
+                return <TextField key="note" {...props} />
               }}
             />
-
             <form.Field name="props" mode="array">
               {
                 (field: any) => (
@@ -383,7 +411,7 @@ export function UpdateItems() {
                           (subField: any) => {
                             const cprops = getFormItemPropsArrayTextFieldProps({ key: "props", field, subField, idx: i });
                             // @ts-ignore
-                            return <Grid sx={{ width: { xs: "90%", md: "45%" }, minWidth: "100px" }}><TextField {...cprops} /> </Grid>
+                            return <TextField {...cprops} />
                           }
                         }</form.Field>
                       })

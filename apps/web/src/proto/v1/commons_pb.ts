@@ -12,7 +12,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file v1/commons.proto.
  */
 export const file_v1_commons: GenFile = /*@__PURE__*/
-  fileDesc("ChB2MS9jb21tb25zLnByb3RvEglsaXN0YWgudjEiqQEKA1RhZxIKCgJpZBgBIAEoCRIPCgd1c2VyX2lkGAIgASgJEgwKBG5hbWUYAyABKAkSDQoFcHJvcHMYBCADKAkSDQoFY291bnQYBSABKAUSEwoLc29mdF9kZWxldGUYBiABKAgSEwoKdXBkYXRlZF9ieRj0AyABKAkSLwoKdXBkYXRlZF9hdBj1AyABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wIoUBCg9Jbm5lclByb3BUYWdNYXASNAoFdmFsdWUYASADKAsyJS5saXN0YWgudjEuSW5uZXJQcm9wVGFnTWFwLlZhbHVlRW50cnkaPAoKVmFsdWVFbnRyeRILCgNrZXkYASABKAkSHQoFdmFsdWUYAiABKAsyDi5saXN0YWgudjEuVGFnOgI4ASIkCgZNYXBPYmoSCwoDa2V5GAEgASgJEg0KBXZhbHVlGAIgASgJIhsKClN0cmluZ0xpc3QSDQoFdmFsdWUYASADKAkiigEKDlRhZ1Byb3BlcnR5TWFwEjMKBXZhbHVlGAEgAygLMiQubGlzdGFoLnYxLlRhZ1Byb3BlcnR5TWFwLlZhbHVlRW50cnkaQwoKVmFsdWVFbnRyeRILCgNrZXkYASABKAkSJAoFdmFsdWUYAiABKAsyFS5saXN0YWgudjEuU3RyaW5nTGlzdDoCOAEiJgoISXRlbVByb3ASCwoDa2V5GAEgASgJEg0KBXZhbHVlGAIgASgJIuIBCgRJdGVtEgoKAmlkGAEgASgJEg8KB3VzZXJfaWQYAiABKAkSDAoEbmFtZRgDIAEoCRIcCgR0YWdzGAQgAygLMg4ubGlzdGFoLnYxLlRhZxIiCgVwcm9wcxgFIAMoCzITLmxpc3RhaC52MS5JdGVtUHJvcBITCgtzb2Z0X2RlbGV0ZRgGIAEoCBISCgpzdXNwZW5zaW9uGAogASgFEhMKCnVwZGF0ZWRfYnkY9AMgASgJEi8KCnVwZGF0ZWRfYXQY9QMgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcCK7AQoGRmlsdGVyEgoKAmlkGAEgASgJEg8KB3VzZXJfaWQYAiABKAkSDAoEbmFtZRgDIAEoCRIcCgR0YWdzGAQgAygLMg4ubGlzdGFoLnYxLlRhZxINCgVjb3VudBgFIAEoBRITCgtzb2Z0X2RlbGV0ZRgGIAEoCBITCgp1cGRhdGVkX2J5GPQDIAEoCRIvCgp1cGRhdGVkX2F0GPUDIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXAiRgoKUGFnaW5hdGlvbhIMCgRzaXplGAEgASgDEgwKBHBhZ2UYAiABKAMSDAoEc29ydBgDIAEoCRIOCgZ2b2x1bWUYBCABKAMiRAoJUmVhZFF1ZXJ5Eg8KB3VzZXJfaWQYASABKAkSCgoCaWQYAiABKAkSDAoEdGFncxgDIAMoCRIMCgR0ZXh0GAQgASgJIl8KC1JlYWRSZXF1ZXN0EiQKBXF1ZXJ5GPQDIAEoCzIULmxpc3RhaC52MS5SZWFkUXVlcnkSKgoKcGFnaW5hdGlvbhj1AyABKAsyFS5saXN0YWgudjEuUGFnaW5hdGlvbkIpWidjb3JudWNvcGlhL2xpc3RhaC9pbnRlcm5hbC9wa2cvcHJvdG8vdjFiBnByb3RvMw", [file_google_protobuf_timestamp]);
+  fileDesc("ChB2MS9jb21tb25zLnByb3RvEglsaXN0YWgudjEiqQEKA1RhZxIKCgJpZBgBIAEoCRIPCgd1c2VyX2lkGAIgASgJEgwKBG5hbWUYAyABKAkSDQoFcHJvcHMYBCADKAkSDQoFY291bnQYBSABKAUSEwoLc29mdF9kZWxldGUYBiABKAgSEwoKdXBkYXRlZF9ieRj0AyABKAkSLwoKdXBkYXRlZF9hdBj1AyABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wIi8KC1Byb3BlcnR5VGFnEiAKBXByb3BzGAEgAygLMhEubGlzdGFoLnYxLk1hcE9iaiIpCgtUYWdQcm9wZXJ0eRILCgNrZXkYASABKAkSDQoFdmFsdWUYAiADKAkiJAoGTWFwT2JqEgsKA2tleRgBIAEoCRINCgV2YWx1ZRgCIAEoCSIbCgpTdHJpbmdMaXN0Eg0KBXZhbHVlGAEgAygJIooBCg5UYWdQcm9wZXJ0eU1hcBIzCgV2YWx1ZRgBIAMoCzIkLmxpc3RhaC52MS5UYWdQcm9wZXJ0eU1hcC5WYWx1ZUVudHJ5GkMKClZhbHVlRW50cnkSCwoDa2V5GAEgASgJEiQKBXZhbHVlGAIgASgLMhUubGlzdGFoLnYxLlN0cmluZ0xpc3Q6AjgBIiYKCEl0ZW1Qcm9wEgsKA2tleRgBIAEoCRINCgV2YWx1ZRgCIAEoCSLiAQoESXRlbRIKCgJpZBgBIAEoCRIPCgd1c2VyX2lkGAIgASgJEgwKBG5hbWUYAyABKAkSHAoEdGFncxgEIAMoCzIOLmxpc3RhaC52MS5UYWcSIgoFcHJvcHMYBSADKAsyEy5saXN0YWgudjEuSXRlbVByb3ASEwoLc29mdF9kZWxldGUYBiABKAgSEgoKc3VzcGVuc2lvbhgKIAEoBRITCgp1cGRhdGVkX2J5GPQDIAEoCRIvCgp1cGRhdGVkX2F0GPUDIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXAiuwEKBkZpbHRlchIKCgJpZBgBIAEoCRIPCgd1c2VyX2lkGAIgASgJEgwKBG5hbWUYAyABKAkSHAoEdGFncxgEIAMoCzIOLmxpc3RhaC52MS5UYWcSDQoFY291bnQYBSABKAUSEwoLc29mdF9kZWxldGUYBiABKAgSEwoKdXBkYXRlZF9ieRj0AyABKAkSLwoKdXBkYXRlZF9hdBj1AyABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wIkYKClBhZ2luYXRpb24SDAoEc2l6ZRgBIAEoAxIMCgRwYWdlGAIgASgDEgwKBHNvcnQYAyABKAkSDgoGdm9sdW1lGAQgASgDIkQKCVJlYWRRdWVyeRIPCgd1c2VyX2lkGAEgASgJEgoKAmlkGAIgASgJEgwKBHRhZ3MYAyADKAkSDAoEdGV4dBgEIAEoCSJfCgtSZWFkUmVxdWVzdBIkCgVxdWVyeRj0AyABKAsyFC5saXN0YWgudjEuUmVhZFF1ZXJ5EioKCnBhZ2luYXRpb24Y9QMgASgLMhUubGlzdGFoLnYxLlBhZ2luYXRpb25CKVonY29ybnVjb3BpYS9saXN0YWgvaW50ZXJuYWwvcGtnL3Byb3RvL3YxYgZwcm90bzM", [file_google_protobuf_timestamp]);
 
 /**
  * @generated from message listah.v1.Tag
@@ -67,21 +67,43 @@ export const TagSchema: GenMessage<Tag> = /*@__PURE__*/
   messageDesc(file_v1_commons, 0);
 
 /**
- * @generated from message listah.v1.InnerPropTagMap
+ * @generated from message listah.v1.PropertyTag
  */
-export type InnerPropTagMap = Message<"listah.v1.InnerPropTagMap"> & {
+export type PropertyTag = Message<"listah.v1.PropertyTag"> & {
   /**
-   * @generated from field: map<string, listah.v1.Tag> value = 1;
+   * @generated from field: repeated listah.v1.MapObj props = 1;
    */
-  value: { [key: string]: Tag };
+  props: MapObj[];
 };
 
 /**
- * Describes the message listah.v1.InnerPropTagMap.
- * Use `create(InnerPropTagMapSchema)` to create a new message.
+ * Describes the message listah.v1.PropertyTag.
+ * Use `create(PropertyTagSchema)` to create a new message.
  */
-export const InnerPropTagMapSchema: GenMessage<InnerPropTagMap> = /*@__PURE__*/
+export const PropertyTagSchema: GenMessage<PropertyTag> = /*@__PURE__*/
   messageDesc(file_v1_commons, 1);
+
+/**
+ * @generated from message listah.v1.TagProperty
+ */
+export type TagProperty = Message<"listah.v1.TagProperty"> & {
+  /**
+   * @generated from field: string key = 1;
+   */
+  key: string;
+
+  /**
+   * @generated from field: repeated string value = 2;
+   */
+  value: string[];
+};
+
+/**
+ * Describes the message listah.v1.TagProperty.
+ * Use `create(TagPropertySchema)` to create a new message.
+ */
+export const TagPropertySchema: GenMessage<TagProperty> = /*@__PURE__*/
+  messageDesc(file_v1_commons, 2);
 
 /**
  * @generated from message listah.v1.MapObj
@@ -103,7 +125,7 @@ export type MapObj = Message<"listah.v1.MapObj"> & {
  * Use `create(MapObjSchema)` to create a new message.
  */
 export const MapObjSchema: GenMessage<MapObj> = /*@__PURE__*/
-  messageDesc(file_v1_commons, 2);
+  messageDesc(file_v1_commons, 3);
 
 /**
  * @generated from message listah.v1.StringList
@@ -120,7 +142,7 @@ export type StringList = Message<"listah.v1.StringList"> & {
  * Use `create(StringListSchema)` to create a new message.
  */
 export const StringListSchema: GenMessage<StringList> = /*@__PURE__*/
-  messageDesc(file_v1_commons, 3);
+  messageDesc(file_v1_commons, 4);
 
 /**
  * @generated from message listah.v1.TagPropertyMap
@@ -137,7 +159,7 @@ export type TagPropertyMap = Message<"listah.v1.TagPropertyMap"> & {
  * Use `create(TagPropertyMapSchema)` to create a new message.
  */
 export const TagPropertyMapSchema: GenMessage<TagPropertyMap> = /*@__PURE__*/
-  messageDesc(file_v1_commons, 4);
+  messageDesc(file_v1_commons, 5);
 
 /**
  * @generated from message listah.v1.ItemProp
@@ -159,7 +181,7 @@ export type ItemProp = Message<"listah.v1.ItemProp"> & {
  * Use `create(ItemPropSchema)` to create a new message.
  */
 export const ItemPropSchema: GenMessage<ItemProp> = /*@__PURE__*/
-  messageDesc(file_v1_commons, 5);
+  messageDesc(file_v1_commons, 6);
 
 /**
  * @generated from message listah.v1.Item
@@ -216,7 +238,7 @@ export type Item = Message<"listah.v1.Item"> & {
  * Use `create(ItemSchema)` to create a new message.
  */
 export const ItemSchema: GenMessage<Item> = /*@__PURE__*/
-  messageDesc(file_v1_commons, 6);
+  messageDesc(file_v1_commons, 7);
 
 /**
  * @generated from message listah.v1.Filter
@@ -268,7 +290,7 @@ export type Filter = Message<"listah.v1.Filter"> & {
  * Use `create(FilterSchema)` to create a new message.
  */
 export const FilterSchema: GenMessage<Filter> = /*@__PURE__*/
-  messageDesc(file_v1_commons, 7);
+  messageDesc(file_v1_commons, 8);
 
 /**
  * @generated from message listah.v1.Pagination
@@ -300,7 +322,7 @@ export type Pagination = Message<"listah.v1.Pagination"> & {
  * Use `create(PaginationSchema)` to create a new message.
  */
 export const PaginationSchema: GenMessage<Pagination> = /*@__PURE__*/
-  messageDesc(file_v1_commons, 8);
+  messageDesc(file_v1_commons, 9);
 
 /**
  * @generated from message listah.v1.ReadQuery
@@ -332,7 +354,7 @@ export type ReadQuery = Message<"listah.v1.ReadQuery"> & {
  * Use `create(ReadQuerySchema)` to create a new message.
  */
 export const ReadQuerySchema: GenMessage<ReadQuery> = /*@__PURE__*/
-  messageDesc(file_v1_commons, 9);
+  messageDesc(file_v1_commons, 10);
 
 /**
  * @generated from message listah.v1.ReadRequest
@@ -354,5 +376,5 @@ export type ReadRequest = Message<"listah.v1.ReadRequest"> & {
  * Use `create(ReadRequestSchema)` to create a new message.
  */
 export const ReadRequestSchema: GenMessage<ReadRequest> = /*@__PURE__*/
-  messageDesc(file_v1_commons, 10);
+  messageDesc(file_v1_commons, 11);
 

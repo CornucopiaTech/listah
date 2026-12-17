@@ -391,7 +391,6 @@ export function ViewTags(): ReactNode {
     return { ...t, count }
   });
 
-  console.info({ data: data.slice(0, 2), summary: summary.slice(0, 2) });
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
   const tagsChecked = useAppStore((state) => state.tagsChecked);

@@ -67,7 +67,7 @@ message ItemServiceReadTagPropertyRequest {
 
 }
 message ItemServiceReadTagPropertyResponse {
-  map<string,StringList> props = 1;
+  repeated TagProperty props = 1;
 
   ReadQuery query = 500;
   Pagination pagination = 501;

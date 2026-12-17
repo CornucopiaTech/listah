@@ -24,6 +24,9 @@ func (s *Server) UpsertItem(ctx context.Context, req *connect.Request[pb.ItemSer
 	if err != nil {
 		return nil, err
 	}
+
+	fmt.Printf("\n\n\n\n\n\nRequest %+v. \n Parsed %+v \n\n\n\n\n\n", req.Msg.Items, *(i[0]))
+
 	_, err = s.BunRepo.Item.Upsert(ctx, &i)
 	if err != nil {
 		return nil, err

@@ -102,7 +102,6 @@ export async function getFilter(opts: IReadRequest): Promise<IFilterReadResponse
 }
 
 export async function getFilterSummary(opts: IReadRequest): Promise<IFilterReadResponse> {
-  console.info("Filter API")
   const url = `/api/${ApiEndpoints.readFilterSummary}`;
   try {
     const token = await getToken();

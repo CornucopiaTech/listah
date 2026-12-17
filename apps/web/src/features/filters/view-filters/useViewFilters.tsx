@@ -160,7 +160,6 @@ export function ViewFiltersProvider({ children }: { children: ReactNode }) {
     const it = filters[idx];
     storeSetFilterScroll(idx);
     storeSetItemScroll(0);
-    console.info({ tags: it.tags.map(i => i.id) })
     const c = encodeState({
       query: {
         ...DefaultReadQuery,
@@ -213,7 +212,6 @@ export function ViewFiltersProvider({ children }: { children: ReactNode }) {
     mutation.mutate(deleted, {
       onSuccess: () => {
         pagination.resetPaging();
-        console.info({ pagination: pagination.paging });
         setFiltersChecked(new Set());
         setAllFiltersChecked(false);
         navigate({

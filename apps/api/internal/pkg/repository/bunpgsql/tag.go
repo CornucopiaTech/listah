@@ -17,7 +17,7 @@ type Tag interface {
 	Read(ctx context.Context, m *[]*model.Tag, s *model.RepoSearch) (int, error)
 	ReadSummary(ctx context.Context, m *[]*model.Tag, s *model.RepoSearch) (int, error)
 	ReadProperty(ctx context.Context, m *[]model.PropertyTags, s *model.RepoSearch) error
-	ReadIdProperty(ctx context.Context, m *[]model.TagPropertyMapModel, s *model.RepoSearch) error
+	ReadIdProperty(ctx context.Context, m *[]model.TagProperty, s *model.RepoSearch) error
 }
 
 type tag struct {
@@ -173,9 +173,9 @@ func (a *tag) ReadProperty(ctx context.Context, m *[]model.PropertyTags, s *mode
 	}
 
 	cte := ``
-	query := ` 
-		SELECT 
-			JSONB_BUILD_OBJECT(t.id, JSON_AGG(DISTINCT t.name)) props 
+	query := `
+		SELECT
+			JSONB_BUILD_OBJECT(t.id, JSON_AGG(DISTINCT t.name)) props
 		FROM apps.tags t
 			LEFT JOIN apps.tag_props tp
 				ON t.user_id = tp.user_id
@@ -195,7 +195,7 @@ func (a *tag) ReadProperty(ctx context.Context, m *[]model.PropertyTags, s *mode
 	return nil
 }
 
-func (a *tag) ReadIdProperty(ctx context.Context, m *[]model.TagPropertyMapModel, s *model.RepoSearch) error {
+func (a *tag) ReadIdProperty(ctx context.Context, m *[]model.TagProperty, s *model.RepoSearch) error {
 	ctx, span := otel.Tracer("tag-repository").Start(ctx, "TagRepository ReadIdProperty")
 	defer span.End()
 
@@ -210,9 +210,10 @@ func (a *tag) ReadIdProperty(ctx context.Context, m *[]model.TagPropertyMapModel
 
 	query := `
 		SELECT
-			JSONB_BUILD_OBJECT(t.id, 
-				JSONB_BUILD_OBJECT('value',  t.id, JSON_AGG(DISTINCT tp.prop))
-			) props
+			t.id "key",  JSON_AGG(DISTINCT tp.prop) "value"
+			--JSONB_BUILD_OBJECT(t.id,
+			--	JSONB_BUILD_OBJECT('value', JSON_AGG(DISTINCT tp.prop))
+			--) props
 		FROM apps.tags t
 			LEFT JOIN apps.tag_props tp
 				ON t.user_id = tp.user_id
@@ -249,7 +250,7 @@ func (a *tag) Upsert(ctx context.Context, m *[]*model.Tag) (interface{}, error) 
     ,unnest_data AS (
       SELECT
         "id", user_id, "name", elem_props.prop, soft_delete, updated_by, updated_at
-      FROM raw_data r 
+      FROM raw_data r
 				LEFT JOIN LATERAL  JSONB_ARRAY_ELEMENTS_TEXT(r.props::JSONB) elem_props(prop) ON TRUE
     )
     ,tag_upsert AS (
@@ -261,10 +262,10 @@ func (a *tag) Upsert(ctx context.Context, m *[]*model.Tag) (interface{}, error) 
         "name" = EXCLUDED."name",
 				soft_delete = EXCLUDED.soft_delete,
         updated_by = EXCLUDED.updated_by,
-        updated_at = EXCLUDED.updated_at 
+        updated_at = EXCLUDED.updated_at
 			WHERE (
-				apps.tags."name" IS DISTINCT FROM EXCLUDED."name" OR 
-				apps.tags.soft_delete IS DISTINCT FROM EXCLUDED.soft_delete OR 
+				apps.tags."name" IS DISTINCT FROM EXCLUDED."name" OR
+				apps.tags.soft_delete IS DISTINCT FROM EXCLUDED.soft_delete OR
 				apps.tags.updated_by IS DISTINCT FROM EXCLUDED.updated_by OR
 				apps.tags.updated_at IS DISTINCT FROM EXCLUDED.updated_at
 			)

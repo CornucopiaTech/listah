@@ -6,8 +6,11 @@ import type {
   ITagState,
   ITagSlice,
   IStore,
-  ITag,
 } from "@/app-types";
+
+import type {
+  ITag,
+} from "@/features";
 
 
 

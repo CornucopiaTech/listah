@@ -25,7 +25,6 @@ func (s *Server) ReadItem(ctx context.Context, req *connect.Request[pb.ItemServi
 		return nil, err
 	}
 
-	fmt.Printf("\n\n\n\n\n %+v \n\n\n\n\n", req.Msg)
 	sq, err := model.ReadRequestToRepoSearch(riq)
 	if err != nil {
 		return nil, err

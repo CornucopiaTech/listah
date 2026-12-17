@@ -3,7 +3,7 @@ import * as z from "zod";
 import {
 } from "@/app-types/pagination";
 import {
-  ZTag,
+  ZSlimTag,
 } from "@/features/tags/tag";
 import {
   ZReadQuery,
@@ -14,11 +14,11 @@ import {
 
 
 
-export const ZItemFormProps = z.object({
+export const ZItemProps = z.object({
   key: z.string().catch(''),
   value: z.string().catch(''),
 })
-export type IItemFormProps = z.infer<typeof ZItemFormProps>;
+export type IItemProps = z.infer<typeof ZItemProps>;
 
 // Item Definitions
 export const ZItemForm = z.object({
@@ -26,8 +26,8 @@ export const ZItemForm = z.object({
   userId: z.string().catch(''),
   name: z.string().catch(''),
   note: z.string().catch(""),
-  props: z.array(ZItemFormProps).catch([]),
-  tags: z.array(ZTag).catch([]),
+  props: z.array(ZItemProps).catch([]),
+  tags: z.array(ZSlimTag).catch([]),
   softDelete: z.nullish(z.boolean().catch(false)),
   suspension: z.nullish(z.int()),
 });
@@ -41,10 +41,8 @@ export const ZItem = z.object({
   userId: z.string().catch(''),
   name: z.string().catch(''),
   note: z.string().catch(""),
-  tags: z.array(z.string()).catch([]),
-  props: z.any(),
-  tagObjs: z.nullish(z.array(ZTag)).catch([]),
-  propObjs: z.nullish(z.array(ZItemFormProps)).catch([]),
+  props: z.array(ZItemProps).catch([]),
+  tags: z.array(ZSlimTag).catch([]),
   softDelete: z.nullish(z.boolean()).catch(false),
   suspension: z.nullish(z.int()),
   tempUpdatedAt: z.nullish(z.date()).catch(new Date()),
@@ -63,9 +61,7 @@ export const DefaultItem = {
   name: "",
   note: "",
   tags: [],
-  props: {},
-  tagObjs: [],
-  propObjs: [],
+  props: [],
   softDelete: false,
   suspension: null,
   updatedAt: "",

@@ -607,7 +607,7 @@ func (x *ItemServiceReadTagPropertyRequest) GetPagination() *Pagination {
 
 type ItemServiceReadTagPropertyResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Props         map[string]*StringList `protobuf:"bytes,1,rep,name=props,proto3" json:"props,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	Props         []*TagProperty         `protobuf:"bytes,1,rep,name=props,proto3" json:"props,omitempty"`
 	Query         *ReadQuery             `protobuf:"bytes,500,opt,name=query,proto3" json:"query,omitempty"`
 	Pagination    *Pagination            `protobuf:"bytes,501,opt,name=pagination,proto3" json:"pagination,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -644,7 +644,7 @@ func (*ItemServiceReadTagPropertyResponse) Descriptor() ([]byte, []int) {
 	return file_v1_item_proto_rawDescGZIP(), []int{11}
 }
 
-func (x *ItemServiceReadTagPropertyResponse) GetProps() map[string]*StringList {
+func (x *ItemServiceReadTagPropertyResponse) GetProps() []*TagProperty {
 	if x != nil {
 		return x.Props
 	}
@@ -720,8 +720,7 @@ func (x *ItemServiceReadPropertyTagsRequest) GetPagination() *Pagination {
 
 type ItemServiceReadPropertyTagsResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Prop          string                 `protobuf:"bytes,1,opt,name=prop,proto3" json:"prop,omitempty"`
-	Tags          []*Tag                 `protobuf:"bytes,2,rep,name=tags,proto3" json:"tags,omitempty"`
+	PropTags      []*PropertyTag         `protobuf:"bytes,1,rep,name=prop_tags,json=propTags,proto3" json:"prop_tags,omitempty"`
 	Query         *ReadQuery             `protobuf:"bytes,500,opt,name=query,proto3" json:"query,omitempty"`
 	Pagination    *Pagination            `protobuf:"bytes,501,opt,name=pagination,proto3" json:"pagination,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -758,16 +757,9 @@ func (*ItemServiceReadPropertyTagsResponse) Descriptor() ([]byte, []int) {
 	return file_v1_item_proto_rawDescGZIP(), []int{13}
 }
 
-func (x *ItemServiceReadPropertyTagsResponse) GetProp() string {
+func (x *ItemServiceReadPropertyTagsResponse) GetPropTags() []*PropertyTag {
 	if x != nil {
-		return x.Prop
-	}
-	return ""
-}
-
-func (x *ItemServiceReadPropertyTagsResponse) GetTags() []*Tag {
-	if x != nil {
-		return x.Tags
+		return x.PropTags
 	}
 	return nil
 }
@@ -1157,25 +1149,20 @@ const file_v1_item_proto_rawDesc = "" +
 	"\x05query\x18\xf4\x03 \x01(\v2\x14.listah.v1.ReadQueryR\x05query\x126\n" +
 	"\n" +
 	"pagination\x18\xf5\x03 \x01(\v2\x15.listah.v1.PaginationR\n" +
-	"pagination\"\xaa\x02\n" +
-	"\"ItemServiceReadTagPropertyResponse\x12N\n" +
-	"\x05props\x18\x01 \x03(\v28.listah.v1.ItemServiceReadTagPropertyResponse.PropsEntryR\x05props\x12+\n" +
+	"pagination\"\xb7\x01\n" +
+	"\"ItemServiceReadTagPropertyResponse\x12,\n" +
+	"\x05props\x18\x01 \x03(\v2\x16.listah.v1.TagPropertyR\x05props\x12+\n" +
 	"\x05query\x18\xf4\x03 \x01(\v2\x14.listah.v1.ReadQueryR\x05query\x126\n" +
 	"\n" +
 	"pagination\x18\xf5\x03 \x01(\v2\x15.listah.v1.PaginationR\n" +
-	"pagination\x1aO\n" +
-	"\n" +
-	"PropsEntry\x12\x10\n" +
-	"\x03key\x18\x01 \x01(\tR\x03key\x12+\n" +
-	"\x05value\x18\x02 \x01(\v2\x15.listah.v1.StringListR\x05value:\x028\x01\"\x89\x01\n" +
+	"pagination\"\x89\x01\n" +
 	"\"ItemServiceReadPropertyTagsRequest\x12+\n" +
 	"\x05query\x18\xf4\x03 \x01(\v2\x14.listah.v1.ReadQueryR\x05query\x126\n" +
 	"\n" +
 	"pagination\x18\xf5\x03 \x01(\v2\x15.listah.v1.PaginationR\n" +
-	"pagination\"\xc2\x01\n" +
-	"#ItemServiceReadPropertyTagsResponse\x12\x12\n" +
-	"\x04prop\x18\x01 \x01(\tR\x04prop\x12\"\n" +
-	"\x04tags\x18\x02 \x03(\v2\x0e.listah.v1.TagR\x04tags\x12+\n" +
+	"pagination\"\xbf\x01\n" +
+	"#ItemServiceReadPropertyTagsResponse\x123\n" +
+	"\tprop_tags\x18\x01 \x03(\v2\x16.listah.v1.PropertyTagR\bpropTags\x12+\n" +
 	"\x05query\x18\xf4\x03 \x01(\v2\x14.listah.v1.ReadQueryR\x05query\x126\n" +
 	"\n" +
 	"pagination\x18\xf5\x03 \x01(\v2\x15.listah.v1.PaginationR\n" +
@@ -1235,7 +1222,7 @@ func file_v1_item_proto_rawDescGZIP() []byte {
 	return file_v1_item_proto_rawDescData
 }
 
-var file_v1_item_proto_msgTypes = make([]protoimpl.MessageInfo, 23)
+var file_v1_item_proto_msgTypes = make([]protoimpl.MessageInfo, 22)
 var file_v1_item_proto_goTypes = []any{
 	(*ItemServiceReadItemRequest)(nil),           // 0: listah.v1.ItemServiceReadItemRequest
 	(*ItemServiceReadItemResponse)(nil),          // 1: listah.v1.ItemServiceReadItemResponse
@@ -1259,83 +1246,83 @@ var file_v1_item_proto_goTypes = []any{
 	(*ItemServiceUpsertFilterResponse)(nil),      // 19: listah.v1.ItemServiceUpsertFilterResponse
 	nil,                                          // 20: listah.v1.ItemServiceReadTagResponse.TagidPropMapEntry
 	nil,                                          // 21: listah.v1.ItemServiceReadTagSummaryResponse.TagidPropMapEntry
-	nil,                                          // 22: listah.v1.ItemServiceReadTagPropertyResponse.PropsEntry
-	(*ReadQuery)(nil),                            // 23: listah.v1.ReadQuery
-	(*Pagination)(nil),                           // 24: listah.v1.Pagination
-	(*Item)(nil),                                 // 25: listah.v1.Item
-	(*Tag)(nil),                                  // 26: listah.v1.Tag
-	(*Filter)(nil),                               // 27: listah.v1.Filter
-	(*StringList)(nil),                           // 28: listah.v1.StringList
+	(*ReadQuery)(nil),                            // 22: listah.v1.ReadQuery
+	(*Pagination)(nil),                           // 23: listah.v1.Pagination
+	(*Item)(nil),                                 // 24: listah.v1.Item
+	(*Tag)(nil),                                  // 25: listah.v1.Tag
+	(*TagProperty)(nil),                          // 26: listah.v1.TagProperty
+	(*PropertyTag)(nil),                          // 27: listah.v1.PropertyTag
+	(*Filter)(nil),                               // 28: listah.v1.Filter
+	(*StringList)(nil),                           // 29: listah.v1.StringList
 }
 var file_v1_item_proto_depIdxs = []int32{
-	23, // 0: listah.v1.ItemServiceReadItemRequest.query:type_name -> listah.v1.ReadQuery
-	24, // 1: listah.v1.ItemServiceReadItemRequest.pagination:type_name -> listah.v1.Pagination
-	25, // 2: listah.v1.ItemServiceReadItemResponse.items:type_name -> listah.v1.Item
-	23, // 3: listah.v1.ItemServiceReadItemResponse.query:type_name -> listah.v1.ReadQuery
-	24, // 4: listah.v1.ItemServiceReadItemResponse.pagination:type_name -> listah.v1.Pagination
-	25, // 5: listah.v1.ItemServiceUpsertItemRequest.items:type_name -> listah.v1.Item
-	23, // 6: listah.v1.ItemServiceReadTagRequest.query:type_name -> listah.v1.ReadQuery
-	24, // 7: listah.v1.ItemServiceReadTagRequest.pagination:type_name -> listah.v1.Pagination
-	26, // 8: listah.v1.ItemServiceReadTagResponse.tags:type_name -> listah.v1.Tag
+	22, // 0: listah.v1.ItemServiceReadItemRequest.query:type_name -> listah.v1.ReadQuery
+	23, // 1: listah.v1.ItemServiceReadItemRequest.pagination:type_name -> listah.v1.Pagination
+	24, // 2: listah.v1.ItemServiceReadItemResponse.items:type_name -> listah.v1.Item
+	22, // 3: listah.v1.ItemServiceReadItemResponse.query:type_name -> listah.v1.ReadQuery
+	23, // 4: listah.v1.ItemServiceReadItemResponse.pagination:type_name -> listah.v1.Pagination
+	24, // 5: listah.v1.ItemServiceUpsertItemRequest.items:type_name -> listah.v1.Item
+	22, // 6: listah.v1.ItemServiceReadTagRequest.query:type_name -> listah.v1.ReadQuery
+	23, // 7: listah.v1.ItemServiceReadTagRequest.pagination:type_name -> listah.v1.Pagination
+	25, // 8: listah.v1.ItemServiceReadTagResponse.tags:type_name -> listah.v1.Tag
 	20, // 9: listah.v1.ItemServiceReadTagResponse.tagid_prop_map:type_name -> listah.v1.ItemServiceReadTagResponse.TagidPropMapEntry
-	23, // 10: listah.v1.ItemServiceReadTagResponse.query:type_name -> listah.v1.ReadQuery
-	24, // 11: listah.v1.ItemServiceReadTagResponse.pagination:type_name -> listah.v1.Pagination
-	23, // 12: listah.v1.ItemServiceReadTagSummaryRequest.query:type_name -> listah.v1.ReadQuery
-	24, // 13: listah.v1.ItemServiceReadTagSummaryRequest.pagination:type_name -> listah.v1.Pagination
-	26, // 14: listah.v1.ItemServiceReadTagSummaryResponse.tags:type_name -> listah.v1.Tag
+	22, // 10: listah.v1.ItemServiceReadTagResponse.query:type_name -> listah.v1.ReadQuery
+	23, // 11: listah.v1.ItemServiceReadTagResponse.pagination:type_name -> listah.v1.Pagination
+	22, // 12: listah.v1.ItemServiceReadTagSummaryRequest.query:type_name -> listah.v1.ReadQuery
+	23, // 13: listah.v1.ItemServiceReadTagSummaryRequest.pagination:type_name -> listah.v1.Pagination
+	25, // 14: listah.v1.ItemServiceReadTagSummaryResponse.tags:type_name -> listah.v1.Tag
 	21, // 15: listah.v1.ItemServiceReadTagSummaryResponse.tagid_prop_map:type_name -> listah.v1.ItemServiceReadTagSummaryResponse.TagidPropMapEntry
-	23, // 16: listah.v1.ItemServiceReadTagSummaryResponse.query:type_name -> listah.v1.ReadQuery
-	24, // 17: listah.v1.ItemServiceReadTagSummaryResponse.pagination:type_name -> listah.v1.Pagination
-	26, // 18: listah.v1.ItemServiceUpsertTagRequest.tags:type_name -> listah.v1.Tag
-	23, // 19: listah.v1.ItemServiceReadTagPropertyRequest.query:type_name -> listah.v1.ReadQuery
-	24, // 20: listah.v1.ItemServiceReadTagPropertyRequest.pagination:type_name -> listah.v1.Pagination
-	22, // 21: listah.v1.ItemServiceReadTagPropertyResponse.props:type_name -> listah.v1.ItemServiceReadTagPropertyResponse.PropsEntry
-	23, // 22: listah.v1.ItemServiceReadTagPropertyResponse.query:type_name -> listah.v1.ReadQuery
-	24, // 23: listah.v1.ItemServiceReadTagPropertyResponse.pagination:type_name -> listah.v1.Pagination
-	23, // 24: listah.v1.ItemServiceReadPropertyTagsRequest.query:type_name -> listah.v1.ReadQuery
-	24, // 25: listah.v1.ItemServiceReadPropertyTagsRequest.pagination:type_name -> listah.v1.Pagination
-	26, // 26: listah.v1.ItemServiceReadPropertyTagsResponse.tags:type_name -> listah.v1.Tag
-	23, // 27: listah.v1.ItemServiceReadPropertyTagsResponse.query:type_name -> listah.v1.ReadQuery
-	24, // 28: listah.v1.ItemServiceReadPropertyTagsResponse.pagination:type_name -> listah.v1.Pagination
-	23, // 29: listah.v1.ItemServiceReadFilterRequest.query:type_name -> listah.v1.ReadQuery
-	24, // 30: listah.v1.ItemServiceReadFilterRequest.pagination:type_name -> listah.v1.Pagination
-	27, // 31: listah.v1.ItemServiceReadFilterResponse.filters:type_name -> listah.v1.Filter
-	23, // 32: listah.v1.ItemServiceReadFilterResponse.query:type_name -> listah.v1.ReadQuery
-	24, // 33: listah.v1.ItemServiceReadFilterResponse.pagination:type_name -> listah.v1.Pagination
-	23, // 34: listah.v1.ItemServiceReadFilterSummaryRequest.query:type_name -> listah.v1.ReadQuery
-	24, // 35: listah.v1.ItemServiceReadFilterSummaryRequest.pagination:type_name -> listah.v1.Pagination
-	27, // 36: listah.v1.ItemServiceReadFilterSummaryResponse.filters:type_name -> listah.v1.Filter
-	23, // 37: listah.v1.ItemServiceReadFilterSummaryResponse.query:type_name -> listah.v1.ReadQuery
-	24, // 38: listah.v1.ItemServiceReadFilterSummaryResponse.pagination:type_name -> listah.v1.Pagination
-	27, // 39: listah.v1.ItemServiceUpsertFilterRequest.filters:type_name -> listah.v1.Filter
-	28, // 40: listah.v1.ItemServiceReadTagResponse.TagidPropMapEntry.value:type_name -> listah.v1.StringList
-	28, // 41: listah.v1.ItemServiceReadTagSummaryResponse.TagidPropMapEntry.value:type_name -> listah.v1.StringList
-	28, // 42: listah.v1.ItemServiceReadTagPropertyResponse.PropsEntry.value:type_name -> listah.v1.StringList
-	0,  // 43: listah.v1.ItemService.ReadItem:input_type -> listah.v1.ItemServiceReadItemRequest
-	2,  // 44: listah.v1.ItemService.UpsertItem:input_type -> listah.v1.ItemServiceUpsertItemRequest
-	10, // 45: listah.v1.ItemService.ReadTagProperty:input_type -> listah.v1.ItemServiceReadTagPropertyRequest
-	12, // 46: listah.v1.ItemService.ReadPropertyTags:input_type -> listah.v1.ItemServiceReadPropertyTagsRequest
-	4,  // 47: listah.v1.ItemService.ReadTag:input_type -> listah.v1.ItemServiceReadTagRequest
-	6,  // 48: listah.v1.ItemService.ReadTagSummary:input_type -> listah.v1.ItemServiceReadTagSummaryRequest
-	8,  // 49: listah.v1.ItemService.UpsertTag:input_type -> listah.v1.ItemServiceUpsertTagRequest
-	14, // 50: listah.v1.ItemService.ReadFilter:input_type -> listah.v1.ItemServiceReadFilterRequest
-	16, // 51: listah.v1.ItemService.ReadFilterSummary:input_type -> listah.v1.ItemServiceReadFilterSummaryRequest
-	18, // 52: listah.v1.ItemService.UpsertFilter:input_type -> listah.v1.ItemServiceUpsertFilterRequest
-	1,  // 53: listah.v1.ItemService.ReadItem:output_type -> listah.v1.ItemServiceReadItemResponse
-	3,  // 54: listah.v1.ItemService.UpsertItem:output_type -> listah.v1.ItemServiceUpsertItemResponse
-	11, // 55: listah.v1.ItemService.ReadTagProperty:output_type -> listah.v1.ItemServiceReadTagPropertyResponse
-	13, // 56: listah.v1.ItemService.ReadPropertyTags:output_type -> listah.v1.ItemServiceReadPropertyTagsResponse
-	5,  // 57: listah.v1.ItemService.ReadTag:output_type -> listah.v1.ItemServiceReadTagResponse
-	7,  // 58: listah.v1.ItemService.ReadTagSummary:output_type -> listah.v1.ItemServiceReadTagSummaryResponse
-	9,  // 59: listah.v1.ItemService.UpsertTag:output_type -> listah.v1.ItemServiceUpsertTagResponse
-	15, // 60: listah.v1.ItemService.ReadFilter:output_type -> listah.v1.ItemServiceReadFilterResponse
-	17, // 61: listah.v1.ItemService.ReadFilterSummary:output_type -> listah.v1.ItemServiceReadFilterSummaryResponse
-	19, // 62: listah.v1.ItemService.UpsertFilter:output_type -> listah.v1.ItemServiceUpsertFilterResponse
-	53, // [53:63] is the sub-list for method output_type
-	43, // [43:53] is the sub-list for method input_type
-	43, // [43:43] is the sub-list for extension type_name
-	43, // [43:43] is the sub-list for extension extendee
-	0,  // [0:43] is the sub-list for field type_name
+	22, // 16: listah.v1.ItemServiceReadTagSummaryResponse.query:type_name -> listah.v1.ReadQuery
+	23, // 17: listah.v1.ItemServiceReadTagSummaryResponse.pagination:type_name -> listah.v1.Pagination
+	25, // 18: listah.v1.ItemServiceUpsertTagRequest.tags:type_name -> listah.v1.Tag
+	22, // 19: listah.v1.ItemServiceReadTagPropertyRequest.query:type_name -> listah.v1.ReadQuery
+	23, // 20: listah.v1.ItemServiceReadTagPropertyRequest.pagination:type_name -> listah.v1.Pagination
+	26, // 21: listah.v1.ItemServiceReadTagPropertyResponse.props:type_name -> listah.v1.TagProperty
+	22, // 22: listah.v1.ItemServiceReadTagPropertyResponse.query:type_name -> listah.v1.ReadQuery
+	23, // 23: listah.v1.ItemServiceReadTagPropertyResponse.pagination:type_name -> listah.v1.Pagination
+	22, // 24: listah.v1.ItemServiceReadPropertyTagsRequest.query:type_name -> listah.v1.ReadQuery
+	23, // 25: listah.v1.ItemServiceReadPropertyTagsRequest.pagination:type_name -> listah.v1.Pagination
+	27, // 26: listah.v1.ItemServiceReadPropertyTagsResponse.prop_tags:type_name -> listah.v1.PropertyTag
+	22, // 27: listah.v1.ItemServiceReadPropertyTagsResponse.query:type_name -> listah.v1.ReadQuery
+	23, // 28: listah.v1.ItemServiceReadPropertyTagsResponse.pagination:type_name -> listah.v1.Pagination
+	22, // 29: listah.v1.ItemServiceReadFilterRequest.query:type_name -> listah.v1.ReadQuery
+	23, // 30: listah.v1.ItemServiceReadFilterRequest.pagination:type_name -> listah.v1.Pagination
+	28, // 31: listah.v1.ItemServiceReadFilterResponse.filters:type_name -> listah.v1.Filter
+	22, // 32: listah.v1.ItemServiceReadFilterResponse.query:type_name -> listah.v1.ReadQuery
+	23, // 33: listah.v1.ItemServiceReadFilterResponse.pagination:type_name -> listah.v1.Pagination
+	22, // 34: listah.v1.ItemServiceReadFilterSummaryRequest.query:type_name -> listah.v1.ReadQuery
+	23, // 35: listah.v1.ItemServiceReadFilterSummaryRequest.pagination:type_name -> listah.v1.Pagination
+	28, // 36: listah.v1.ItemServiceReadFilterSummaryResponse.filters:type_name -> listah.v1.Filter
+	22, // 37: listah.v1.ItemServiceReadFilterSummaryResponse.query:type_name -> listah.v1.ReadQuery
+	23, // 38: listah.v1.ItemServiceReadFilterSummaryResponse.pagination:type_name -> listah.v1.Pagination
+	28, // 39: listah.v1.ItemServiceUpsertFilterRequest.filters:type_name -> listah.v1.Filter
+	29, // 40: listah.v1.ItemServiceReadTagResponse.TagidPropMapEntry.value:type_name -> listah.v1.StringList
+	29, // 41: listah.v1.ItemServiceReadTagSummaryResponse.TagidPropMapEntry.value:type_name -> listah.v1.StringList
+	0,  // 42: listah.v1.ItemService.ReadItem:input_type -> listah.v1.ItemServiceReadItemRequest
+	2,  // 43: listah.v1.ItemService.UpsertItem:input_type -> listah.v1.ItemServiceUpsertItemRequest
+	10, // 44: listah.v1.ItemService.ReadTagProperty:input_type -> listah.v1.ItemServiceReadTagPropertyRequest
+	12, // 45: listah.v1.ItemService.ReadPropertyTags:input_type -> listah.v1.ItemServiceReadPropertyTagsRequest
+	4,  // 46: listah.v1.ItemService.ReadTag:input_type -> listah.v1.ItemServiceReadTagRequest
+	6,  // 47: listah.v1.ItemService.ReadTagSummary:input_type -> listah.v1.ItemServiceReadTagSummaryRequest
+	8,  // 48: listah.v1.ItemService.UpsertTag:input_type -> listah.v1.ItemServiceUpsertTagRequest
+	14, // 49: listah.v1.ItemService.ReadFilter:input_type -> listah.v1.ItemServiceReadFilterRequest
+	16, // 50: listah.v1.ItemService.ReadFilterSummary:input_type -> listah.v1.ItemServiceReadFilterSummaryRequest
+	18, // 51: listah.v1.ItemService.UpsertFilter:input_type -> listah.v1.ItemServiceUpsertFilterRequest
+	1,  // 52: listah.v1.ItemService.ReadItem:output_type -> listah.v1.ItemServiceReadItemResponse
+	3,  // 53: listah.v1.ItemService.UpsertItem:output_type -> listah.v1.ItemServiceUpsertItemResponse
+	11, // 54: listah.v1.ItemService.ReadTagProperty:output_type -> listah.v1.ItemServiceReadTagPropertyResponse
+	13, // 55: listah.v1.ItemService.ReadPropertyTags:output_type -> listah.v1.ItemServiceReadPropertyTagsResponse
+	5,  // 56: listah.v1.ItemService.ReadTag:output_type -> listah.v1.ItemServiceReadTagResponse
+	7,  // 57: listah.v1.ItemService.ReadTagSummary:output_type -> listah.v1.ItemServiceReadTagSummaryResponse
+	9,  // 58: listah.v1.ItemService.UpsertTag:output_type -> listah.v1.ItemServiceUpsertTagResponse
+	15, // 59: listah.v1.ItemService.ReadFilter:output_type -> listah.v1.ItemServiceReadFilterResponse
+	17, // 60: listah.v1.ItemService.ReadFilterSummary:output_type -> listah.v1.ItemServiceReadFilterSummaryResponse
+	19, // 61: listah.v1.ItemService.UpsertFilter:output_type -> listah.v1.ItemServiceUpsertFilterResponse
+	52, // [52:62] is the sub-list for method output_type
+	42, // [42:52] is the sub-list for method input_type
+	42, // [42:42] is the sub-list for extension type_name
+	42, // [42:42] is the sub-list for extension extendee
+	0,  // [0:42] is the sub-list for field type_name
 }
 
 func init() { file_v1_item_proto_init() }
@@ -1350,7 +1337,7 @@ func file_v1_item_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_v1_item_proto_rawDesc), len(file_v1_item_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   23,
+			NumMessages:   22,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

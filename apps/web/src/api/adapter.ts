@@ -106,8 +106,6 @@ export function adaptItems(tags: IItem[]): DbItem[] {
     note: val.note,
     tags: val.tags,
     props: val.props,
-    tag_objs: val.tagObjs,
-    prop_objs: val.propObjs,
     soft_delete: val.softDelete,
     suspension: val.suspension,
     updated_at: val.updatedAt,

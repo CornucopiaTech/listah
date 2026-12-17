@@ -12,7 +12,7 @@ import Select from '@mui/material/Select';
 import InputLabel from '@mui/material/InputLabel';
 import MenuItem from '@mui/material/MenuItem';
 import FormControl from '@mui/material/FormControl';
-import TagIcon from '@mui/icons-material/Tag';
+import CategoryIcon from '@mui/icons-material/Category';
 import DeleteIcon from '@mui/icons-material/Delete';
 import SpeedDial from '@mui/material/SpeedDial';
 import SpeedDialIcon from '@mui/material/SpeedDialIcon';
@@ -35,10 +35,6 @@ import type {
 import {
   PagingContext,
 } from "@/hooks/context";
-// import {
-//   type IViewTagsContext,
-//   useViewTags,
-// } from "./useViewTags";
 import {
   type IViewFiltersContext,
   useViewFilters,
@@ -74,18 +70,11 @@ export function ViewFiltersShell({ children }: { children: ReactNode }) {
   const canBulkDelete = allFiltersChecked || filtersChecked.size > 0;
   const deleteButtonAction = canBulkDelete ? bulkDelete : () => undefined;
   const deleteButtonColor = canBulkDelete ? "primary.dark" : "text.disabled";
-  const speedIconSx = {
-    // backgroundColor: 'inherit',
-    // // color: 'primary.main',
-    // color: 'secondary.main',
-    // '&:hover': {
-    //   backgroundColor: 'inherit',
-    // },
-  };
+  const speedIconSx = {};
   const speedDialActions = [
     {
-      name: "add new tag",
-      icon: <TagIcon sx={speedIconSx} />,
+      name: "add new filter",
+      icon: <CategoryIcon sx={speedIconSx} />,
       onClick: addNewFilterClick
     },
     {
@@ -170,23 +159,13 @@ export function ViewFiltersShell({ children }: { children: ReactNode }) {
                   open: true,
                   title: action.name,
                 },
-                // fab: {
-                //   sx: {
-                //     bgcolor: 'secondary.main',
-                //     '&:hover': {
-                //       bgcolor: 'secondary.dark',
-                //     },
-                //   },
-                // },
+
                 staticTooltipLabel: {
                   sx: {
                     maxWidth: 'none',
                     whiteSpace: 'nowrap',
                     backgroundColor: "primary.main",
                     color: "primary.contrastText",
-                    // '&:hover': {
-                    //   bgcolor: 'secondary.dark',
-                    // },
                   },
                 },
               }}
