@@ -1,0 +1,185 @@
+databaseChangeLog:
+  - changeSet:
+      id: "0.0.0"
+      author: "Kelechi Berquist"
+      labels: "root-migration"
+      context: "0.0.0"
+      comment: "Initial migration"
+      preconditions:
+        - onFail: MARK_RAN # Options: HALT, CONTINUE, MARK_RAN, WARN
+          not:
+            # Items
+            - uniqueConstraintExists:
+                constraintName: unique_items_id_userid
+                schemaName: apps
+                tableName: items
+            
+            # Item Tags
+            - uniqueConstraintExists:
+                constraintName: unique_itemtags_userid_itemid_tagid
+                schemaName: apps
+                tableName: item_tags
+            - foreignKeyConstraintExists:
+                constraintName: fk_itemtags_itemid
+                schemaName: apps
+                tableName: item_tags
+            - foreignKeyConstraintExists:
+                constraintName: fk_itemtags_tagid
+                schemaName: apps
+                tableName: item_tags
+
+            # Items Props
+            - uniqueConstraintExists:
+                constraintName: unique_itemprops_itemid_userid_propkey
+                schemaName: apps
+                tableName: item_props
+            - foreignKeyConstraintExists:
+                constraintName: fk_itemprops_itemid
+                schemaName: apps
+                tableName: item_props
+
+      changes:
+        # Items
+        - createTable:
+            schemaName: apps
+            tableName: items
+            ifNotExists: true
+            columns:
+              - column:
+                  name: id
+                  type: varchar
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: user_id
+                  type: varchar
+                  constraints:
+                    nullable: false
+              - column:
+                  name: name
+                  type: varchar
+              - column:
+                  name: reactivate_at
+                  type: timestamptz
+              - column:
+                  name: soft_delete
+                  type: boolean
+                  defaultValueBoolean: false
+              - column:
+                  name: updated_by
+                  type: varchar
+                  defaultValue: api
+              - column:
+                  name: updated_at
+                  type: timestamptz
+                  defaultValueComputed: CURRENT_TIMESTAMP
+
+        - addUniqueConstraint:
+            columnNames: id, user_id
+            constraintName: unique_items_id_userid
+            schemaName: apps
+            tableName: items
+            validate: true
+
+
+        # Item Tags
+        - createTable:
+            schemaName: apps
+            tableName: item_tags
+            ifNotExists: true
+            columns:
+              - column:
+                  name: item_id
+                  type: varchar
+                  constraints:
+                    nullable: false
+              - column:
+                  name: user_id
+                  type: varchar
+                  constraints:
+                    nullable: false
+              - column:
+                  name: tag_id
+                  type: varchar
+                  constraints:
+                    nullable: false
+
+        - addUniqueConstraint:
+            columnNames: user_id, item_id, tag_id
+            constraintName: unique_itemtags_userid_itemid_tagid
+            schemaName: apps
+            tableName: item_tags
+            validate: true
+
+        - addForeignKeyConstraint:
+            baseTableName: item_tags
+            baseTableSchemaName: apps
+            baseColumnNames: item_id
+            constraintName: fk_itemtags_itemid
+            referencedTableName: items
+            referencedTableSchemaName: apps
+            referencedColumnNames: id
+            onDelete: CASCADE
+            onUpdate: CASCADE
+            validate:  true
+
+        - addForeignKeyConstraint:
+            baseTableName: item_tags
+            baseTableSchemaName: apps
+            baseColumnNames: tag_id
+            constraintName: fk_itemtags_tagid
+            referencedTableName: tags
+            referencedTableSchemaName: apps
+            referencedColumnNames: id
+            onDelete: CASCADE
+            onUpdate: CASCADE
+            validate:  true
+
+
+
+        # Item Props
+        - createTable:
+            schemaName: apps
+            tableName: item_props
+            ifNotExists: true
+            columns:
+              - column:
+                  name: item_id
+                  type: varchar
+                  constraints:
+                    nullable: false
+              - column:
+                  name: user_id
+                  type: varchar
+                  constraints:
+                    nullable: false
+              - column:
+                  name: prop_key
+                  type: varchar
+              - column:
+                  name: prop_value
+                  type: varchar
+              - column:
+                  name: is_active
+                  type: boolean
+                  defaultValueBoolean: true
+
+        - addUniqueConstraint:
+            columnNames: item_id, user_id, prop_key
+            constraintName: unique_itemprops_itemid_userid_propkey
+            schemaName: apps
+            tableName: item_props
+            validate: true
+
+        - addForeignKeyConstraint:
+            baseTableName: item_props
+            baseTableSchemaName: apps
+            baseColumnNames: item_id
+            constraintName: fk_itemprops_itemid
+            referencedTableName: items
+            referencedTableSchemaName: apps
+            referencedColumnNames: id
+            onDelete: CASCADE
+            onUpdate: CASCADE
+            validate:  true

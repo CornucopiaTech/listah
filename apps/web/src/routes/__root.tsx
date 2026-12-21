@@ -5,6 +5,8 @@ import {
 import {
   createRootRoute,
 } from '@tanstack/react-router';
+// import {
+// } from '@tanstack/react-router';
 import {
   Outlet,
 } from '@tanstack/react-router';
@@ -13,16 +15,22 @@ import LinearProgress from '@mui/material/LinearProgress';
 
 
 
-import { Landing } from '@/components/pages/Landing';
-import { AppShell } from '@/components/layout';
-
+import { Landing } from '@/pages/Landing';
+import { NavProvider } from "@/components/layout/shell";
+import {
+  BreadcrumbProvider,
+} from "@/components/layout/shell";
 
 
 const RootComponent = () => {
   const { isSignedIn, isLoaded, } = useUser();
-  if (!isLoaded) return <AppShell> <LinearProgress /></AppShell>
-  if (!isSignedIn) return <AppShell><Landing /></AppShell>
-  return <AppShell><Outlet /></AppShell>;
+  if (!isLoaded) return <LinearProgress />
+  if (!isSignedIn) return <Landing />
+  return (
+    <NavProvider>
+      <BreadcrumbProvider><Outlet /></BreadcrumbProvider>
+    </NavProvider>
+  );
 }
 
 export const Route = createRootRoute({
@@ -41,5 +49,5 @@ export const Route = createRootRoute({
     ],
   }),
   component: RootComponent,
-  pendingComponent: () => <AppShell> <LinearProgress /></AppShell>,
+  pendingComponent: () => <LinearProgress />,
 })

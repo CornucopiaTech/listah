@@ -1,24 +1,8 @@
 import type {
   ReactNode,
 } from 'react';
-import type {
-  AppError
-} from './common';
-import type { ITag } from "./tag";
 
 
-export type IFilterFormCheckedTag = {
-  name: string,
-  id: string,
-  checked: boolean,
-};
-
-export type IFilterForm = {
-  name: string,
-  id: string,
-  tags: Array<IFilterFormCheckedTag>,
-  softDelete: boolean,
-};
 
 export type IFormDataContext = {
   isPending: boolean,
@@ -49,39 +33,6 @@ export type IFormContextWithBuilder = {
   actions: ReactNode,
   openDialog: boolean,
   closeDialog: () => void,
-}
-
-export type IUpdateTagsContext = {
-  openDialog: boolean,
-  closeDialog: () => void,
-  mutation: any,
-  form: any,
-  title: string,
-}
-
-export type IUpdateFiltersContext = {
-  openDialog: boolean,
-  closeDialog: () => void,
-  mutation: any,
-  form: any,
-  title: string,
-  formData: any,
-  isPending: boolean,
-  error: Error | null | AppError,
-  tags: ITag[],
-}
-
-export type IUpdateItemsContext = {
-  openDialog: boolean,
-  closeDialog: () => void,
-  mutation: any,
-  form: any,
-  title: string,
-  formData: any,
-  isPending: boolean,
-  error: Error | null | AppError,
-  tags: ITag[],
-  data: any,
 }
 
 

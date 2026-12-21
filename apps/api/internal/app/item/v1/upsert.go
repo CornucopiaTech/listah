@@ -1,9 +1,10 @@
 package v1
 
 import (
-	"connectrpc.com/connect"
 	"context"
 	"fmt"
+
+	"connectrpc.com/connect"
 	"go.opentelemetry.io/otel"
 
 	model "cornucopia/listah/internal/pkg/model/v1"
@@ -19,13 +20,14 @@ func (s *Server) UpsertItem(ctx context.Context, req *connect.Request[pb.ItemSer
 	s.Logger.LogInfo(ctx, svcName, rpcName, rpcLogName)
 
 	// Create model for repository from request message
-	i, c, err := model.ItemProtoToItemModel(req.Msg.Items, true)
+	i, err := model.ItemProtoToItemModel(req.Msg.Items, true)
 	if err != nil {
 		return nil, err
 	}
 
-	w := model.UpsertInfo{Conflict: model.ItemConflictFields, Resolve: c}
-	_, err = s.BunRepo.Item.Upsert(ctx, &i, &w)
+	fmt.Printf("\n\n\n\n\n\nRequest %+v. \n Parsed %+v \n\n\n\n\n\n", req.Msg.Items, *(i[0]))
+
+	_, err = s.BunRepo.Item.Upsert(ctx, &i)
 	if err != nil {
 		return nil, err
 	}
@@ -49,13 +51,11 @@ func (s *Server) UpsertFilter(ctx context.Context, req *connect.Request[pb.ItemS
 	s.Logger.LogInfo(ctx, svcName, rpcName, rpcLogName)
 
 	// Create model for repository from request message
-	ins, res, err := model.FilterProtoToFilterModel(req.Msg.Filters, true)
+	ins, err := model.FilterProtoToFilterModel(req.Msg.Filters, true)
 	if err != nil {
 		return nil, err
 	}
-
-	w := model.UpsertInfo{Conflict: []string{"user_id", "id"}, Resolve: res}
-	_, err = s.BunRepo.Filter.Upsert(ctx, &ins, &w)
+	_, err = s.BunRepo.Filter.Upsert(ctx, &ins)
 	if err != nil {
 		return nil, err
 	}
@@ -80,13 +80,12 @@ func (s *Server) UpsertTag(ctx context.Context, req *connect.Request[pb.ItemServ
 	s.Logger.LogInfo(ctx, svcName, rpcName, rpcLogName)
 
 	// Create model for repository from request message
-	ins, res, err := model.TagProtoToTagModel(req.Msg.Tags, true)
+	ins, err := model.TagProtoToTagModel(req.Msg.Tags, true)
 	if err != nil {
 		return nil, err
 	}
 
-	w := model.UpsertInfo{Conflict: []string{"user_id", "id"}, Resolve: res}
-	_, err = s.BunRepo.Tag.Upsert(ctx, &ins, &w)
+	_, err = s.BunRepo.Tag.Upsert(ctx, &ins)
 	if err != nil {
 		return nil, err
 	}

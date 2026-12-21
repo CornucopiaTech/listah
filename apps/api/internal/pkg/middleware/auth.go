@@ -50,7 +50,7 @@ var (
 	jwksCacheTime time.Time
 	jwksMutex     sync.Mutex
 )
-var maxCacheTime time.Duration = 60
+var maxCacheTime time.Duration = 5 * 60
 
 func parseJWT(ctx context.Context, tokenString string, authDomain string) (jwt.Token, error) {
 	if tokenString == "" {

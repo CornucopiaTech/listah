@@ -1,13 +1,13 @@
 
 import type {
   IItem,
-} from "@/app-types/item";
+} from "@/features/items/item";
 import type {
   ITag,
-} from "@/app-types/tag";
+} from "@/features/tags/tag";
 import type {
   IFilter,
-} from "@/app-types/filter";
+} from "@/features/filters/filter";
 
 
 

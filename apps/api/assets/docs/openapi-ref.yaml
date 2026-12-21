@@ -108,6 +108,110 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/listah.v1.ItemServiceReadFilterResponse'
+  /listah.v1.ItemService/ReadFilterSummary:
+    get:
+      tags:
+        - listah.v1.ItemService
+      summary: ReadFilterSummary
+      description: Read Filter Summary
+      operationId: listah.v1.ItemService.ReadFilterSummary.get
+      parameters:
+        - name: Connect-Protocol-Version
+          in: header
+          description: Define the version of the Connect protocol
+          schema:
+            $ref: '#/components/schemas/connect-protocol-version'
+          example: 1
+        - name: Connect-Timeout-Ms
+          in: header
+          description: Define the timeout, in ms
+          schema:
+            $ref: '#/components/schemas/connect-timeout-header'
+          example: 1000
+        - name: message
+          in: query
+          description: The URL-encoded message query parameter contains the JSON or binary serialized request message
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/listah.v1.ItemServiceReadFilterSummaryRequest'
+        - name: encoding
+          in: query
+          description: Define which encoding or 'Message-Codec' to use
+          required: true
+          schema:
+            $ref: '#/components/schemas/encoding'
+          example: json
+        - name: base64
+          in: query
+          description: Specifies if the message query param is base64 encoded, which may be required for binary data
+          schema:
+            $ref: '#/components/schemas/base64'
+          example: false
+        - name: compression
+          in: query
+          description: Which compression algorithm to use for this request
+          schema:
+            $ref: '#/components/schemas/compression'
+          example: gzip
+        - name: connect
+          in: query
+          description: Define the version of the Connect protocol
+          required: true
+          schema:
+            $ref: '#/components/schemas/connect'
+          example: v1
+      responses:
+        default:
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/connect.error'
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/listah.v1.ItemServiceReadFilterSummaryResponse'
+    post:
+      tags:
+        - listah.v1.ItemService
+      summary: ReadFilterSummary
+      description: Read Filter Summary
+      operationId: listah.v1.ItemService.ReadFilterSummary
+      parameters:
+        - name: Connect-Protocol-Version
+          in: header
+          description: Define the version of the Connect protocol
+          schema:
+            $ref: '#/components/schemas/connect-protocol-version'
+          example: 1
+        - name: Connect-Timeout-Ms
+          in: header
+          description: Define the timeout, in ms
+          schema:
+            $ref: '#/components/schemas/connect-timeout-header'
+          example: 1000
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/listah.v1.ItemServiceReadFilterSummaryRequest'
+        required: true
+      responses:
+        default:
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/connect.error'
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/listah.v1.ItemServiceReadFilterSummaryResponse'
   /listah.v1.ItemService/ReadItem:
     get:
       tags:
@@ -212,6 +316,110 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/listah.v1.ItemServiceReadItemResponse'
+  /listah.v1.ItemService/ReadPropertyTags:
+    get:
+      tags:
+        - listah.v1.ItemService
+      summary: ReadPropertyTags
+      description: Read Property Tags
+      operationId: listah.v1.ItemService.ReadPropertyTags.get
+      parameters:
+        - name: Connect-Protocol-Version
+          in: header
+          description: Define the version of the Connect protocol
+          schema:
+            $ref: '#/components/schemas/connect-protocol-version'
+          example: 1
+        - name: Connect-Timeout-Ms
+          in: header
+          description: Define the timeout, in ms
+          schema:
+            $ref: '#/components/schemas/connect-timeout-header'
+          example: 1000
+        - name: message
+          in: query
+          description: The URL-encoded message query parameter contains the JSON or binary serialized request message
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/listah.v1.ItemServiceReadPropertyTagsRequest'
+        - name: encoding
+          in: query
+          description: Define which encoding or 'Message-Codec' to use
+          required: true
+          schema:
+            $ref: '#/components/schemas/encoding'
+          example: json
+        - name: base64
+          in: query
+          description: Specifies if the message query param is base64 encoded, which may be required for binary data
+          schema:
+            $ref: '#/components/schemas/base64'
+          example: false
+        - name: compression
+          in: query
+          description: Which compression algorithm to use for this request
+          schema:
+            $ref: '#/components/schemas/compression'
+          example: gzip
+        - name: connect
+          in: query
+          description: Define the version of the Connect protocol
+          required: true
+          schema:
+            $ref: '#/components/schemas/connect'
+          example: v1
+      responses:
+        default:
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/connect.error'
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/listah.v1.ItemServiceReadPropertyTagsResponse'
+    post:
+      tags:
+        - listah.v1.ItemService
+      summary: ReadPropertyTags
+      description: Read Property Tags
+      operationId: listah.v1.ItemService.ReadPropertyTags
+      parameters:
+        - name: Connect-Protocol-Version
+          in: header
+          description: Define the version of the Connect protocol
+          schema:
+            $ref: '#/components/schemas/connect-protocol-version'
+          example: 1
+        - name: Connect-Timeout-Ms
+          in: header
+          description: Define the timeout, in ms
+          schema:
+            $ref: '#/components/schemas/connect-timeout-header'
+          example: 1000
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/listah.v1.ItemServiceReadPropertyTagsRequest'
+        required: true
+      responses:
+        default:
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/connect.error'
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/listah.v1.ItemServiceReadPropertyTagsResponse'
   /listah.v1.ItemService/ReadTag:
     get:
       tags:
@@ -420,6 +628,110 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/listah.v1.ItemServiceReadTagPropertyResponse'
+  /listah.v1.ItemService/ReadTagSummary:
+    get:
+      tags:
+        - listah.v1.ItemService
+      summary: ReadTagSummary
+      description: Read Tag Summary
+      operationId: listah.v1.ItemService.ReadTagSummary.get
+      parameters:
+        - name: Connect-Protocol-Version
+          in: header
+          description: Define the version of the Connect protocol
+          schema:
+            $ref: '#/components/schemas/connect-protocol-version'
+          example: 1
+        - name: Connect-Timeout-Ms
+          in: header
+          description: Define the timeout, in ms
+          schema:
+            $ref: '#/components/schemas/connect-timeout-header'
+          example: 1000
+        - name: message
+          in: query
+          description: The URL-encoded message query parameter contains the JSON or binary serialized request message
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/listah.v1.ItemServiceReadTagSummaryRequest'
+        - name: encoding
+          in: query
+          description: Define which encoding or 'Message-Codec' to use
+          required: true
+          schema:
+            $ref: '#/components/schemas/encoding'
+          example: json
+        - name: base64
+          in: query
+          description: Specifies if the message query param is base64 encoded, which may be required for binary data
+          schema:
+            $ref: '#/components/schemas/base64'
+          example: false
+        - name: compression
+          in: query
+          description: Which compression algorithm to use for this request
+          schema:
+            $ref: '#/components/schemas/compression'
+          example: gzip
+        - name: connect
+          in: query
+          description: Define the version of the Connect protocol
+          required: true
+          schema:
+            $ref: '#/components/schemas/connect'
+          example: v1
+      responses:
+        default:
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/connect.error'
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/listah.v1.ItemServiceReadTagSummaryResponse'
+    post:
+      tags:
+        - listah.v1.ItemService
+      summary: ReadTagSummary
+      description: Read Tag Summary
+      operationId: listah.v1.ItemService.ReadTagSummary
+      parameters:
+        - name: Connect-Protocol-Version
+          in: header
+          description: Define the version of the Connect protocol
+          schema:
+            $ref: '#/components/schemas/connect-protocol-version'
+          example: 1
+        - name: Connect-Timeout-Ms
+          in: header
+          description: Define the timeout, in ms
+          schema:
+            $ref: '#/components/schemas/connect-timeout-header'
+          example: 1000
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/listah.v1.ItemServiceReadTagSummaryRequest'
+        required: true
+      responses:
+        default:
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/connect.error'
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/listah.v1.ItemServiceReadTagSummaryResponse'
   /listah.v1.ItemService/UpsertFilter:
     post:
       tags:
@@ -646,9 +958,8 @@ components:
       type: object
       properties:
         code:
-          allOf:
-            - $ref: '#/components/schemas/listah.v1.ErrorCode'
           title: code
+          $ref: '#/components/schemas/listah.v1.ErrorCode'
         fieldViolations:
           type: array
           items:
@@ -697,7 +1008,7 @@ components:
         tags:
           type: array
           items:
-            type: string
+            $ref: '#/components/schemas/listah.v1.Tag'
           title: tags
         count:
           type: integer
@@ -710,22 +1021,9 @@ components:
           type: string
           title: updated_by
         updatedAt:
-          allOf:
-            - $ref: '#/components/schemas/google.protobuf.Timestamp'
           title: updated_at
+          $ref: '#/components/schemas/google.protobuf.Timestamp'
       title: Filter
-      additionalProperties: false
-    listah.v1.InnerPropTagMap:
-      type: object
-      properties:
-        value:
-          type: object
-          title: value
-          additionalProperties:
-            allOf:
-              - $ref: '#/components/schemas/listah.v1.Tag'
-            title: value
-      title: InnerPropTagMap
       additionalProperties: false
     listah.v1.Item:
       type: object
@@ -739,33 +1037,19 @@ components:
         name:
           type: string
           title: name
-        note:
-          type: string
-          title: note
         tags:
           type: array
           items:
-            type: string
+            $ref: '#/components/schemas/listah.v1.Tag'
           title: tags
         props:
-          type: object
+          type: array
+          items:
+            $ref: '#/components/schemas/listah.v1.ItemProp'
           title: props
-          additionalProperties:
-            type: string
-            title: value
         softDelete:
           type: boolean
           title: soft_delete
-        tagObjs:
-          type: array
-          items:
-            $ref: '#/components/schemas/listah.v1.Tag'
-          title: tag_objs
-        propObjs:
-          type: array
-          items:
-            $ref: '#/components/schemas/listah.v1.MapObj'
-          title: prop_objs
         suspension:
           type: integer
           title: suspension
@@ -774,22 +1058,30 @@ components:
           type: string
           title: updated_by
         updatedAt:
-          allOf:
-            - $ref: '#/components/schemas/google.protobuf.Timestamp'
           title: updated_at
+          $ref: '#/components/schemas/google.protobuf.Timestamp'
       title: Item
+      additionalProperties: false
+    listah.v1.ItemProp:
+      type: object
+      properties:
+        key:
+          type: string
+          title: key
+        value:
+          type: string
+          title: value
+      title: ItemProp
       additionalProperties: false
     listah.v1.ItemServiceReadFilterRequest:
       type: object
       properties:
         query:
-          allOf:
-            - $ref: '#/components/schemas/listah.v1.ReadQuery'
           title: query
+          $ref: '#/components/schemas/listah.v1.ReadQuery'
         pagination:
-          allOf:
-            - $ref: '#/components/schemas/listah.v1.Pagination'
           title: pagination
+          $ref: '#/components/schemas/listah.v1.Pagination'
       title: ItemServiceReadFilterRequest
       additionalProperties: false
       description: Filter Messages
@@ -802,26 +1094,49 @@ components:
             $ref: '#/components/schemas/listah.v1.Filter'
           title: filters
         query:
-          allOf:
-            - $ref: '#/components/schemas/listah.v1.ReadQuery'
           title: query
+          $ref: '#/components/schemas/listah.v1.ReadQuery'
         pagination:
-          allOf:
-            - $ref: '#/components/schemas/listah.v1.Pagination'
           title: pagination
+          $ref: '#/components/schemas/listah.v1.Pagination'
       title: ItemServiceReadFilterResponse
+      additionalProperties: false
+    listah.v1.ItemServiceReadFilterSummaryRequest:
+      type: object
+      properties:
+        query:
+          title: query
+          $ref: '#/components/schemas/listah.v1.ReadQuery'
+        pagination:
+          title: pagination
+          $ref: '#/components/schemas/listah.v1.Pagination'
+      title: ItemServiceReadFilterSummaryRequest
+      additionalProperties: false
+    listah.v1.ItemServiceReadFilterSummaryResponse:
+      type: object
+      properties:
+        filters:
+          type: array
+          items:
+            $ref: '#/components/schemas/listah.v1.Filter'
+          title: filters
+        query:
+          title: query
+          $ref: '#/components/schemas/listah.v1.ReadQuery'
+        pagination:
+          title: pagination
+          $ref: '#/components/schemas/listah.v1.Pagination'
+      title: ItemServiceReadFilterSummaryResponse
       additionalProperties: false
     listah.v1.ItemServiceReadItemRequest:
       type: object
       properties:
         query:
-          allOf:
-            - $ref: '#/components/schemas/listah.v1.ReadQuery'
           title: query
+          $ref: '#/components/schemas/listah.v1.ReadQuery'
         pagination:
-          allOf:
-            - $ref: '#/components/schemas/listah.v1.Pagination'
           title: pagination
+          $ref: '#/components/schemas/listah.v1.Pagination'
       title: ItemServiceReadItemRequest
       additionalProperties: false
       description: Item Messages
@@ -834,26 +1149,50 @@ components:
             $ref: '#/components/schemas/listah.v1.Item'
           title: items
         query:
-          allOf:
-            - $ref: '#/components/schemas/listah.v1.ReadQuery'
           title: query
+          $ref: '#/components/schemas/listah.v1.ReadQuery'
         pagination:
-          allOf:
-            - $ref: '#/components/schemas/listah.v1.Pagination'
           title: pagination
+          $ref: '#/components/schemas/listah.v1.Pagination'
       title: ItemServiceReadItemResponse
+      additionalProperties: false
+    listah.v1.ItemServiceReadPropertyTagsRequest:
+      type: object
+      properties:
+        query:
+          title: query
+          $ref: '#/components/schemas/listah.v1.ReadQuery'
+        pagination:
+          title: pagination
+          $ref: '#/components/schemas/listah.v1.Pagination'
+      title: ItemServiceReadPropertyTagsRequest
+      additionalProperties: false
+      description: Property Tag Messages
+    listah.v1.ItemServiceReadPropertyTagsResponse:
+      type: object
+      properties:
+        propTags:
+          type: array
+          items:
+            $ref: '#/components/schemas/listah.v1.PropertyTag'
+          title: prop_tags
+        query:
+          title: query
+          $ref: '#/components/schemas/listah.v1.ReadQuery'
+        pagination:
+          title: pagination
+          $ref: '#/components/schemas/listah.v1.Pagination'
+      title: ItemServiceReadPropertyTagsResponse
       additionalProperties: false
     listah.v1.ItemServiceReadTagPropertyRequest:
       type: object
       properties:
         query:
-          allOf:
-            - $ref: '#/components/schemas/listah.v1.ReadQuery'
           title: query
+          $ref: '#/components/schemas/listah.v1.ReadQuery'
         pagination:
-          allOf:
-            - $ref: '#/components/schemas/listah.v1.Pagination'
           title: pagination
+          $ref: '#/components/schemas/listah.v1.Pagination'
       title: ItemServiceReadTagPropertyRequest
       additionalProperties: false
       description: Tag Property Messages
@@ -861,33 +1200,27 @@ components:
       type: object
       properties:
         props:
-          type: object
+          type: array
+          items:
+            $ref: '#/components/schemas/listah.v1.TagProperty'
           title: props
-          additionalProperties:
-            allOf:
-              - $ref: '#/components/schemas/listah.v1.StringList'
-            title: value
         query:
-          allOf:
-            - $ref: '#/components/schemas/listah.v1.ReadQuery'
           title: query
+          $ref: '#/components/schemas/listah.v1.ReadQuery'
         pagination:
-          allOf:
-            - $ref: '#/components/schemas/listah.v1.Pagination'
           title: pagination
+          $ref: '#/components/schemas/listah.v1.Pagination'
       title: ItemServiceReadTagPropertyResponse
       additionalProperties: false
     listah.v1.ItemServiceReadTagRequest:
       type: object
       properties:
         query:
-          allOf:
-            - $ref: '#/components/schemas/listah.v1.ReadQuery'
           title: query
+          $ref: '#/components/schemas/listah.v1.ReadQuery'
         pagination:
-          allOf:
-            - $ref: '#/components/schemas/listah.v1.Pagination'
           title: pagination
+          $ref: '#/components/schemas/listah.v1.Pagination'
       title: ItemServiceReadTagRequest
       additionalProperties: false
       description: Tag Messages
@@ -903,18 +1236,48 @@ components:
           type: object
           title: tagid_prop_map
           additionalProperties:
-            allOf:
-              - $ref: '#/components/schemas/listah.v1.StringList'
             title: value
+            $ref: '#/components/schemas/listah.v1.StringList'
         query:
-          allOf:
-            - $ref: '#/components/schemas/listah.v1.ReadQuery'
           title: query
+          $ref: '#/components/schemas/listah.v1.ReadQuery'
         pagination:
-          allOf:
-            - $ref: '#/components/schemas/listah.v1.Pagination'
           title: pagination
+          $ref: '#/components/schemas/listah.v1.Pagination'
       title: ItemServiceReadTagResponse
+      additionalProperties: false
+    listah.v1.ItemServiceReadTagSummaryRequest:
+      type: object
+      properties:
+        query:
+          title: query
+          $ref: '#/components/schemas/listah.v1.ReadQuery'
+        pagination:
+          title: pagination
+          $ref: '#/components/schemas/listah.v1.Pagination'
+      title: ItemServiceReadTagSummaryRequest
+      additionalProperties: false
+    listah.v1.ItemServiceReadTagSummaryResponse:
+      type: object
+      properties:
+        tags:
+          type: array
+          items:
+            $ref: '#/components/schemas/listah.v1.Tag'
+          title: tags
+        tagidPropMap:
+          type: object
+          title: tagid_prop_map
+          additionalProperties:
+            title: value
+            $ref: '#/components/schemas/listah.v1.StringList'
+        query:
+          title: query
+          $ref: '#/components/schemas/listah.v1.ReadQuery'
+        pagination:
+          title: pagination
+          $ref: '#/components/schemas/listah.v1.Pagination'
+      title: ItemServiceReadTagSummaryResponse
       additionalProperties: false
     listah.v1.ItemServiceUpsertFilterRequest:
       type: object
@@ -1007,6 +1370,16 @@ components:
           format: int64
       title: Pagination
       additionalProperties: false
+    listah.v1.PropertyTag:
+      type: object
+      properties:
+        props:
+          type: array
+          items:
+            $ref: '#/components/schemas/listah.v1.MapObj'
+          title: props
+      title: PropertyTag
+      additionalProperties: false
     listah.v1.ReadQuery:
       type: object
       properties:
@@ -1030,13 +1403,11 @@ components:
       type: object
       properties:
         query:
-          allOf:
-            - $ref: '#/components/schemas/listah.v1.ReadQuery'
           title: query
+          $ref: '#/components/schemas/listah.v1.ReadQuery'
         pagination:
-          allOf:
-            - $ref: '#/components/schemas/listah.v1.Pagination'
           title: pagination
+          $ref: '#/components/schemas/listah.v1.Pagination'
       title: ReadRequest
       additionalProperties: false
     listah.v1.StringList:
@@ -1053,9 +1424,8 @@ components:
       type: object
       properties:
         code:
-          allOf:
-            - $ref: '#/components/schemas/listah.v1.ErrorCode'
           title: code
+          $ref: '#/components/schemas/listah.v1.ErrorCode'
         trackingId:
           type: string
           title: tracking_id
@@ -1091,10 +1461,22 @@ components:
           type: string
           title: updated_by
         updatedAt:
-          allOf:
-            - $ref: '#/components/schemas/google.protobuf.Timestamp'
           title: updated_at
+          $ref: '#/components/schemas/google.protobuf.Timestamp'
       title: Tag
+      additionalProperties: false
+    listah.v1.TagProperty:
+      type: object
+      properties:
+        key:
+          type: string
+          title: key
+        value:
+          type: array
+          items:
+            type: string
+          title: value
+      title: TagProperty
       additionalProperties: false
     listah.v1.TagPropertyMap:
       type: object
@@ -1103,9 +1485,8 @@ components:
           type: object
           title: value
           additionalProperties:
-            allOf:
-              - $ref: '#/components/schemas/listah.v1.StringList'
             title: value
+            $ref: '#/components/schemas/listah.v1.StringList'
       title: TagPropertyMap
       additionalProperties: false
 security: []

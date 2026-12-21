@@ -1,10 +1,11 @@
 package v1
 
 import (
+	"time"
+
 	"github.com/google/uuid"
 	"github.com/uptrace/bun"
 	"google.golang.org/protobuf/types/known/timestamppb"
-	"time"
 
 	pb "cornucopia/listah/internal/pkg/proto/v1"
 )
@@ -14,19 +15,30 @@ type Filter struct {
 	Id            string `bun:",pk"`
 	UserId        string
 	Name          string
-	Tags          []string `bun:"type:jsonb"`
-	Count         int32    `bun:",scanonly"`
-	SoftDelete    bool
-	UpdatedBy     string
-	UpdatedAt     time.Time
+	// Tags          []string `bun:"type:jsonb"`
+	Tags       []Tag `bun:"type:jsonb"`
+	TagObjs    []Tag `bun:"type:jsonb,scanonly"`
+	Count      int32 `bun:",scanonly"`
+	SoftDelete bool
+	UpdatedBy  string
+	UpdatedAt  time.Time
 }
 
 func (v *Filter) ToFilterProto() *pb.Filter {
+	to := []*pb.Tag{}
+	for _, iv := range v.Tags {
+		to = append(to, &pb.Tag{
+			Id:     iv.Id,
+			UserId: iv.UserId,
+			Name:   iv.Name,
+			Props:  iv.Props,
+		})
+	}
 	return &pb.Filter{
 		Id:         v.Id,
 		UserId:     v.UserId,
 		Name:       v.Name,
-		Tags:       v.Tags,
+		Tags:       to,
 		Count:      int32(v.Count),
 		SoftDelete: v.SoftDelete,
 		UpdatedAt:  timestamppb.New(v.UpdatedAt),
@@ -42,58 +54,56 @@ func FilterModelListToFilterProtoList(m []*Filter) []*pb.Filter {
 	return c
 }
 
-func FilterProtoToFilterModel(msg []*pb.Filter, genId bool) ([]*Filter, []string, error) {
+func FilterProtoToFilterModel(msg []*pb.Filter, genId bool) ([]*Filter, error) {
 	savedFilters := []*Filter{}
-	check := map[string]bool{"name": true, "updated_by": true, "updated_at": true}
 	for _, v := range msg {
+		newItem := &Filter{}
+
 		if v.GetUserId() == "" {
-			return nil, nil, MissingUserId
+			return nil, MissingUserId
 		}
 		if v.GetName() == "" {
-			return nil, nil, MissingName
+			return nil, MissingName
 		}
 		if len(v.GetTags()) == 0 {
-			return nil, nil, MissingTags
+			return nil, MissingTags
 		}
-		gTags := []string{}
+
+		// Get Tags
+		gTags := []Tag{}
 		for _, gP := range v.GetTags() {
-			if gP != "" {
-				gTags = append(gTags, gP)
+			if gP.GetId() != "" {
+				to := Tag{
+					Id:     gP.GetId(),
+					UserId: gP.GetUserId(),
+					Name:   gP.GetName(),
+					Props:  gP.GetProps(),
+				}
+				gTags = append(gTags, to)
 			}
 		}
 		if len(gTags) == 0 {
-			return nil, nil, MissingTags
+			return nil, MissingTags
 		}
+		newItem.Tags = gTags
 
+		// Get Ids
 		id := v.GetId()
 		if id == "" && genId {
 			id = uuid.Must(uuid.NewV7()).String()
 		}
-		newItem := &Filter{
-			Id:        id,
-			UserId:    v.GetUserId(),
-			Name:      v.GetName(),
-			UpdatedBy: "api",
-			UpdatedAt: time.Now(),
-		}
+		newItem.Id = id
+		newItem.UserId = v.GetUserId()
+		newItem.Name = v.GetName()
+		newItem.UpdatedBy = "api"
+		newItem.UpdatedAt = time.Now()
 
 		// Set values that have not been set to nil
-		if len(v.GetTags()) != 0 {
-			newItem.Tags = v.GetTags()
-			check["tags"] = true
-		}
-
 		if v.GetSoftDelete() {
 			newItem.SoftDelete = v.GetSoftDelete()
-			check["soft_delete"] = true
 		}
 		savedFilters = append(savedFilters, newItem)
 	}
 
-	res := []string{}
-	for k := range check {
-		res = append(res, k)
-	}
-
-	return savedFilters, res, nil
+	return savedFilters, nil
 }

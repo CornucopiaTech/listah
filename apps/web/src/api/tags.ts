@@ -2,17 +2,20 @@
 
 
 import type {
-  ITag,
   IReadRequest,
-  ITagReadResponse,
-  ITagPropertyReadResponse,
   BackendErrorPayload
 } from '@/app-types';
+import type {
+  ITag,
+  ITagReadResponse,
+  ITagPropertyReadResponse,
+} from "@/features";
+import {
+  AppError,
+} from "@/app-types";
 import {
   ZTagPropertyReadResponse,
-  AppError,
-  ApiEndpoints
-} from "@/app-types";
+} from "@/features";
 import {
   getToken,
   GenericCode,
@@ -21,6 +24,7 @@ import {
 import {
   adaptTags,
   adaptReadRequest,
+  ApiEndpoints,
 } from "@/api/adapter";
 
 
@@ -28,7 +32,7 @@ import {
 
 
 export async function postTag(t: ITag[]) {
-  const url = `${window.runtimeConfig.apiUrl}/${ApiEndpoints.updateTag}`;
+  const url = `/api/${ApiEndpoints.updateTag}`;
   try {
     const token = await getToken();
     if (!token) {
@@ -66,8 +70,48 @@ export async function postTag(t: ITag[]) {
   }
 }
 
+
 export async function getTag(opts: IReadRequest): Promise<ITagReadResponse> {
-  const url = `${window.runtimeConfig.apiUrl}/${ApiEndpoints.readTag}`;
+  const url = `/api/${ApiEndpoints.readTag}`;
+  try {
+    const token = await getToken();
+    if (!token) {
+      throw new AppError(GenericError, 500);
+    }
+    const adapted = adaptReadRequest(opts);
+    const req = new Request(url, {
+      method: "POST",
+      body: JSON.stringify(adapted),
+      headers: {
+        "Content-Type": "application/json",
+        "Accept": "*/*",
+        "Authorization": token,
+      },
+    });
+    const res = await fetch(req);
+    if (!res.ok) {
+      let payload: BackendErrorPayload | undefined;
+      try {
+        payload = await res.json();
+      } catch {
+        // Response wasn't JSON (e.g., gateway crash)
+      }
+
+      const rId: string | null = res.headers.get("X-Request-Id");
+      throw new AppError(payload?.message || GenericError, res.status, rId, payload);
+    }
+    const data = await res.json();
+    return data;
+
+  } catch (e) {
+    if (e instanceof AppError) throw e;
+    // Catch browser level network dropouts ("Failed to fetch" / "NetworkError")
+    throw new AppError(GenericError, 0, undefined, { code: GenericCode, message: (e as Error).message });
+  }
+}
+
+export async function getTagSummary(opts: IReadRequest): Promise<ITagReadResponse> {
+  const url = `/api/${ApiEndpoints.readTagSummary}`;
   try {
     const token = await getToken();
     if (!token) {
@@ -107,7 +151,7 @@ export async function getTag(opts: IReadRequest): Promise<ITagReadResponse> {
 
 
 export async function getTagProperty(opts: IReadRequest): Promise<ITagPropertyReadResponse> {
-  const url = `${window.runtimeConfig.apiUrl}/${ApiEndpoints.readTagProperty}`;
+  const url = `/api/${ApiEndpoints.readTagProperty}`;
   try {
     const token = await getToken();
     if (!token) {

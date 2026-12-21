@@ -1,10 +1,17 @@
 databaseChangeLog:
- - includeAll:
-     path: migrations/
-     relativeToChangelogFile: true
-     endsWithFilter: .xml
- - includeAll:
-     path: migrations/
-     relativeToChangelogFile: true
-     endsWithFilter: .yaml
-
+    - includeAll:
+        path: migrations/
+        relativeToChangelogFile: true
+        endsWithFilter: .xml
+    - include:
+        file: migrations/apps_tags_0.0.yaml
+        relativeToChangelogFile: true
+    - include:
+        file: migrations/apps_items_0.0.yaml
+        relativeToChangelogFile: true
+    - include:
+        file: migrations/apps_filters_0.0.yaml
+        relativeToChangelogFile: true
+    - include:
+        file: migrations/instrumentation_0.0.yaml
+        relativeToChangelogFile: true

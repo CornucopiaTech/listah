@@ -8,7 +8,7 @@ import { styled } from '@mui/material/styles';
 import type { AppTheme } from '@/system/theme';
 import {
   AppBarHeight,
-} from '@/helpers/defaults';
+} from '@/components/layout';
 
 
 export const AppStyledPaper = styled(Paper)(({ theme }: { theme: AppTheme }) => ({

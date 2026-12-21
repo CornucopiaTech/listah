@@ -6,8 +6,11 @@ import type {
   IFilterState,
   IFilterSlice,
   IStore,
-  IFilter,
 } from "@/app-types";
+
+import type {
+  IFilter,
+} from "@/features";
 
 
 export const filterInitState: IFilterState = {

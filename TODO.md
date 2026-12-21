@@ -1,10 +1,13 @@
 # To Do
+
+- Set up proxy for /api to backend server.
+- Setup alt db for persistent data storage.
+- Set up internal userId to map to clerk id.
+
 - Add url to the message saved for each request in the database.
 - Make sure the user with the bearer token is the same as the user sent in the data being updated.
 - Change the type of tags from list of string, to list of tag object. and upon submission, retain on the id from the tag object to send to api.
 - Change the type of tags from list of string, to list of tag object. and upon submission, retain on the id from the tag object to send to api.
-
-
 
 - Create a mechanism to clone filters.
 - For existing items that are being updated, make sure that the the updated item contains at least one tag before submission.
@@ -14,9 +17,8 @@
 - Ensure that changes to the server is propagated to all clients.
 - Fetch all tags and filters when the app is loaded.
 
-
-
 ## Done
+
 - Add the additional properties when a new tag is added to the form.
 - Change the type of tags from list of string, to list of tag object. and upon submission, retain on the id from the tag object to send to api.
 - Items can be created from the specific tags page or the specific filter page not the all tags page and the all filter page.
@@ -28,33 +30,21 @@
 - Add ability to get all distinct tags ad the number of items that match the filter.
 - Send error message when server side mutation fails.
 
-
-
-
-
-
 <!-- Devops -->
 - Conditionally run build engine when specific files are changed.
 
 <!-- Web -->
 Define consistent styled components for all pages.
 
-
-
-
 ## Cancelled
+
 - Define -1 limit to mean to restriction on the limit to retrieve from page.
 
-
-
-
 ## Retired
+
 - Add functionality to add item from items, categories, or tags pages.
 - Add landing page for application
 - Add better page when no content exists. Current page is blank without prompting user to the fact that no content exists.
-
-
-
 
 - Consider adding category filter and tag filter to the drawer for  page listing items for only a particular tag or category.
 - Add breadcrumbs for ease of navigation
@@ -74,11 +64,7 @@ Define consistent styled components for all pages.
 - Add capability to add new property
 - Add capability to delete property
 
-
-
-
 <!-- environment: ${{ github.ref == 'refs/heads/master' && 'prod' || github.ref == 'refs/heads/release' && 'release' || 'dev' }} -->
-
 
 # Done
 

@@ -42,10 +42,10 @@ func Init(cfg *config.Config, logger *logging.Factory) *Repository {
 		pgdriver.WithPassword(cfg.PgsqlDB.Password),
 		pgdriver.WithDatabase(cfg.PgsqlDB.DatabaseName),
 		pgdriver.WithApplicationName(cfg.AppName),
-		pgdriver.WithTimeout(5*time.Second),
-		pgdriver.WithDialTimeout(5*time.Second),
-		pgdriver.WithReadTimeout(5*time.Second),
-		pgdriver.WithWriteTimeout(5*time.Second),
+		pgdriver.WithTimeout(10*60*time.Second),
+		pgdriver.WithDialTimeout(10*60*time.Second),
+		pgdriver.WithReadTimeout(10*60*time.Second),
+		pgdriver.WithWriteTimeout(10*60*time.Second),
 	)
 
 	sqldb := otelsql.OpenDB(pgconn)

@@ -2,16 +2,6 @@ import * as z from "zod";
 
 
 import {
-  ZFilter,
-} from "@/app-types/filter";
-import {
-  ZTag,
-  ZTagProperty,
-} from "@/app-types/tag";
-import {
-  ZItem,
-} from "@/app-types/item";
-import {
   ZPagination,
   DefaultPagination,
 } from "@/app-types/pagination";
@@ -20,29 +10,6 @@ import {
   DefaultReadQuery
 } from "./query";
 
-
-
-
-export const ZEditor = z.object({
-  obj: z.union([ZTag, ZFilter, ZItem]),
-  flag: z.boolean(),
-  modal: z.string(),
-});
-export type IEditor = z.infer<typeof ZEditor>;
-export const DefaultEditor = {
-  obj: undefined,
-  flag: false,
-  modal: ""
-}
-
-
-export const ZUrlSearch = z.object({
-  p: z.string(),
-  c: z.string(),
-  e: z.string(),
-  s: z.string(),
-});
-export type IUrlSearch = z.infer<typeof ZUrlSearch>;
 
 
 
@@ -82,60 +49,6 @@ export const ZReadRequest = z.object({
 });
 export type IReadRequest = z.infer<typeof ZReadRequest>;
 export const DefaultReadRequest: IReadRequest = {
-  query: DefaultReadQuery,
-  pagination: DefaultPagination,
-}
-
-
-export const ZItemReadResponse = z.object({
-  items: z.array(ZItem).catch([]),
-  query: ZReadQuery.catch(DefaultReadQuery),
-  pagination: ZPagination.catch(DefaultPagination),
-});
-export type IItemReadResponse = z.infer<typeof ZItemReadResponse>;
-export const DefaultItemReadResponse: IItemReadResponse = {
-  items: [],
-  query: DefaultReadQuery,
-  pagination: DefaultPagination,
-}
-
-
-export const ZFilterReadResponse = z.object({
-  filters: z.array(ZFilter).catch([]),
-  query: ZReadQuery.catch(DefaultReadQuery),
-  pagination: ZPagination.catch(DefaultPagination),
-});
-export type IFilterReadResponse = z.infer<typeof ZFilterReadResponse>;
-export const DefaultFilterReadResponse: IFilterReadResponse = {
-  filters: [],
-  query: DefaultReadQuery,
-  pagination: DefaultPagination,
-}
-
-
-export const ZTagReadResponse = z.object({
-  tags: z.array(ZTag).catch([]),
-  tagidPropMap: ZTagProperty.catch({}),
-  query: ZReadQuery.catch(DefaultReadQuery),
-  pagination: ZPagination.catch(DefaultPagination),
-});
-export type ITagReadResponse = z.infer<typeof ZTagReadResponse>;
-export const DefaultReadRequestResponse: ITagReadResponse = {
-  tags: [],
-  tagidPropMap: {},
-  query: DefaultReadQuery,
-  pagination: DefaultPagination,
-}
-
-
-export const ZTagPropertyReadResponse = z.object({
-  props: z.array(ZTagProperty).catch([]),
-  query: ZReadQuery.catch(DefaultReadQuery),
-  pagination: ZPagination.catch(DefaultPagination),
-});
-export type ITagPropertyReadResponse = z.infer<typeof ZTagPropertyReadResponse>;
-export const DefaultTagPropertyReadResponse: ITagPropertyReadResponse = {
-  props: [],
   query: DefaultReadQuery,
   pagination: DefaultPagination,
 }

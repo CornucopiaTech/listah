@@ -7,7 +7,7 @@ import {
 
 import {
   Items
-} from "@/components/";
+} from "@/pages";
 import {
   getUrlSearch,
 } from '@/helpers/encoders';

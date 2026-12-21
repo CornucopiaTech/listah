@@ -22,7 +22,7 @@ func (a *apilog) Insert(ctx context.Context, m interface{}) error {
 	ctx, span := otel.Tracer("apilog-repository").Start(ctx, "ApiLogRepository Insert")
 	defer span.End()
 	var activity = "ApiLogInsert"
-	a.logger.LogInfo(ctx, svcName, activity, "Begin "+activity)
+	// a.logger.LogInfo(ctx, svcName, activity, "Begin "+activity)
 
 	_, err := a.db.NewInsert().Model(m).Exec(ctx)
 	if err != nil {
@@ -30,6 +30,6 @@ func (a *apilog) Insert(ctx context.Context, m interface{}) error {
 		return err
 	}
 
-	a.logger.LogInfo(ctx, svcName, activity, "End "+activity)
+	// a.logger.LogInfo(ctx, svcName, activity, "End "+activity)
 	return nil
 }

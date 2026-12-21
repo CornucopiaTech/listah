@@ -7,7 +7,7 @@ import {
 
 import {
   Filters
-} from "@/components/pages/Filters";
+} from "@/pages/Filters";
 import {
   getUrlSearch,
 } from '@/helpers/encoders';

@@ -16,21 +16,27 @@ echo "Current working directory: $(pwd)"
 
 RANDOM_TEXT="$( tr -dc 'a-zA-Z0-9' < /dev/urandom | head -c 10; echo ""
 )"
-WEB_IMAGE_NAME_TAG="${WEB_IMAGE_NAME}:${RANDOM_TEXT}"
-WEB_IMAGE_FULL_NAME="${CONTAINER_REGISTRY_URL}/${WEB_IMAGE_NAME_TAG}"
+LISTAH_WEB_IMAGE_NAME_TAG="${LISTAH_WEB_IMAGE_NAME}:${RANDOM_TEXT}"
+LISTAH_WEB_IMAGE_FULL_NAME="${CONTAINER_REGISTRY_URL}/${LISTAH_WEB_IMAGE_NAME_TAG}"
 
 
 echo "CONTAINER_REGISTRY_URL:    ${CONTAINER_REGISTRY_URL}"
 echo "CONTAINER_REGISTRY_NAME:   ${CONTAINER_REGISTRY_URL}"
-echo "WEB_IMAGE_NAME_TAG:        ${WEB_IMAGE_NAME_TAG}"
-echo "WEB_IMAGE_FULL_NAME:       ${WEB_IMAGE_FULL_NAME}"
+echo "LISTAH_WEB_IMAGE_NAME_TAG:        ${LISTAH_WEB_IMAGE_NAME_TAG}"
+echo "LISTAH_WEB_IMAGE_FULL_NAME:       ${LISTAH_WEB_IMAGE_FULL_NAME}"
 
 
 echo "Logging into ${CONTAINER_REGISTRY_NAME}"
 az acr login --name ${CONTAINER_REGISTRY_NAME}
 
-echo "Building image ${WEB_IMAGE_FULL_NAME}"
-docker build -t "${WEB_IMAGE_FULL_NAME}" .
+# # 1. Create a new builder instance using the docker-container driver
+# docker buildx create --name mybuilder --use
 
-echo "Pushing image ${WEB_IMAGE_FULL_NAME}"
-docker push "${WEB_IMAGE_FULL_NAME}"
+# # 2. Start the builder instance
+# docker buildx inspect --bootstrap
+
+echo "Building image ${LISTAH_WEB_IMAGE_FULL_NAME}"
+docker build --platform linux/arm64 -t "${LISTAH_WEB_IMAGE_FULL_NAME}" .
+
+echo "Pushing image ${LISTAH_WEB_IMAGE_FULL_NAME}"
+docker push "${LISTAH_WEB_IMAGE_FULL_NAME}"

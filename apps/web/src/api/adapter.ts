@@ -1,11 +1,14 @@
 import type {
-  ITag,
-  IItem,
-  IFilter,
   IReadRequest,
   IPagination,
   IReadQuery,
 } from "@/app-types"
+import type {
+  ITag,
+  IItem,
+  IFilter,
+} from "@/features"
+
 
 type DbTag = {
   id?: string,
@@ -54,6 +57,33 @@ type DbReadRequest = {
 }
 
 
+export const QueryStaleTime = process.env.NODE_ENV === "production" ? 24 * 60 * 60 * 1000 : 60 * 1000;
+
+export interface IApiEndpointConfig {
+  readTag: string;
+  readTagSummary: string;
+  readTagProperty: string;
+  readItem: string;
+  readFilter: string;
+  readFilterSummary: string;
+  updateTag: string;
+  updateItem: string;
+  updateFilter: string;
+}
+
+export const ApiEndpoints: IApiEndpointConfig = {
+  readItem: "listah.v1.ItemService/ReadItem",
+  readTag: "listah.v1.ItemService/ReadTag",
+  readTagSummary: "listah.v1.ItemService/ReadTagSummary",
+  readTagProperty: "listah.v1.ItemService/ReadTagProperty",
+  readFilter: "listah.v1.ItemService/ReadFilter",
+  readFilterSummary: "listah.v1.ItemService/ReadFilterSummary",
+  updateTag: "listah.v1.ItemService/UpsertTag",
+  updateItem: "listah.v1.ItemService/UpsertItem",
+  updateFilter: "listah.v1.ItemService/UpsertFilter",
+}
+
+
 export function adaptTags(tags: ITag[]): DbTag[] {
   // @ts-ignore
   return tags.map((val: ITag) => ({
@@ -76,8 +106,6 @@ export function adaptItems(tags: IItem[]): DbItem[] {
     note: val.note,
     tags: val.tags,
     props: val.props,
-    tag_objs: val.tagObjs,
-    prop_objs: val.propObjs,
     soft_delete: val.softDelete,
     suspension: val.suspension,
     updated_at: val.updatedAt,

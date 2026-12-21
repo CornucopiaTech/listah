@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/bin/bash
 
 
 CICD_BSH_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}" )"  &> /dev/null && pwd)"
@@ -16,21 +16,21 @@ echo "Current working directory: $(pwd)"
 
 RANDOM_TEXT="$( tr -dc 'a-zA-Z0-9' < /dev/urandom | head -c 10; echo ""
 )"
-DB_IMAGE_NAME_TAG="${DB_IMAGE_NAME}:${RANDOM_TEXT}"
-DB_IMAGE_FULL_NAME="${CONTAINER_REGISTRY_URL}/${DB_IMAGE_NAME_TAG}"
+LISTAH_DB_IMAGE_NAME_TAG="${LISTAH_DB_IMAGE_NAME}:${RANDOM_TEXT}"
+LISTAH_DB_IMAGE_FULL_NAME="${CONTAINER_REGISTRY_URL}/${LISTAH_DB_IMAGE_NAME_TAG}"
 
 
-echo "CONTAINER_REGISTRY_URL:    ${CONTAINER_REGISTRY_URL}"
-echo "CONTAINER_REGISTRY_NAME:   ${CONTAINER_REGISTRY_NAME}"
-echo "DB_IMAGE_NAME_TAG:        ${DB_IMAGE_NAME_TAG}"
-echo "DB_IMAGE_FULL_NAME:       ${DB_IMAGE_FULL_NAME}"
+echo "CONTAINER_REGISTRY_URL:          ${CONTAINER_REGISTRY_URL}"
+echo "CONTAINER_REGISTRY_NAME:         ${CONTAINER_REGISTRY_NAME}"
+echo "LISTAH_DB_IMAGE_NAME_TAG:        ${LISTAH_DB_IMAGE_NAME_TAG}"
+echo "LISTAH_DB_IMAGE_FULL_NAME:       ${LISTAH_DB_IMAGE_FULL_NAME}"
 
 
 echo "Logging into ${CONTAINER_REGISTRY_NAME}"
 az acr login --name ${CONTAINER_REGISTRY_NAME}
 
-echo "Building image ${DB_IMAGE_FULL_NAME}"
-docker build -t "${DB_IMAGE_FULL_NAME}" .
+echo "Building image ${LISTAH_DB_IMAGE_FULL_NAME}"
+docker build --platform linux/arm64 -t "${LISTAH_DB_IMAGE_FULL_NAME}" .
 
-echo "Pushing image ${DB_IMAGE_FULL_NAME}"
-docker push "${DB_IMAGE_FULL_NAME}"
+echo "Pushing image ${LISTAH_DB_IMAGE_FULL_NAME}"
+docker push "${LISTAH_DB_IMAGE_FULL_NAME}"

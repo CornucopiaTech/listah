@@ -1,0 +1,127 @@
+databaseChangeLog:
+  - changeSet:
+      id: "1.0.1"
+      author: "Kelechi Berquist"
+      labels: "root-migration"
+      context: "0.0.0"
+      comment: "Initial migration"
+      preconditions:
+        - onFail: MARK_RAN # Options: HALT, CONTINUE, MARK_RAN, WARN
+          not:
+            - uniqueConstraintExists:
+                constraintName: unique_tags_userid_id_name
+                schemaName: apps
+                tableName: tags
+            - uniqueConstraintExists:
+                constraintName: unique_tags_userid_name
+                schemaName: apps
+                tableName: tags
+            - uniqueConstraintExists:
+                constraintName: unique_tags_userid_id
+                schemaName: apps
+                tableName: tags
+            - uniqueConstraintExists:
+                constraintName: unique_tagprops_userid_tagid_prop
+                schemaName: apps
+                tableName: tag_props
+            - foreignKeyConstraintExists:
+                constraintName: fk_tagprops_tagid
+                schemaName: apps
+                tableName: tag_props
+      changes:
+        # Tags
+        - createTable:
+            schemaName: apps
+            tableName: tags
+            ifNotExists: true
+            columns:
+              - column:
+                  name: id
+                  type: varchar
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: user_id
+                  type: varchar
+                  constraints:
+                    nullable: false
+              - column:
+                  name: name
+                  type: varchar
+                  constraints:
+                    nullable: false
+              - column:
+                  name: soft_delete
+                  type: boolean
+                  defaultValueBoolean: false
+              - column:
+                  name: updated_by
+                  type: varchar
+                  defaultValue: api
+              - column:
+                  name: updated_at
+                  type: timestamptz
+                  defaultValueComputed: CURRENT_TIMESTAMP
+
+        - addUniqueConstraint:
+            columnNames: user_id, id, name
+            constraintName: unique_tags_userid_id_name
+            schemaName: apps
+            tableName: tags
+            validate: true
+
+        - addUniqueConstraint:
+            columnNames: user_id, name
+            constraintName: unique_tags_userid_name
+            schemaName: apps
+            tableName: tags
+            validate: true
+
+        - addUniqueConstraint:
+            columnNames: user_id, id
+            constraintName: unique_tags_userid_id
+            schemaName: apps
+            tableName: tags
+            validate: true
+
+        # Tag Props
+        - createTable:
+            schemaName: apps
+            tableName: tag_props
+            ifNotExists: true
+            columns:
+              - column:
+                  name: user_id
+                  type: varchar
+                  constraints:
+                    nullable: false
+              - column:
+                  name: tag_id
+                  type: varchar
+                  constraints:
+                    nullable: false
+              - column:
+                  name: prop
+                  type: varchar
+                  constraints:
+                    nullable: false
+
+        - addUniqueConstraint:
+            columnNames: user_id, tag_id, prop
+            constraintName: unique_tagprops_userid_tagid_prop
+            schemaName: apps
+            tableName: tag_props
+            validate: true
+
+        - addForeignKeyConstraint:
+            baseTableName: tag_props
+            baseTableSchemaName: apps
+            baseColumnNames: tag_id
+            constraintName: fk_tagprops_tagid
+            referencedTableName: tags
+            referencedTableSchemaName: apps
+            referencedColumnNames: id
+            onDelete: CASCADE
+            onUpdate: CASCADE
+            validate:  true

@@ -58,6 +58,9 @@ az provider show -n Microsoft.KeyVault  --query registrationState
 az provider register --namespace Microsoft.ContainerService
 az provider show -n Microsoft.ContainerService  --query registrationState
 
+az provider register --namespace Microsoft.DBforPostgreSQL
+az provider show -n Microsoft.ContainerService  --query registrationState
+
 
 
 2.0
