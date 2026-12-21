@@ -10,6 +10,9 @@ import {
 import type {
   ReactNode,
 } from 'react';
+import {
+  Show, UserButton,
+} from '@clerk/react';
 import CssBaseline from '@mui/material/CssBaseline';
 import Box from '@mui/material/Box';
 import Paper from '@mui/material/Paper';
@@ -24,6 +27,9 @@ import ListItemText from '@mui/material/ListItemText';
 import ListItemButton from '@mui/material/ListItemButton';
 import ListItemIcon from '@mui/material/ListItemIcon';
 import MuiLink from '@mui/material/Link';
+
+
+
 
 
 // Internal
@@ -77,9 +83,9 @@ export function PageShell({ children }: { children: ReactNode }) {
         }} >
         <Toolbar sx={{ justifyContent: 'space-between' }}>
           <NavBreadcrumb />
+          <Show when="signed-in" key="signin"><UserButton /></Show>
         </Toolbar>
       </AppBar>
-
 
 
       {/* Tablet Mini-Rail (md) & Desktop Persistent Sidebar (lg+) */}

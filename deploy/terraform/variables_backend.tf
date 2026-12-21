@@ -1,11 +1,5 @@
 
 
-
-variable "location" {
-  type        = string
-  description = "Region used in deployment"
-}
-
 variable "root_name" {
   type        = string
   description = "Root/stack name defined in labels/tags"
@@ -17,10 +11,9 @@ variable "app_name" {
   description = "app name within root/stack defined in labels/tags"
   default     = "listah"
 }
-
-variable "env" {
+variable "location" {
   type        = string
-  description = "deployment environment"
+  description = "Region used in deployment"
 }
 
 variable "resource_group_name" {
@@ -28,19 +21,23 @@ variable "resource_group_name" {
   description = "Resource group name"
 }
 
-variable "storage_account_name" {
-  type        = string
-  description = "Storage account name"
-}
-
 variable "state_management_container_name" {
   type        = string
   description = "Container where state files are maintained"
 }
 
+variable "storage_account_name" {
+  type        = string
+  description = "Storage account name"
+}
 variable "state_management_key" {
   type        = string
   description = "Prefix within bucket/container where state files are maintained"
+}
+
+variable "env" {
+  type        = string
+  description = "deployment environment"
 }
 
 variable "subscription_id" {

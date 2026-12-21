@@ -20,9 +20,9 @@ variable "k8_control_plane_identity_name" {
   description = "Name of K8 control plane identity"
 }
 
-variable "k8_cluster_issuer" {
+variable "k8_cert_cluster_issuer" {
   type        = string
-  description = "Name for k8_cluster_issuer"
+  description = "Name for k8_cert_cluster_issuer"
 }
 
 variable "container_registry_name" {

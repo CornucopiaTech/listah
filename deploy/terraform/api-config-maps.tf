@@ -15,6 +15,8 @@ resource "kubernetes_config_map_v1" "api_config_map" {
     LOG_LEVEL                   = "INFO"
     ENV                         = local.tags.env
     PORT                        = local.ports.tls
+    ENCRYPTED_PORT              = local.ports.tls
+    UNENCRYPTED_PORT            = local.ports.http
     APP_PORT                    = local.ports.tls
     APP_NAME                    = local.tags.app_name
     ALLOWED_ORIGINS             = "1,2"

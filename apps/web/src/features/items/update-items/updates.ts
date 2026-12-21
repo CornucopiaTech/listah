@@ -8,7 +8,6 @@ import {
 
 import type {
   IItem,
-  IItemForm,
 } from '../item';
 
 import type {
@@ -17,7 +16,7 @@ import type {
 
 
 
-export function prepItemUpdate({ value, userId }: { value: IItemForm, userId: string }): IItem {
+export function prepItemUpdate({ value, userId }: { value: IItem, userId: string }): IItem {
   const itemId = value.id && value.id != "" ? value.id : uuidv4();
   const submitValue = {
     id: itemId,
@@ -35,7 +34,7 @@ export function prepItemUpdate({ value, userId }: { value: IItemForm, userId: st
 }
 
 
-export function validateName(fname: string) {
+export function validateItemName(fname: string) {
   if (fname.length < 1) {
     return "name is required";
   }
@@ -49,8 +48,8 @@ export function validateItemTag(fTag: ITag, knownTags: Set<string>) {
   }
 }
 
-export function itemFormValidator({ value }: { value: IItemForm }) {
-  const invalidName = validateName(value.name as string);
+export function itemFormValidator({ value }: { value: IItem }) {
+  const invalidName = validateItemName(value.name as string);
   if (invalidName) {
     return invalidName;
   }

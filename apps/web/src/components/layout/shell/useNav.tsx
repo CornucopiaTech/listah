@@ -13,7 +13,7 @@ import {
 import { useTheme } from '@mui/material';
 import CategoryIcon from '@mui/icons-material/Category';
 import TagIcon from '@mui/icons-material/Tag';
-
+import ListAltIcon from '@mui/icons-material/ListAlt';
 
 
 // Internal imports
@@ -79,6 +79,13 @@ export function NavProvider({ children }: { children: ReactNode }) {
       url: `/filters?${queryParams}`,
       isActive: routeName == "/filters",
       icon: <CategoryIcon style={bottomIconSx} />,
+    },
+    {
+      name: "Items",
+      urlPrefix: `/items`,
+      url: `/items?${queryParams}`,
+      isActive: routeName == "/filters",
+      icon: <ListAltIcon style={bottomIconSx} />,
     },
   ];
 

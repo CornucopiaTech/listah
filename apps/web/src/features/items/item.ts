@@ -20,20 +20,6 @@ export const ZItemProps = z.object({
 })
 export type IItemProps = z.infer<typeof ZItemProps>;
 
-// Item Definitions
-export const ZItemForm = z.object({
-  id: z.string().catch(''),
-  userId: z.string().catch(''),
-  name: z.string().catch(''),
-  note: z.string().catch(""),
-  props: z.array(ZItemProps).catch([]),
-  tags: z.array(ZSlimTag).catch([]),
-  softDelete: z.nullish(z.boolean().catch(false)),
-  suspension: z.nullish(z.int()),
-});
-export type IItemForm = z.infer<typeof ZItemForm>;
-
-
 
 // Item Definitions
 export const ZItem = z.object({

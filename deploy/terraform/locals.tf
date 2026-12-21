@@ -24,20 +24,20 @@ locals {
     name = var.gateway_name
     ip   = var.gateway_ip
   }
-  db_secrets        = var.pgdb_secret_name
-  k8_db_secrets     = var.pgdb_k8_secret_name
-  domain_prefix     = local.tags.env == "dev" ? "dev." : ""
-  alt_domain_prefix = local.tags.env == "dev" ? ".dev" : ""
-  replicas          = local.tags.env == "dev" ? 1 : 2
-  rg                = data.azurerm_resource_group.app_rg
-  vault             = data.azurerm_key_vault.app_vault
-  registry          = data.azurerm_container_registry.app_container_registry
-  k8_cluster        = data.azurerm_kubernetes_cluster.k8_cluster
-  k8_cluster_issuer = var.k8_cluster_issuer
-  k8_id             = data.azurerm_user_assigned_identity.k8_id
-  k8_secret_store   = var.secret_store_name
-  dns_zone          = data.azurerm_dns_zone.public_dns_zone
-  pgdb_server       = data.azurerm_postgresql_flexible_server.app_pgdb_server
+  db_secrets             = var.pgdb_secret_name
+  k8_db_secrets          = var.pgdb_k8_secret_name
+  domain_prefix          = local.tags.env == "dev" ? "dev." : ""
+  alt_domain_prefix      = local.tags.env == "dev" ? ".dev" : ""
+  replicas               = local.tags.env == "dev" ? 1 : 2
+  rg                     = data.azurerm_resource_group.app_rg
+  vault                  = data.azurerm_key_vault.app_vault
+  registry               = data.azurerm_container_registry.app_container_registry
+  k8_cluster             = data.azurerm_kubernetes_cluster.k8_cluster
+  k8_cert_cluster_issuer = var.k8_cert_cluster_issuer
+  k8_id                  = data.azurerm_user_assigned_identity.k8_id
+  k8_secret_store        = var.secret_store_name
+  dns_zone               = data.azurerm_dns_zone.public_dns_zone
+  pgdb_server            = data.azurerm_postgresql_flexible_server.app_pgdb_server
   # app_routes = [
   #   "${local.domain_prefix}${local.tags.app_name}",
   #   "api.${local.domain_prefix}${local.tags.app_name}",

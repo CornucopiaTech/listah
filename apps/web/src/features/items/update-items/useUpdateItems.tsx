@@ -48,12 +48,10 @@ import {
 } from "@/features/tags";
 import {
   DefaultItem,
-  type IItemForm,
   type IItem,
 } from "../item";
 import {
-  // validateItemTag,
-  validateName,
+  validateItemName,
   prepItemUpdate,
 } from "./updates";
 import type {
@@ -142,6 +140,7 @@ function prepFormData(
       id: item.id, userId: item.userId, name: item.name,
       note: item.note, props: displayItemPropsObj, tags: tagObj,
       softDelete: item.softDelete, suspension: 0,
+      updatedAt: item.updatedAt,
     },
     tagsSet: new Set(tags.map(p => p.name)),
   };
@@ -193,7 +192,7 @@ export function UpdateItemsProvider({
   };
 
   function formValidator({ value }: { value: IItem }) {
-    const invalidName = validateName(value.name as string);
+    const invalidName = validateItemName(value.name as string);
     if (invalidName) {
       return invalidName;
     }
@@ -205,11 +204,11 @@ export function UpdateItemsProvider({
     onSubmit: formSubmission,
     validators: {
       // @ts-ignore
-      onChange({ value }: { value: IItemForm }) {
+      onChange({ value }: { value: IItem }) {
         return formValidator({ value });
       },
       // @ts-ignore
-      onBlur({ value }: { value: IItemForm }) {
+      onBlur({ value }: { value: IItem }) {
         return formValidator({ value });
       },
     },

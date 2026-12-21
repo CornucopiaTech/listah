@@ -19,7 +19,7 @@ resource "kubernetes_manifest" "app_cert" {
         "server auth",
       ]
       issuerRef = {
-        name = local.k8_cluster_issuer
+        name = local.k8_cert_cluster_issuer
         kind = "ClusterIssuer"
       }
     }
@@ -46,7 +46,7 @@ resource "kubernetes_manifest" "api_cert" {
         "server auth",
       ]
       issuerRef = {
-        name = local.k8_cluster_issuer
+        name = local.k8_cert_cluster_issuer
         kind = "ClusterIssuer"
       }
     }
@@ -73,7 +73,7 @@ resource "kubernetes_manifest" "web_cert" {
         "server auth",
       ]
       issuerRef = {
-        name = local.k8_cluster_issuer
+        name = local.k8_cert_cluster_issuer
         kind = "ClusterIssuer"
       }
     }
